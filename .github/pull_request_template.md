@@ -20,6 +20,12 @@
 
 - [ ] Documentation and changelog were updated when needed
 
+## Linked Issue / Requirements
+
+<!-- Use Closes #123 for an issue fully resolved by this PR; otherwise reference it without a closing keyword. -->
+
+-
+
 ## Risks / Notes
 
 -
