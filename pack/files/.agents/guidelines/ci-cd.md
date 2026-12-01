@@ -18,6 +18,15 @@ Start with checkout, dependency restore and the checks relevant to the project.
 Build or publish only when needed. Add deployment only when its target, trigger,
 credentials, rollback and validation are documented.
 
+## Dependency Automation
+
+When configuring Dependabot, prefer weekly routine version checks unless the
+project needs another cadence. Set `labels: ["type: chore"]` for each relevant
+update entry after verifying that the hosted label exists; otherwise Dependabot's
+default labeling can introduce labels outside the canonical catalog. Preserve
+project-owned configuration, other ecosystems and security-update settings.
+See [issue guidance](issues.md) for the canonical labels.
+
 ## Builds and Releases
 
 - Build from the reviewed source commit using declared runtime and tool versions,
