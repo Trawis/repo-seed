@@ -22,7 +22,7 @@
 
 ## Linked Issue / Requirements
 
-<!-- Use Closes #123 for an issue fully resolved by this PR; otherwise reference it without a closing keyword. -->
+<!-- Use Closes #<issue-number> for an issue fully resolved by this PR; otherwise reference it without a closing keyword. -->
 
 -
 
