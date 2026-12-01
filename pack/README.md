@@ -55,6 +55,11 @@ when missing: `repo-seed-audit.yml` (weekly; opens or closes a drift issue; need
 request with the changes; needs `contents: write` and `pull-requests: write`).
 Both are request-only; delete a file to turn it off.
 
+For optional Dependabot updates to pinned workflow references, use weekly
+version checks and the existing hosted `type: chore` label. The pack does not
+create or update `.github/dependabot.yml`. See the
+[recommended configuration](https://github.com/Trawis/repo-seed#dependabot-for-workflow-references).
+
 Commit the generated `.repo-seed-state.json`. It lets a smaller profile or a
 changed convention selection, or a release that drops a file, remove unchanged
 stale files and keep modified ones as tombstones for review.

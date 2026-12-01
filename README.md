@@ -274,8 +274,8 @@ jobs:
     uses: Trawis/repo-seed/.github/workflows/audit.yml@vX.Y.Z   # a release tag, such as the one the scaffold uses
 ```
 
-Pin `@` to a release tag. Dependabot can keep it current, but only if the repository has its own
-`.github/dependabot.yml` with a `github-actions` entry; the pack does not create one. Each run downloads the
+Pin `@` to a release tag. See [Dependabot for workflow references](#dependabot-for-workflow-references)
+for optional version updates. Each run downloads the
 latest release, checks its SHA-256, and runs `sync-docs.py --audit` against the
 repository. While the audit reports drift, exactly one open issue titled
 `repo-seed: managed files are out of date` carries the audit output, and it
@@ -301,8 +301,8 @@ with a notice instead of failing.
 Optional. Instead of running the script by hand, a target repository can let a
 workflow open the update. `sync-docs.py --scaffold-sync-workflow` creates
 `.github/workflows/repo-seed-sync.yml` once, pinned to the pack release that
-created it, and never changes an existing file. Delete the file to turn the
-sync off. It calls the reusable sync workflow in this repository:
+created it, and never changes an existing file. See [Dependabot for workflow references](#dependabot-for-workflow-references)
+for optional version updates. Delete the file to turn the sync off. It calls the reusable sync workflow in this repository:
 
 ```yaml
 name: repo-seed sync
@@ -360,6 +360,33 @@ The same trust model as the drift check applies: the script that runs comes from
 the release, and the checksum detects corruption, not a compromised publisher.
 The script runs in steps that do not hold the write token. Pin `pack-version`
 to control which release is applied. Review the pull request before merging.
+
+## Dependabot for Workflow References
+
+Dependabot can keep pinned reusable workflow references current. For routine
+GitHub Actions version updates, prefer weekly checks on Mondays unless the
+project needs a different cadence. In the repository's default branch, create
+or update its project-owned `.github/dependabot.yml`:
+
+```yaml
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    labels:
+      - "type: chore"
+```
+
+Ensure the hosted `type: chore` label exists first (see [Hosted GitHub Labels](#hosted-github-labels)).
+An explicit `labels` list replaces Dependabot's default labels, such as
+`dependencies` and `github_actions`; custom labels that do not exist are ignored.
+Keep other ecosystem entries and project-specific settings when editing an
+existing configuration. The schedule controls version checks, not security
+update timing. Repo Seed does not create or synchronize this file or remove
+existing hosted labels. See the [Dependabot options reference](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference).
 
 ## Source Layout
 
