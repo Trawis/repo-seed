@@ -40,13 +40,26 @@ the repository clearly uses `develop` or `dev`.
   `develop` or `dev`. `main` is production. Release and hotfix branches follow
   repository-specific release rules; normal feature PRs must not target `main`.
 - Unknown model: after inspection, branch from the hosted default branch with
-  `feature/<short-kebab-description>` and report the fallback.
+  the default feature naming below and report the fallback.
 
 ## Branches, Commits, and Pull Requests
 
-- Use the discovered branching model and naming conventions.
+- Use the discovered branching model and naming conventions. Unless the
+  repository specifies otherwise, use `feature/` for normal work, including
+  fixes, docs and refactoring. Search existing issues before starting work.
+  When an associated issue exists, use
+  `feature/<issue-number>-<short-kebab-description>` (e.g.
+  `feature/215-sync-improvements`); otherwise use
+  `feature/<short-kebab-description>` (e.g. `feature/update-readme`). An issue
+  is not mandatory. For multiple issues, use the primary issue number.
 - Keep commits focused: one logical change each.
-- Keep PR titles and descriptions concise and use the repository template.
+- Default to plain imperative PR titles (e.g. `Improve sync reliability`),
+  preferably at most 72 characters, without issue numbers, Conventional
+  Commit prefixes, emojis or trailing punctuation. Use the repository template
+  and put issue references in the body: `Closes #123` only if fully resolved,
+  otherwise a non-closing reference. Reference other relevant issues there too.
+- Automated branches and PRs are exempt from these naming and title defaults;
+  preserve their configured identities.
 - Commit, push, open a PR, merge, or delete a branch only when the task asks
   for it.
 - Never force-push a long-lived branch, bypass protection, auto-merge, or approve your own PR.

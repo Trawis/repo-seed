@@ -90,8 +90,16 @@ releases are immutable and are never renumbered.
 ## GitHub Flow
 
 - `main` is the only long-lived branch.
-- Start normal work from an updated `main` using `feature/<short-kebab-description>`.
-- Open pull requests against `main`.
+- Start normal work (including fixes and docs) from updated `main` using
+  `feature/<issue-number>-<short-kebab-description>` when an associated issue
+  exists (e.g. `feature/227-pr-branch-guidance`); otherwise use
+  `feature/<short-kebab-description>` (e.g. `feature/update-readme`). An issue
+  is not mandatory; use the primary issue number for multi-issue work.
+- Open pull requests against `main`. Use a plain imperative title (e.g.
+  `Improve branch naming`), preferably at most 72 characters, without issue
+  numbers, conventional prefixes, emojis or trailing punctuation. Link issues
+  in the body with `Closes #123` when fully resolved, otherwise a non-closing
+  reference. Automated branches and PRs are exempt from these naming rules.
 - Do not commit directly to `main` or create `develop`, `dev`, release, or hotfix branches.
 
 ## Relevant Conventions

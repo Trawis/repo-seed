@@ -9,6 +9,10 @@ this file.
 
 Use newest entries first. Do not dump raw git commits here.
 
+## 7.0.2 - 2026-12-01
+
+Clarified issue-linked branch naming, plain imperative pull request titles and issue references while preserving project-specific branch models and automated branch identities.
+
 ## 7.0.1 - 2026-12-01
 
 Clarified optional Dependabot configuration for weekly version checks and canonical `type: chore` labeling. Existing project-owned configurations and hosted labels are preserved; no sync or scaffold behavior changes.
