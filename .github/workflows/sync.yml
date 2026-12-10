@@ -121,6 +121,7 @@ jobs:
         if: env.CAN_SYNC == 'true'
         env:
           GH_TOKEN: ${{ secrets.token || github.token }}
+          USE_BUILTIN_TOKEN: ${{ secrets.token == '' }}
         run: |
           set -euo pipefail
           pr_fields=number,headRefOid,body,isCrossRepository
@@ -166,6 +167,24 @@ jobs:
             fi
             gh pr close "$number" --comment "The files already match repo-seed $PACK_TAG; this update is no longer needed."
             exit 0
+          fi
+
+          permission_hint() {
+            echo '::error::Allow GitHub Actions to create and approve pull requests in Settings > Actions > General > Workflow permissions, or configure an appropriately scoped custom token. Retry the sync after correcting the setting.'
+          }
+
+          if [ -z "$number" ] && [ "$USE_BUILTIN_TOKEN" = "true" ]; then
+            # Administration read access is not normally available to GITHUB_TOKEN.
+            setting=unknown
+            if settings=$(gh api "repos/$GITHUB_REPOSITORY/actions/permissions/workflow" 2>/dev/null); then
+              setting=$(jq -r 'if .can_approve_pull_request_reviews == true then "enabled" elif .can_approve_pull_request_reviews == false then "disabled" else "unknown" end' <<< "$settings") || setting=unknown
+            fi
+            if [ "$setting" = "disabled" ]; then
+              permission_hint
+              exit 1
+            elif [ "$setting" != "enabled" ]; then
+              echo '::notice::Actions PR creation setting could not be verified; continuing with the existing token.'
+            fi
           fi
 
           git add -A
@@ -226,6 +245,26 @@ jobs:
           if [ -n "$number" ]; then
             gh pr edit "$number" --title "Update repo-seed files to $PACK_TAG" --body-file "$RUNNER_TEMP/pr-body.md"
           else
-            gh pr create --head "$SYNC_BRANCH" --base "$SYNC_BASE" \
-              --title "Update repo-seed files to $PACK_TAG" --body-file "$RUNNER_TEMP/pr-body.md"
+            if gh pr create --head "$SYNC_BRANCH" --base "$SYNC_BASE" \
+              --title "Update repo-seed files to $PACK_TAG" --body-file "$RUNNER_TEMP/pr-body.md" > "$RUNNER_TEMP/pr-create.log" 2>&1; then
+              cat "$RUNNER_TEMP/pr-create.log"
+            else
+              status=$?
+              cat "$RUNNER_TEMP/pr-create.log"
+              if grep -Fq 'GitHub Actions is not permitted to create or approve pull requests' "$RUNNER_TEMP/pr-create.log"; then
+                permission_hint
+                # Only roll back a new branch created by this run, with no open PR
+                # and an exact lease on the generated head. Never delete an old branch.
+                if [ -z "$remote" ] && open_prs=$(gh pr list --head "$SYNC_BRANCH" --state open --json number) &&
+                  jq -e 'type == "array" and length == 0' <<< "$open_prs" >/dev/null &&
+                  remote_git push --force-with-lease="$ref:$head" origin ":$ref"; then
+                  echo '::notice::Removed the newly created sync branch after the permission denial.'
+                else
+                  echo "::warning::Review $SYNC_BRANCH (generated head $head) and its pull requests before retrying; do not remove unrelated changes."
+                fi
+              else
+                echo "::warning::PR creation failed. Review $SYNC_BRANCH (generated head $head) and its pull requests before retrying."
+              fi
+              exit "$status"
+            fi
           fi
