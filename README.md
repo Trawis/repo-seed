@@ -366,6 +366,12 @@ the release, and the checksum detects corruption, not a compromised publisher.
 The script runs in steps that do not hold the write token. Pin `pack-version`
 to control which release is applied. Review the pull request before merging.
 
+For a broader read-only adoption review, the distributed `rs-repository-audit`
+skill compares actual caller references and pack selection and reports relevant
+hosted settings when authorized read access is available. The offline
+`sync-docs.py --audit` command remains a managed-file drift check; differing
+caller and pack versions are not drift by themselves.
+
 ## Dependabot for Workflow References
 
 Dependabot can keep pinned reusable workflow references current. For routine

@@ -9,6 +9,10 @@ this file.
 
 Use newest entries first. Do not dump raw git commits here.
 
+## 7.0.5 - 2026-12-10
+
+- Extend the repository audit skill with workflow and pack version comparisons and read-only hosted setup checks.
+
 ## 7.0.4 - 2026-12-10
 
 - Diagnose automatic sync PR creation permission failures, check the setting when readable, and guard recovery of a newly created sync branch.
