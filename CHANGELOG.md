@@ -9,6 +9,10 @@ this file.
 
 Use newest entries first. Do not dump raw git commits here.
 
+## 7.0.10 - 2026-12-10
+
+- Clarify formatter version and invocation parity and handling of pre-existing formatting failures.
+
 ## 7.0.9 - 2026-12-10
 
 - Explain how parallel release-bearing pull requests reconcile version and changelog changes against the current base.

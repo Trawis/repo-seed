@@ -130,7 +130,17 @@ identifier syntax and ordering.
 ## Validation
 
 - Check workflow syntax when possible.
-- Run equivalent local commands when practical.
+- Run equivalent local commands when practical. Pin formatter versions
+  directly or through committed lockfiles, use the project's installed
+  formatter binaries or wrapper scripts, and keep local and CI invocation
+  consistent (runtime, configuration, working directory, ignore rules and
+  file scope). Diagnose differences by running the same command against
+  the unchanged base.
+- If the base already fails formatting checks, report the existing failures
+  separately from newly introduced ones. Check or format only changed
+  files when project policy permits; use changed-file checks as a scoped
+  supplement rather than a substitute for required CI. Do not silently
+  reformat unrelated files or weaken required checks.
 - Recheck triggers, paths, permissions, environments, and branch targets.
 - State which behavior still needs hosted verification.
 
