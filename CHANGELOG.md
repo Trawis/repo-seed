@@ -9,6 +9,10 @@ this file.
 
 Use newest entries first. Do not dump raw git commits here.
 
+## 7.0.8 - 2026-12-10
+
+- Clarify branch cleanup fallback, dependent GitHub Flow branches, and generated squash commit suffixes.
+
 ## 7.0.7 - 2026-12-10
 
 - Show authorized release archive and tag-checkout acquisition and explicit upgrade source paths.

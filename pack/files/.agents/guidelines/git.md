@@ -35,7 +35,9 @@ the repository clearly uses `develop` or `dev`.
 ## Branch Models
 
 - GitHub Flow: feature work starts from `main` or `master`. Normal PRs target
-  `main` or `master`.
+  `main` or `master`. A genuinely dependent feature may branch from an
+  unmerged feature only when repository policy permits stacking. See
+  [dependent branches](#dependent-branches).
 - GitFlow: feature work starts from `develop` or `dev`. Normal PRs target
   `develop` or `dev`. `main` is production. Release and hotfix branches follow
   repository-specific release rules; normal feature PRs must not target `main`.
@@ -69,6 +71,19 @@ the repository clearly uses `develop` or `dev`.
   or the agent host requires an attribution trailer, use exactly that and
   nothing more.
 
+## Dependent Branches
+
+In GitHub Flow, stack only work that needs an unmerged prerequisite or when
+the repository explicitly permits coordinated dependent changes. Identify the
+prerequisite and initial PR base in the PR body; target the prerequisite branch
+for the initial review. Merge the prerequisite first, then retarget the dependent
+PR to the mainline and update it from that base. Account for squash merges,
+which do not preserve the prerequisite's original commit ancestry: inspect the
+remaining diff and resolve conflicts before merging. Do not rewrite shared
+history or force-push without authorization. Coordinate base-branch deletion
+so dependent PRs can be retargeted; verify any automatic retargeting. The
+repository's own branch policy and authorization rules take precedence.
+
 ## Merging
 
 Merge only when the task asks for it. Pick the method by branch type:
@@ -82,11 +97,15 @@ Merge only when the task asks for it. Pick the method by branch type:
 
 - Never squash or rebase across the `develop` and `main` boundary. A merge
   commit keeps shared ancestry, so both branches stay in sync.
-- Squash messages use the PR title and a short body. Follow the commit rules
-  above.
+- Squash messages use the PR title and a short body. A GitHub-generated
+  PR-number suffix such as `(#123)` in the resulting commit subject is fine;
+  the plain-title rule still applies to the PR itself.
 - When asked to merge, also delete the merged feature, release, and hotfix
   branch unless the task says to keep it. Never delete `develop`,
-  `dev`, `main`, or `master`.
+  `dev`, `main`, or `master`. If authorized deletion is unavailable, report
+  the exact remaining branch names for manual cleanup. Recommend GitHub's
+  automatic deletion of merged branches when compatible with the project's
+  branch policy, including any dependent PRs; do not enable it implicitly.
 - Resolve conflicts by merging the base branch into your branch. Do not rebase
   or force-push a shared branch.
 - If the repository documents a different merge method, follow it.
