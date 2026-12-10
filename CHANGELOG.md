@@ -9,6 +9,10 @@ this file.
 
 Use newest entries first. Do not dump raw git commits here.
 
+## 7.0.7 - 2026-12-10
+
+- Show authorized release archive and tag-checkout acquisition and explicit upgrade source paths.
+
 ## 7.0.6 - 2026-12-10
 
 - Clarify platform-bound Dependabot version exclusions, security updates, and visible dependency audits in CI.
