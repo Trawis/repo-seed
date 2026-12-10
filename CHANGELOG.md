@@ -11,31 +11,31 @@ Use newest entries first. Do not dump raw git commits here.
 
 ## 7.0.10 - 2026-12-10
 
-- Clarify formatter version and invocation parity and handling of pre-existing formatting failures.
+- Clarify reproducible local/CI checks and existing baseline failures.
 
 ## 7.0.9 - 2026-12-10
 
-- Explain how parallel release-bearing pull requests reconcile version and changelog changes against the current base.
+- Clarify version coordination for concurrent release-bearing changes.
 
 ## 7.0.8 - 2026-12-10
 
-- Clarify branch cleanup fallback, dependent GitHub Flow branches, and generated squash commit suffixes.
+- Clarify dependent branches, cleanup fallback and generated squash suffixes.
 
 ## 7.0.7 - 2026-12-10
 
-- Show authorized release archive and tag-checkout acquisition and explicit upgrade source paths.
+- Clarify authorized acquisition and explicit source paths for upgrades.
 
 ## 7.0.6 - 2026-12-10
 
-- Clarify platform-bound Dependabot version exclusions, security updates, and visible dependency audits in CI.
+- Clarify compatibility-constrained dependency updates and visible security findings.
 
 ## 7.0.5 - 2026-12-10
 
-- Extend the repository audit skill with workflow and pack version comparisons and read-only hosted setup checks.
+- Report workflow and pack versions and relevant hosted setup separately from managed drift.
 
 ## 7.0.4 - 2026-12-10
 
-- Diagnose automatic sync PR creation permission failures, check the setting when readable, and guard recovery of a newly created sync branch.
+- Diagnose automatic sync PR creation permission failures and report the branch for manual review.
 
 ## 7.0.3 - 2026-12-01
 

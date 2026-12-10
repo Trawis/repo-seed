@@ -645,13 +645,13 @@ with actions.open("a") as log:
         self.assert_success(self.run_sync(setting="disabled"))
         self.assertEqual(self.actions.read_text().splitlines(), ["create"])
 
-    def test_permission_denial_rolls_back_only_new_branch(self):
+    def test_permission_denial_reports_preserved_branch(self):
         result = self.run_sync(builtin=True, deny_create=True)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("Allow GitHub Actions to create and approve pull requests", result.stdout)
-        self.assertEqual(self.git("--git-dir", str(self.origin), "branch", "--list",
-                                  "chore/repo-seed-sync"), "")
-        self.assert_success(self.run_sync(builtin=True))
+        self.assertIn(self.head(), result.stdout)
+        self.assertIn("Review chore/repo-seed-sync", result.stdout)
+        self.assertEqual(json.loads(self.state.read_text()), [])
 
     def test_permission_denial_preserves_preexisting_branch(self):
         self.assert_success(self.run_sync())

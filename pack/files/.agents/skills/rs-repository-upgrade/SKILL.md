@@ -17,19 +17,16 @@ script lacks, report that rather than improvising.
 ## Workflow
 
 1. Locate the newer pack: an extracted release archive or repo-seed checkout
-   containing `manifest.json` and `files/`, supplied by the user. Do not
-   download one without permission. Note its `pack_version`. Official
-   [releases](https://github.com/Trawis/repo-seed/releases) provide archives;
-   extract the selected archive and use its `pack/` directory, not the ZIP
-   itself. With permission, a shallow checkout of the intended release tag
-   is another way to acquire the pack. Substitute the verified tag and actual
-   target path in this example (run from a directory outside the target):
+   containing `manifest.json` and `files/`. With permission, obtain the
+   selected [release archive](https://github.com/Trawis/repo-seed/releases)
+   or check out its verified release tag, for example:
 
    ```bash
    git clone --branch vX.Y.Z --depth 1 https://github.com/Trawis/repo-seed.git repo-seed-source
    ```
 
-   The source directory is `repo-seed-source/pack`.
+   Use the extracted or checked-out `pack/` directory and note its
+   `pack_version`.
 2. Inspect the installed state before changing anything: `.repo-seed-state.json`
    (its schema version, pack version, profile, conventions, managed files, and
    tombstones), and the working tree for uncommitted changes. If there is no
@@ -38,24 +35,19 @@ script lacks, report that rather than improvising.
    `files/`), not the older copy in the target. Recorded profile and conventions
    are reused when you omit `--profile` and `--conventions`; omit them for a
    normal upgrade and do not change the recorded selection unless the user asks.
-   For the checkout above, the intended preview command (after inspecting the
-   target state in step 2) is:
-
-   ```bash
-   python repo-seed-source/pack/files/scripts/sync-docs.py \
-     --source repo-seed-source/pack --target /path/to/target --dry-run
-   ```
-
-   For an extracted archive, replace both source paths with the actual
-   extracted `pack/` directory. The explicit `--source` points at the
-   directory containing `manifest.json`, not at `files/`.
 4. If the script stops and asks for an explicit selection, such as a
    `--conventions` list because a recorded convention is no longer in the pack,
    do not choose for the user. Show what the script says, explain what each
    option would install or remove, and ask. If it refuses an old state file,
    report its error to the user and ask; do not work around it and do not
    download a pack without permission.
-5. Run the intended command with `--dry-run` first, and read every line: managed
+5. Run the intended command with `--dry-run` first:
+
+   ```bash
+   python <pack>/files/scripts/sync-docs.py --source <pack> --target <repo> --dry-run
+   ```
+
+   Substitute the actual pack and target directories. Read every line: managed
    files it would replace, files it would remove, modified files it would
    preserve, tombstones, state changes, and any scaffold effects. Resolve
    anything unexpected before continuing, and show the user the plan. A copy
