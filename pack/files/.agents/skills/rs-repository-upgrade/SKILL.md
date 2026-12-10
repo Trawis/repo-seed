@@ -19,7 +19,7 @@ script lacks, report that rather than improvising.
 1. Locate the newer pack: an extracted release archive or repo-seed checkout
    containing `manifest.json` and `files/`. With permission, obtain the
    selected [release archive](https://github.com/Trawis/repo-seed/releases)
-   or check out its verified release tag, for example:
+   or check out its verified release tag (replace `vX.Y.Z`), for example:
 
    ```bash
    git clone --branch vX.Y.Z --depth 1 https://github.com/Trawis/repo-seed.git repo-seed-source
@@ -44,7 +44,8 @@ script lacks, report that rather than improvising.
 5. Run the intended command with `--dry-run` first:
 
    ```bash
-   python <pack>/files/scripts/sync-docs.py --source <pack> --target <repo> --dry-run
+   python repo-seed-source/pack/files/scripts/sync-docs.py \
+     --source repo-seed-source/pack --target /path/to/target --dry-run
    ```
 
    Substitute the actual pack and target directories. Read every line: managed
