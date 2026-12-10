@@ -253,18 +253,8 @@ jobs:
               cat "$RUNNER_TEMP/pr-create.log"
               if grep -Fq 'GitHub Actions is not permitted to create or approve pull requests' "$RUNNER_TEMP/pr-create.log"; then
                 permission_hint
-                # Only roll back a new branch created by this run, with no open PR
-                # and an exact lease on the generated head. Never delete an old branch.
-                if [ -z "$remote" ] && open_prs=$(gh pr list --head "$SYNC_BRANCH" --state open --json number) &&
-                  jq -e 'type == "array" and length == 0' <<< "$open_prs" >/dev/null &&
-                  remote_git push --force-with-lease="$ref:$head" origin ":$ref"; then
-                  echo '::notice::Removed the newly created sync branch after the permission denial.'
-                else
-                  echo "::warning::Review $SYNC_BRANCH (generated head $head) and its pull requests before retrying; do not remove unrelated changes."
-                fi
-              else
-                echo "::warning::PR creation failed. Review $SYNC_BRANCH (generated head $head) and its pull requests before retrying."
               fi
+              echo "::warning::PR creation failed. Review $SYNC_BRANCH (generated head $head) and its pull requests before retrying; preserve unrelated changes."
               exit "$status"
             fi
           fi

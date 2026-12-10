@@ -350,9 +350,8 @@ Setup the repository needs:
   create and approve pull requests when using the built-in token. Before
   creating a PR, sync checks this setting if the token can read it; otherwise
   it continues and reports a specific permission denial if PR creation fails.
-  On that denial, it may remove a branch newly created by the same run only
-  if no open PR is found and the remote head still matches its generated
-  commit. Existing branches are preserved for review.
+  Failed PR creation reports the branch and generated commit for manual
+  review; it does not delete the branch.
 - Pull-request workflows triggered by `GITHUB_TOKEN` on opened, synchronize,
   or reopened events require approval. For unattended checks, pass an appropriately
   scoped personal access token or GitHub App token as `secrets.token`. See

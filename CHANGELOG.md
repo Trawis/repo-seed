@@ -11,7 +11,7 @@ Use newest entries first. Do not dump raw git commits here.
 
 ## 7.0.4 - 2026-12-10
 
-- Diagnose automatic sync PR creation permission failures, check the setting when readable, and guard recovery of a newly created sync branch.
+- Diagnose automatic sync PR creation permission failures and report the branch for manual review.
 
 ## 7.0.3 - 2026-12-01
 
