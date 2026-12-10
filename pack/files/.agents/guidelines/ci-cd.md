@@ -27,6 +27,32 @@ default labeling can introduce labels outside the canonical catalog. Preserve
 project-owned configuration, other ecosystems and security-update settings.
 See [issue guidance](issues.md) for the canonical labels.
 
+When a pinned runtime or platform blocks a framework's next major release,
+document that constraint. Prefer a dependency-specific major-version exclusion
+for routine version updates rather than ignoring the dependency entirely. For
+example, within the applicable Dependabot update entry, if the supported PHP
+version prevents a Laravel major upgrade:
+
+```yaml
+ignore:
+  - dependency-name: laravel/framework
+    update-types: ["version-update:semver-major"]
+```
+
+Revisit the exclusion when the platform changes. Check the current
+[Dependabot options](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference)
+and do not suppress security remediation. A successful update run with no PRs
+does not establish that dependencies are current or secure.
+
+Recommend enabling Dependabot alerts and security updates separately from
+scheduled version checks. Review unresolved advisories, including those blocked
+by platform constraints. Where the ecosystem supports it, run a visible
+dependency security check in CI (e.g. `composer audit` or `npm audit`), using
+the appropriate manifest/lockfile and installed dependency scope. Follow the
+project's blocking or reporting policy, but do not hide advisory results or
+treat successful version automation as a security check. Change project-owned
+configuration or hosted settings only with authorization.
+
 ## Versioning
 
 For projects with a versioned public interface, default to

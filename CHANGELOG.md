@@ -9,6 +9,10 @@ this file.
 
 Use newest entries first. Do not dump raw git commits here.
 
+## 7.0.6 - 2026-12-10
+
+- Clarify platform-bound Dependabot version exclusions, security updates, and visible dependency audits in CI.
+
 ## 7.0.5 - 2026-12-10
 
 - Extend the repository audit skill with workflow and pack version comparisons and read-only hosted setup checks.
