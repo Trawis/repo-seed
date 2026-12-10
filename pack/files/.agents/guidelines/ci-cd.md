@@ -27,31 +27,13 @@ default labeling can introduce labels outside the canonical catalog. Preserve
 project-owned configuration, other ecosystems and security-update settings.
 See [issue guidance](issues.md) for the canonical labels.
 
-When a pinned runtime or platform blocks a framework's next major release,
-document that constraint. Prefer a dependency-specific major-version exclusion
-for routine version updates rather than ignoring the dependency entirely. For
-example, within the applicable Dependabot update entry, if the supported PHP
-version prevents a Laravel major upgrade:
-
-```yaml
-ignore:
-  - dependency-name: laravel/framework
-    update-types: ["version-update:semver-major"]
-```
-
-Revisit the exclusion when the platform changes. Check the current
-[Dependabot options](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference)
-and do not suppress security remediation. A successful update run with no PRs
-does not establish that dependencies are current or secure.
-
-Recommend enabling Dependabot alerts and security updates separately from
-scheduled version checks. Review unresolved advisories, including those blocked
-by platform constraints. Where the ecosystem supports it, run a visible
-dependency security check in CI (e.g. `composer audit` or `npm audit`), using
-the appropriate manifest/lockfile and installed dependency scope. Follow the
-project's blocking or reporting policy, but do not hide advisory results or
-treat successful version automation as a security check. Change project-owned
-configuration or hosted settings only with authorization.
+Respect documented runtime and compatibility constraints when configuring
+dependency updates. Scope necessary version exclusions narrowly, review them
+when constraints change, and do not silently suppress security remediation.
+Successful update checks do not prove dependencies are secure. Recommend
+applicable vulnerability alerts and security updates separately, and make
+dependency audit findings visible in CI where supported, following the
+project's failure policy.
 
 ## Versioning
 
@@ -80,14 +62,10 @@ rank below the corresponding normal release. Build metadata (e.g.
 identifier syntax and ordering.
 
 - Follow the project's release cadence; do not automatically bump every PR.
-  Coordinate version changes with the release being prepared. For projects
-  that release on each merge, finalize the version and changelog against the
-  current base shortly before merging. If another release-bearing PR merges
-  first, update the remaining branch from the current base, recompute the
-  appropriate next version from the actual release history, and reconcile
-  changelog entries without dropping other changes. Verify release metadata
-  again before merge; do not reuse an already published version. For batched
-  releases, coordinate the version with the batch instead.
+  Coordinate version changes with the release being prepared. For concurrent
+  release-bearing PRs, verify the version and changelog against the current
+  base before merging; reconcile intervening releases and recalculate the
+  increment when needed. Preserve changelog entries and published versions.
 - Record meaningful changes in the changelog and document migration steps
   for breaking changes when applicable. Keep the canonical version, changelog,
   release tag, artifact version and release notes consistent.
