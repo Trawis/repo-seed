@@ -9,6 +9,10 @@ this file.
 
 Use newest entries first. Do not dump raw git commits here.
 
+## 7.0.9 - 2026-12-10
+
+- Explain how parallel release-bearing pull requests reconcile version and changelog changes against the current base.
+
 ## 7.0.8 - 2026-12-10
 
 - Clarify branch cleanup fallback, dependent GitHub Flow branches, and generated squash commit suffixes.

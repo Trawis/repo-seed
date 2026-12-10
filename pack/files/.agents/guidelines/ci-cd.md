@@ -80,7 +80,14 @@ rank below the corresponding normal release. Build metadata (e.g.
 identifier syntax and ordering.
 
 - Follow the project's release cadence; do not automatically bump every PR.
-  Coordinate version changes with the release being prepared.
+  Coordinate version changes with the release being prepared. For projects
+  that release on each merge, finalize the version and changelog against the
+  current base shortly before merging. If another release-bearing PR merges
+  first, update the remaining branch from the current base, recompute the
+  appropriate next version from the actual release history, and reconcile
+  changelog entries without dropping other changes. Verify release metadata
+  again before merge; do not reuse an already published version. For batched
+  releases, coordinate the version with the batch instead.
 - Record meaningful changes in the changelog and document migration steps
   for breaking changes when applicable. Keep the canonical version, changelog,
   release tag, artifact version and release notes consistent.
