@@ -1,6 +1,6 @@
 ---
 name: rs-technical-design
-description: Investigates and writes a scoped technical design for a substantial proposed change. Use when explicitly asked for a technical design or specification, or when a change spans multiple components, public contracts, persistence, migration, security, concurrency, compatibility, or difficult rollback. To review existing architecture instead, use rs-architecture-review.
+description: Investigates and writes a scoped technical design for a substantial proposed change. Use when explicitly asked for a technical design or specification, or when a change spans multiple components, public contracts, persistence, migration, security, concurrency, compatibility, or difficult rollback.
 ---
 
 # Technical Design
@@ -12,17 +12,11 @@ Do not implement the proposed change unless implementation is also requested.
 
 ## Workflow
 
-1. Confirm scope and acceptance criteria; inspect current implementation and
-   relevant requirements, tests, configuration and contracts.
-2. Separate verified current state, proposed behavior and unresolved facts.
-   Create a design only when requested or the documentation guidance's
-   technical-design threshold is met.
-3. Use `docs/templates/tsd.template.md` when appropriate. Keep the live design
-   under `docs/project/designs/<short-name>.md` unless local rules differ.
-4. Describe the scoped change, non-goals, affected boundaries and contracts,
-   relevant migration, failure, security and concurrency risks, rollout/backout
-   and validation. Prefer one recommended design; include alternatives only
-   for meaningful tradeoffs.
-5. Check that the design is implementable and traceable to evidence or
-   explicit requirements. Report unresolved decisions and assumptions rather
-   than inventing intent or rationale.
+1. Confirm the scope, acceptance criteria and applicable design threshold in
+   `.agents/guidelines/documentation.md`. Inspect the current contracts.
+2. Use `docs/templates/tsd.template.md` when appropriate and save the live
+   design under `docs/project/designs/<short-name>.md` unless local rules
+   differ. Never edit the managed template.
+3. Separate verified current state from the proposal and unresolved decisions.
+   Check the design against the applicable requirements and report blockers
+   before implementation.

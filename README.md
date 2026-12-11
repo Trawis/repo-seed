@@ -9,10 +9,9 @@ Reusable coding-agent guidance and project-document templates with a small sync 
 ## What It Provides
 
 - portable `AGENTS.md` guidance with a `CLAUDE.md` wrapper;
-- Codex and Claude Code skills for code review, bug fixing, refactoring,
-  dependency upgrades, issues, TDD, code simplification, architecture review,
-  repository audit, bootstrap and upgrade, technical design, and documentation
-  bootstrap;
+- portable skills for repository acceptance review, issue authoring and
+  implementation, repository audit, bootstrap and upgrade, technical design,
+  and documentation bootstrap;
 - documentation, Git, CI/CD, and issue guidance, separate from language
   conventions;
 - a shared label catalog, with an optional tool to sync hosted GitHub labels;
@@ -112,17 +111,26 @@ scaffolds    = optional project documents, created only when needed
 | `app` | Library plus FSD and user-guide templates |
 | `game` | Library plus a GDD template |
 
-All profiles get the same agent instructions, guidance, and core skills (code
-review, bug fixing, refactoring, dependency upgrades, issues, TDD, code
-simplification, repository audit, bootstrap, and upgrade). `library`, `app`, and
-`game` also get `rs-technical-design`, `rs-documentation-bootstrap`, and
-`rs-architecture-review`. A profile never installs a language convention.
+All profiles install six core skills: `rs-code-review`, `rs-issue-authoring`,
+`rs-issue-implementation`, `rs-repository-audit`, `rs-repository-bootstrap`,
+and `rs-repository-upgrade`. The `library`, `app`, and `game` profiles also
+install `rs-technical-design` and `rs-documentation-bootstrap`. A profile
+never installs a language convention. Both agent skill surfaces receive the
+same files. Since v7.0.0 retained skill names use the `rs-` prefix.
 
-Since v7.0.0, all distributed skills use the `rs-` prefix, for example
-`rs-code-review` and `rs-bug-fix`. Replace old invocations and references by
-prepending `rs-`. Sync retires old recorded managed files when their hashes
-match; modified retired files are preserved and reported. Review those files
-before removing them. Unrecorded original skills at old paths are untouched.
+### Upgrading to v8
+
+Version 8 retires six general engineering skills: `rs-bug-fix`, `rs-refactor`,
+`rs-code-simplification`, `rs-test-driven-development`,
+`rs-dependency-upgrade`, and `rs-architecture-review`. Use the agent's normal
+capabilities for those tasks with the applicable project guidance. Remove or
+update explicit references to retired names in project-owned instructions.
+
+Use the v8 pack's sync script with `--dry-run` before applying the upgrade.
+Unchanged recorded retired files, including notices, are removed from both
+skill surfaces. Locally modified files are preserved as tombstones; unrecorded
+files are left alone. Review preserved files and resolve them deliberately.
+No profile or convention change is required.
 
 The first sync needs `--profile`. Later syncs reuse the recorded profile.
 

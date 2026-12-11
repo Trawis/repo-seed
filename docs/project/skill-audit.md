@@ -40,47 +40,33 @@ upstream defects were not reviewed.
 | `rs-code-simplification` | New, derived (`addyosmani/agent-skills`) | Behavior-preservation test, project conventions, clarity over cleverness, one change at a time, modified tests signal a behavior change | `simplify-ignore` hook, slash commands, plugin manifest, evals, language examples, per-change commits |
 | `rs-architecture-review` | New, derived (`improve-codebase-architecture`, with `codebase-design`) | Scoping, reading existing decisions first, friction questions, deletion test, seam discipline, ranking by strength | Generated HTML report, mandatory glossary and ADR files, grilling loop, design-it-twice sub-agents, proposing interfaces |
 
-Derived skills have a `pack/skill-sources.json` entry. `rs-architecture-review`
-stays read-only and separate from `rs-technical-design`, and `rs-code-simplification`
-stays separate from `rs-refactor` by excluding behavior, compatibility, and
-structural change.
+The preceding decisions describe the original adoption and are retained as
+historical context. See the pinned upstream revisions and prior releases for
+attribution and notices.
 
-No skill was split or retired. Skills are edited under `.agents/skills/`. The pack ships only that
-tree, and `sync-docs.py` installs the same files under `.claude/skills/`, so both surfaces stay identical in targets.
+## v8 consolidation (#247)
 
-## Consolidation review (2026-12-11, #247)
-
-The original upstream adaptation decisions above remain historical evidence.
-This review compares the current fourteen skill bodies against distributed
-AGENTS.md and task-loaded guidelines. The [Claude Code capability
-documentation](https://code.claude.com/docs/en/how-claude-code-works) and
-[Codex prompting guide](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide)
-describe native repository inspection, editing and validation; this establishes
-capability, not equivalent compliance with these skills.
-
-| Skill | Decision in this revision | Distinct behavior to preserve or compare |
+| Skill | Decision | Reason |
 |---|---|---|
-| rs-code-review | Reduce | Fixed comparison base, issue acceptance coverage, evidence and validation |
-| rs-technical-design | Reduce | Design threshold, live design location, template, no implicit implementation |
+| rs-code-review | Reduce | Repository rules and acceptance review |
+| rs-technical-design | Reduce | Project design threshold, template and ownership |
 | rs-documentation-bootstrap | Keep | Evidence-only documentation and optional project-owned context |
-| rs-issue-authoring | Keep | Canonical issue contract, duplicate search, security reporting and hosted authorization |
-| rs-issue-implementation | Keep | Live issue and acceptance conditions, scope and hosted authorization |
-| rs-repository-audit | Keep | Offline sync audit, ownership and caller-reference reporting |
-| rs-repository-bootstrap | Keep | Explicit selection, preview and first-install ownership |
-| rs-repository-upgrade | Keep | Newer source script, recorded selection, overwrite preview and verification |
-| rs-code-simplification | Keep pending comparison | Exact behavior preservation and test equivalence versus refactoring |
-| rs-refactor | Keep pending comparison | Supported behavior, compatibility boundaries and structural cleanup |
-| rs-bug-fix | Keep pending comparison | Reproduction loop, root cause, visual verification and stop conditions |
-| rs-test-driven-development | Keep pending comparison | Explicit red-green-refactor with meaningful failing test |
-| rs-dependency-upgrade | Keep pending comparison | Current migration evidence, lockfile and supported-runtime constraints |
-| rs-architecture-review | Keep pending comparison | Read-only evidence-backed architecture friction and design boundary |
+| rs-issue-authoring | Keep | Canonical issue contract and authorization |
+| rs-issue-implementation | Keep | Issue scope, acceptance and authorization |
+| rs-repository-audit | Keep | Pack audit and ownership classification |
+| rs-repository-bootstrap | Keep | Explicit selection and first-install safety |
+| rs-repository-upgrade | Keep | Source script, selection and ownership-safe upgrade |
+| rs-bug-fix | Retire | General debugging and reproduction |
+| rs-refactor | Retire | General structural changes |
+| rs-code-simplification | Retire | General readability and behavior preservation |
+| rs-test-driven-development | Retire | General test-first workflow |
+| rs-dependency-upgrade | Retire | General dependency migration |
+| rs-architecture-review | Retire | General architecture analysis |
 
-Static comparison identifies overlap in the last six skills, but the distinct
-safeguards above are not demonstrated to survive retirement. No representative
-agent runs with and without those skills were available in this review.
-Retain names, manifest entries, licenses, notices and cross-references rather
-than manufacturing a major release. Before deciding retirement, compare the
-same scoped tasks with and without each candidate in separate sessions: verify
-the identified safeguards and project contracts, record actual outcomes, and
-only then decide whether a breaking removal is warranted. No new always-loaded
-generic rules are needed.
+The maintainer approved the breaking reduction from 14 to 8. General
+engineering tasks use the agent's native capabilities and existing project
+rules, without aliases, new generic skills or always-loaded replacement
+instructions. Comparative Claude Code/Codex sessions were not run; equivalent
+agent compliance is not established. The three upstream-derived skills are
+retired with their managed notices and active provenance entries; historical
+attribution remains in prior releases and this record.
