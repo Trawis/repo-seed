@@ -341,15 +341,18 @@ project-owned; remove the separate audit caller only if you want sync-only.
 An existing sync branch without a matching ownership record, including legacy
 sync PRs, requires maintainer review. Preserve unrelated work, then resolve or
 close the legacy update and remove its branch deliberately before retrying.
-If a run was interrupted between pushing and recording its head in the PR,
-review the branch and recover it manually rather than bypassing ownership.
+If PR creation failed or a run was interrupted before recording its head in
+the PR, a retry cannot adopt the unrecorded branch. Review
+`chore/repo-seed-sync` and its pull requests. Preserve unrelated work and
+confirm that no valid pull request would be lost, then delete the unrecorded
+branch and re-run the workflow. Do not bypass the ownership check.
 
 Setup the repository needs:
 
 - Settings, Actions, General, Workflow permissions: allow GitHub Actions to
   create and approve pull requests when using the built-in token. Failed PR
-  creation reports the branch and generated commit for manual review; it does
-  not delete the branch.
+  creation reports the branch and generated commit for the manual recovery
+  described above; it does not delete the branch.
 - Pull-request workflows triggered by `GITHUB_TOKEN` on opened, synchronize,
   or reopened events require approval. For unattended checks, pass an appropriately
   scoped personal access token or GitHub App token as `secrets.token`. See
