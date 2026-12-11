@@ -9,6 +9,12 @@ this file.
 
 Use newest entries first. Do not dump raw git commits here.
 
+## 8.0.0 - 2026-12-11
+
+- Remove six general engineering skills (bug fix, refactor, code simplification, TDD, dependency upgrade, architecture review). Retain eight repository-focused skills and shorten review/design guidance.
+- Clarify optional project context during documentation bootstrap.
+- Breaking change: review retired skill references and ownership-safe upgrade guidance in the README. No changes to sync selection or state schemas.
+
 ## 7.0.6 - 2026-12-11
 
 - Document optional project-owned custom conventions without changing selection or sync behavior.

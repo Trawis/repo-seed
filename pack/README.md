@@ -22,17 +22,15 @@ languages and tools you use (`angular`, `c`, `cpp`, `csharp`, `css`, `dart`,
 `swift`, `typescript`, `unity`, `vue`).
 A fresh sync installs none by default.
 
-Every profile installs Codex and Claude Code skills for code review, bug fixing,
-refactoring, dependency upgrades, issues, TDD, code simplification, repository
-audit, bootstrap, and upgrade. `library`, `app`, and `game` also install
-`rs-technical-design`, `rs-documentation-bootstrap`, and `rs-architecture-review`. Git, CI/CD,
+Every profile installs `rs-code-review`, `rs-issue-authoring`,
+`rs-issue-implementation`, `rs-repository-audit`, `rs-repository-bootstrap`,
+and `rs-repository-upgrade`. The `library`, `app`, and `game` profiles also
+install `rs-technical-design` and `rs-documentation-bootstrap`. Git, CI/CD,
 documentation, and language rules stay in `.agents/` guidance.
 
-Since v7.0.0, all distributed skills use the `rs-` prefix, for example
-`rs-code-review` and `rs-bug-fix`. Replace old invocations and references by
-prepending `rs-`. Sync retires old recorded managed files when their hashes
-match; modified retired files are preserved and reported. Review those files
-before removing them. Unrecorded original skills at old paths are untouched.
+Version 8 retires six general engineering skills. See the [v8 migration
+guidance](https://github.com/Trawis/repo-seed#upgrading-to-v8) for the removed
+names and ownership-safe upgrade procedure.
 
 Add only the scaffolding you need:
 

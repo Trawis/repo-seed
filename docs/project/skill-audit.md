@@ -40,10 +40,33 @@ upstream defects were not reviewed.
 | `rs-code-simplification` | New, derived (`addyosmani/agent-skills`) | Behavior-preservation test, project conventions, clarity over cleverness, one change at a time, modified tests signal a behavior change | `simplify-ignore` hook, slash commands, plugin manifest, evals, language examples, per-change commits |
 | `rs-architecture-review` | New, derived (`improve-codebase-architecture`, with `codebase-design`) | Scoping, reading existing decisions first, friction questions, deletion test, seam discipline, ranking by strength | Generated HTML report, mandatory glossary and ADR files, grilling loop, design-it-twice sub-agents, proposing interfaces |
 
-Derived skills have a `pack/skill-sources.json` entry. `rs-architecture-review`
-stays read-only and separate from `rs-technical-design`, and `rs-code-simplification`
-stays separate from `rs-refactor` by excluding behavior, compatibility, and
-structural change.
+The preceding decisions describe the original adoption and are retained as
+historical context. See the pinned upstream revisions and prior releases for
+attribution and notices.
 
-No skill was split or retired. Skills are edited under `.agents/skills/`. The pack ships only that
-tree, and `sync-docs.py` installs the same files under `.claude/skills/`, so both surfaces stay identical in targets.
+## v8 consolidation (#247)
+
+| Skill | Decision | Reason |
+|---|---|---|
+| rs-code-review | Reduce | Repository rules and acceptance review |
+| rs-technical-design | Reduce | Project design threshold, template and ownership |
+| rs-documentation-bootstrap | Keep | Evidence-only documentation and optional project-owned context |
+| rs-issue-authoring | Keep | Canonical issue contract and authorization |
+| rs-issue-implementation | Keep | Issue scope, acceptance and authorization |
+| rs-repository-audit | Keep | Pack audit and ownership classification |
+| rs-repository-bootstrap | Keep | Explicit selection and first-install safety |
+| rs-repository-upgrade | Keep | Source script, selection and ownership-safe upgrade |
+| rs-bug-fix | Retire | General debugging and reproduction |
+| rs-refactor | Retire | General structural changes |
+| rs-code-simplification | Retire | General readability and behavior preservation |
+| rs-test-driven-development | Retire | General test-first workflow |
+| rs-dependency-upgrade | Retire | General dependency migration |
+| rs-architecture-review | Retire | General architecture analysis |
+
+The maintainer approved the breaking reduction from 14 to 8. General
+engineering tasks use the agent's native capabilities and existing project
+rules, without aliases, new generic skills or always-loaded replacement
+instructions. Comparative Claude Code/Codex sessions were not run; equivalent
+agent compliance is not established. The three upstream-derived skills are
+retired with their managed notices and active provenance entries; historical
+attribution remains in prior releases and this record.
