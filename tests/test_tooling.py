@@ -525,6 +525,10 @@ if operation == "list":
     sys.exit(0)
 
 if operation == "create":
+    error = os.environ.get("SYNC_CREATE_ERROR")
+    if error:
+        print(error, file=sys.stderr)
+        sys.exit(7)
     prs.append({"number": len(prs) + 1, "state": "OPEN",
                 "headRefOid": head(), "isCrossRepository": False,
                 "body": Path(args[args.index("--body-file") + 1]).read_text()})
@@ -561,7 +565,7 @@ with actions.open("a") as log:
         self.git("config", "user.email", "test@example.invalid", cwd=target)
         return target
 
-    def run_sync(self, content="new\n", *, changed=True, target=None):
+    def run_sync(self, content="new\n", *, changed=True, target=None, create_error=""):
         target = target or self.clone()
         if changed:
             (target / "AGENTS.md").write_text(content, encoding="utf-8")
@@ -575,6 +579,7 @@ with actions.open("a") as log:
             "SYNC_BASE": "main",
             "CHANGED": "true" if changed else "false",
             "GH_TOKEN": "test-token",
+            "SYNC_CREATE_ERROR": create_error,
             "RUNNER_TEMP": str(self.root),
             "PACK_TAG": "v6.19.0",
         }
@@ -606,6 +611,26 @@ with actions.open("a") as log:
         self.assert_success(self.run_sync("newer\n"))
         self.assertEqual(self.head(), updated)
         self.assertEqual(self.actions.read_text().splitlines(), ["create", "edit", "close", "create"])
+
+    def test_create_failure_reports_recovery_and_preserves_branch(self):
+        for error, denied in (
+            ("GraphQL: GitHub Actions is not permitted to create or approve pull requests", True),
+            ("network failure", False),
+        ):
+            with self.subTest(error=error):
+                result = self.run_sync(create_error=error)
+                self.assertEqual(result.returncode, 7)
+                self.assertIn(error, result.stderr)
+                self.assertEqual("::error::" in result.stdout, denied)
+                self.assertIn(self.head(), result.stdout)
+                self.assertIn("::warning::", result.stdout)
+                self.assertEqual(json.loads(self.state.read_text()), [])
+                head = self.head()
+                retry = self.run_sync()
+                self.assertNotEqual(retry.returncode, 0)
+                self.assertIn("no verified ownership", retry.stdout)
+                self.assertEqual(self.head(), head)
+                self.git("--git-dir", str(self.origin), "branch", "-D", "chore/repo-seed-sync")
 
     def test_refuse_human_commit_on_owned_branch(self):
         self.assert_success(self.run_sync())

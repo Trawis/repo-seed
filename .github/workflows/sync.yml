@@ -226,6 +226,16 @@ jobs:
           if [ -n "$number" ]; then
             gh pr edit "$number" --title "Update repo-seed files to $PACK_TAG" --body-file "$RUNNER_TEMP/pr-body.md"
           else
-            gh pr create --head "$SYNC_BRANCH" --base "$SYNC_BASE" \
-              --title "Update repo-seed files to $PACK_TAG" --body-file "$RUNNER_TEMP/pr-body.md"
+            if output=$(gh pr create --head "$SYNC_BRANCH" --base "$SYNC_BASE" \
+              --title "Update repo-seed files to $PACK_TAG" --body-file "$RUNNER_TEMP/pr-body.md" 2>&1); then
+              printf '%s\n' "$output"
+            else
+              status=$?
+              printf '%s\n' "$output" >&2
+              if [[ "$output" == *"GitHub Actions is not permitted to create or approve pull requests"* ]]; then
+                echo '::error::Allow GitHub Actions to create and approve pull requests in Settings > Actions > General > Workflow permissions, or configure an appropriately scoped custom token.'
+              fi
+              echo "::warning::Review $SYNC_BRANCH (generated head $head) and its pull requests. If it has no verified ownership record, preserve unrelated work and confirm no valid PR would be lost before deleting the branch, then re-run the workflow. See https://github.com/Trawis/repo-seed#automatic-sync-pull-request."
+              exit "$status"
+            fi
           fi

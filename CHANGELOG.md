@@ -9,6 +9,10 @@ this file.
 
 Use newest entries first. Do not dump raw git commits here.
 
+## 7.0.4 - 2026-12-11
+
+- Clarify automatic sync PR creation permission failures and manual recovery.
+
 ## 7.0.3 - 2026-12-01
 
 Clarified Semantic Versioning, release authorization and version consistency across GitHub Flow and GitFlow. Documented issue-linked hotfix branches, version-based release branches and project-specific release policies without introducing tooling or workflow changes.
