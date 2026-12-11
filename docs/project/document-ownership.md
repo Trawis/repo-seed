@@ -29,7 +29,8 @@ This document defines ownership only. Usage belongs in `README.md`.
 
 ## Project-Owned Target Paths
 
-- `.agents/project.md` and child `AGENTS.md` files
+- `.agents/project.md`, optional `.agents/custom/` files explicitly referenced
+  from project instructions, and child `AGENTS.md` files
 - root `README.md`, `CHANGELOG.md`, `.gitignore`, and `.editorconfig`
 - `docs/project/`
 - scaffolded GitHub issue files, `.github/pull_request_template.md`, and the optional

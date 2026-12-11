@@ -851,6 +851,30 @@ class ConventionSelectionTests(unittest.TestCase):
                 )
             )
 
+    def test_custom_conventions_are_project_owned(self):
+        with tempfile.TemporaryDirectory() as temp:
+            target = Path(temp)
+            sync.synchronize(PACK_ROOT, target, "minimal", conventions=frozenset({"python"}))
+            custom = target / ".agents/custom"
+            self.assertFalse(custom.exists())
+            custom.mkdir()
+            rules = custom / "database.md"
+            content = b"Project-specific database rules.\n"
+            rules.write_bytes(content)
+            (target / ".agents/project.md").write_text(
+                "For database work, read .agents/custom/database.md.\n", encoding="utf-8",
+            )
+
+            sync.synchronize(PACK_ROOT, target, "minimal")
+            sync.synchronize(PACK_ROOT, target, "minimal", conventions=frozenset({"csharp"}))
+
+            self.assertEqual(rules.read_bytes(), content)
+            state = json.loads((target / ".repo-seed-state.json").read_text(encoding="utf-8"))
+            self.assertNotIn(".agents/custom/database.md", state["managed_files"])
+            self.assertNotIn(".agents/custom/database.md", state["tombstones"])
+            report = sync.audit_target(PACK_ROOT, target, "minimal")
+            self.assertTrue(any(line.endswith("no drift detected") for line in report))
+
     def test_unknown_convention_is_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
             target = Path(temp)
