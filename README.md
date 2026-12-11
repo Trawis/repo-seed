@@ -65,7 +65,7 @@ pre-sync commit or backup. Restore affected files and state together if
 needed, or review a fresh dry run and audit with the same pack and selections
 before rerunning. Do not repair state by hand. Forced process termination,
 power loss and concurrent changes are not covered by this recovery report;
-a terminated process may leave a temporary `.repo-seed-*` directory. Inspect
+a terminated process may leave a temporary `.repo-seed-staging-*` directory. Inspect
 it before removing it. Each target keeps `.repo-seed-state.json` as committed
 ownership metadata.
 

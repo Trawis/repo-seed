@@ -1743,7 +1743,27 @@ class SyncBehaviorTests(unittest.TestCase):
             self.assertTrue((target / "AGENTS.md").is_file())
             self.assertEqual(wrapper.read_bytes(), b"before\n")
             self.assertFalse((target / ".repo-seed-state.json").exists())
-            self.assertFalse(list(target.rglob(".repo-seed-*")))
+            self.assertFalse(list(target.rglob(".repo-seed-staging-*")))
+
+    def test_keyboard_interrupt_reports_recovery_and_propagates(self):
+        with tempfile.TemporaryDirectory() as temp:
+            target = Path(temp)
+            existing = target / "AGENTS.md"
+            existing.write_bytes(b"before\n")
+            stderr = io.StringIO()
+
+            def interrupted_copy(source, destination):
+                Path(destination).write_bytes(b"incomplete")
+                raise KeyboardInterrupt
+
+            with mock.patch.object(sync.shutil, "copy2", side_effect=interrupted_copy):
+                with contextlib.redirect_stderr(stderr):
+                    with self.assertRaises(KeyboardInterrupt):
+                        sync.synchronize(PACK_ROOT, target, "minimal")
+
+            self.assertIn("copy AGENTS.md", stderr.getvalue())
+            self.assertEqual(existing.read_bytes(), b"before\n")
+            self.assertFalse(list(target.rglob(".repo-seed-staging-*")))
 
     def test_prune_failure_reports_completed_removals(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -1794,7 +1814,7 @@ class SyncBehaviorTests(unittest.TestCase):
             self.assertIn("copy .agents/conventions/csharp.md", completed)
             self.assertIn("state .repo-seed-state.json", pending)
             self.assertEqual(state.read_bytes(), before)
-            self.assertFalse(list(target.rglob(".repo-seed-*")))
+            self.assertFalse(list(target.rglob(".repo-seed-staging-*")))
             sync.synchronize(PACK_ROOT, target, "minimal", conventions=frozenset({"csharp"}), dry_run=True)
             sync.synchronize(PACK_ROOT, target, "minimal", conventions=frozenset({"csharp"}))
             self.assertEqual(json.loads(state.read_text(encoding="utf-8"))["conventions"], ["csharp"])

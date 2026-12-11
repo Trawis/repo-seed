@@ -575,7 +575,7 @@ def local_changes_diff(source: Path, target: Path, path: str) -> str:
 def replace_file(target: Path, write: Callable[[Path], object]) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     # Stage beside the destination so replacement does not cross filesystems.
-    with tempfile.TemporaryDirectory(prefix=".repo-seed-", dir=target.parent) as directory:
+    with tempfile.TemporaryDirectory(prefix=".repo-seed-staging-", dir=target.parent) as directory:
         staged = Path(directory) / "replacement"
         write(staged)
         staged.replace(target)
@@ -1200,7 +1200,11 @@ def synchronize(
             "Restore affected files and state from that baseline if needed, or review --dry-run and --audit "
             "with the same pack and selections before rerunning.",
         ]
-        raise OSError("\n".join(lines)) from ex
+        message = "\n".join(lines)
+        if isinstance(ex, KeyboardInterrupt):
+            print(message, file=sys.stderr)
+            raise
+        raise OSError(message) from ex
     return actions
 
 
