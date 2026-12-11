@@ -9,6 +9,10 @@ this file.
 
 Use newest entries first. Do not dump raw git commits here.
 
+## 7.0.6 - 2026-12-11
+
+- Document optional project-owned custom conventions without changing selection or sync behavior.
+
 ## 7.0.5 - 2026-12-11
 
 - Clarify repo-seed caller/version reporting and authorized upgrade source paths.

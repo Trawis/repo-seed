@@ -134,6 +134,14 @@ python pack/files/scripts/sync-docs.py --target . --conventions csharp,unity
 A fresh sync with no `--conventions` installs none. Changing the selection
 removes unchanged unselected files and keeps modified ones.
 
+Keep project-specific rules in `.agents/project.md` or scoped `AGENTS.md`
+files. For larger sets, optionally put convention files under the project-owned
+`.agents/custom/` directory and reference them explicitly from those instructions
+(for example, "For database work, read `.agents/custom/database.md`"). Load
+only relevant files using the existing instruction precedence. Do not edit
+managed conventions or pass custom names to `--conventions`; repo-seed does
+not create or scan the custom directory.
+
 ```text
 C# desktop application:     profile app,     conventions csharp
 Unity game:                 profile game,    conventions csharp,unity

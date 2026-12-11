@@ -29,16 +29,12 @@ Project Tools ─ optional utilities ──► development / build / host tasks
 
 Arrows describe optional adoption or distribution, not shared runtime
 dependencies. A project can use any resource without adopting the others.
-For example, the PHP seed's optional modules are maintained in Project Plugins;
-the PHP Web Push module requires the PWA module, as declared in its metadata.
 An application's routes, authorization, configuration, dependency lockfiles,
 deployment and operational validation belong to that application.
 
 Repo Seed's [ownership contract](document-ownership.md) governs only its
 managed assets. Starter and module code copied into an application is
-maintained by that application; Repo Seed does not synchronize it. The
-standalone archive verifier in Project Tools may be used independently and
-is not required by the pack.
+maintained by that application; Repo Seed does not synchronize it.
 
 ## Versions and compatibility
 
@@ -61,7 +57,8 @@ is not required by the pack.
 
 Each repository owns the build, validation and release artifacts for its
 components. Verify applicable archive checksums and review release notes before
-adopting an update. Published versions are immutable. Communicate incompatible
+adopting an update. Repo Seed's published releases are immutable; the other
+repositories define their own release policies. Communicate incompatible
 changes in the owning component's changelog/release notes and document the
 required migration before adoption; do not imply that another repository
 automatically upgrades or supports that change.
