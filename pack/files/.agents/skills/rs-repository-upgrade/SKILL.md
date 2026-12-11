@@ -19,8 +19,14 @@ script lacks, report that rather than improvising.
 1. Locate the newer pack: an extracted release archive or repo-seed checkout
    containing `manifest.json` and `files/`. With permission, obtain the
    selected [release archive](https://github.com/Trawis/repo-seed/releases)
-   or check out its verified release tag outside the target working tree.
-   Use the extracted or checked-out `pack/` directory and note its `pack_version`.
+   or clone its verified release tag outside the target working tree, for example:
+
+   ```bash
+   git clone --branch vX.Y.Z --depth 1 https://github.com/Trawis/repo-seed.git /path/to/repo-seed-source
+   ```
+
+   Replace the tag and path; use the extracted or checked-out `pack/` directory
+   and note its `pack_version`.
 2. Inspect the installed state before changing anything: `.repo-seed-state.json`
    (its schema version, pack version, profile, conventions, managed files, and
    tombstones), and the working tree for uncommitted changes. If there is no

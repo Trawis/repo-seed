@@ -52,9 +52,9 @@ the repository clearly uses `develop` or `dev`.
   `feature/215-sync-improvements`); otherwise use
   `feature/<short-kebab-description>` (e.g. `feature/update-readme`). An issue
   is not mandatory. For multiple issues, use the primary issue number.
-- For dependent PRs, stack only when repository policy permits; merge prerequisites
-  first, coordinate branch cleanup, then retarget/update and verify the remaining
-  diff, especially after squash merges.
+- Base dependent PRs on their prerequisites only when repository policy permits;
+  merge prerequisites first, coordinate branch cleanup, then retarget/update and
+  verify the remaining diff, especially after squash merges.
 - Keep commits focused: one logical change each.
 - Default to plain imperative PR titles (e.g. `Improve sync reliability`),
   preferably at most 72 characters, without issue numbers, Conventional
