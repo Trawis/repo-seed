@@ -1128,16 +1128,6 @@ def synchronize(
     state_path = safe_child(target_root, manifest.state_file, "managed state path")
     validate_parent_directory(state_path, target_root, "Managed state")
 
-    output_paths = {Path(asset.path) for asset in selected}
-    output_paths.add(Path(manifest.state_file))
-    output_paths.update(
-        Path(asset.scaffold_target) for asset in scaffold_assets if asset.scaffold_target is not None
-    )
-    for path in sorted(output_paths):
-        for parent in path.parents:
-            if parent in output_paths:
-                raise ValueError(f"Sync output paths conflict: {parent} and {path}")
-
     # Read every comparable file first so a non-UTF-8 file stops the run before any write.
     comparable = {asset.path for asset in selected}
     comparable.update(
@@ -1174,6 +1164,16 @@ def synchronize(
     # Exercise every read, comparison and scaffold render before modifying files.
     plan: list[SyncAction] = []
     apply(True, plan)
+    # A skipped, existing scaffold destination may legitimately be a directory.
+    output_paths = {Path(asset.path) for asset in selected}
+    output_paths.add(Path(manifest.state_file))
+    output_paths.update(
+        Path(action.path) for action in plan if action.action in {"scaffold", "upgrade"}
+    )
+    for path in sorted(output_paths):
+        for parent in path.parents:
+            if parent in output_paths:
+                raise ValueError(f"Sync output paths conflict: {parent} and {path}")
     if dry_run:
         return plan
 

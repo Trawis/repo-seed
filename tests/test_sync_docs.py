@@ -1675,6 +1675,25 @@ class SyncBehaviorTests(unittest.TestCase):
                 sync.synchronize(PACK_ROOT, target, "minimal")
             self.assertEqual(agents.read_text(encoding="utf-8"), "preserve me\n")
 
+    def test_conflicting_output_paths_are_rejected_before_writes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            pack = root / "pack"
+            shutil.copytree(PACK_ROOT, pack)
+            manifest_path = pack / "manifest.json"
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            for asset in manifest["assets"]:
+                if asset.get("scaffold_target") == "README.md":
+                    asset["scaffold_target"] = "AGENTS.md/README.md"
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            target = root / "target"
+            target.mkdir()
+
+            with self.assertRaises(ValueError):
+                sync.synchronize(pack, target, "minimal", scaffold_project_files=True)
+
+            self.assertEqual(list(target.iterdir()), [])
+
     def test_invalid_source_is_rejected_before_target_writes(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -1734,6 +1753,32 @@ class SyncBehaviorTests(unittest.TestCase):
             self.assertEqual(wrapper.read_bytes(), b"before\n")
             self.assertFalse((target / ".repo-seed-state.json").exists())
             self.assertFalse(list(target.rglob(".repo-seed-*")))
+
+    def test_prune_failure_reports_completed_removals(self):
+        with tempfile.TemporaryDirectory() as temp:
+            target = Path(temp)
+            sync.synchronize(PACK_ROOT, target, "minimal", conventions=frozenset({"csharp", "python"}))
+            first = target / ".agents/conventions/csharp.md"
+            second = target / ".agents/conventions/python.md"
+            state = target / ".repo-seed-state.json"
+            before = state.read_bytes()
+            original_unlink = Path.unlink
+
+            def fail_unlink(path, *args, **kwargs):
+                if path == second:
+                    raise OSError("injected removal failure")
+                return original_unlink(path, *args, **kwargs)
+
+            with mock.patch.object(Path, "unlink", new=fail_unlink):
+                with self.assertRaises(OSError) as caught:
+                    sync.synchronize(PACK_ROOT, target, "minimal", conventions=frozenset())
+
+            completed, pending = str(caught.exception).split("Planned changes not confirmed:", 1)
+            self.assertIn("remove .agents/conventions/csharp.md", completed)
+            self.assertIn("remove .agents/conventions/python.md", pending)
+            self.assertFalse(first.exists())
+            self.assertTrue(second.is_file())
+            self.assertEqual(state.read_bytes(), before)
 
     def test_state_replacement_failure_preserves_previous_state_and_allows_reviewed_retry(self):
         with tempfile.TemporaryDirectory() as temp:
