@@ -1,12 +1,12 @@
 ---
 name: rs-repository-audit
-description: Audits a repository that uses or is expected to use repo-seed for drift and adoption setup, reporting actionable findings without changing anything. Use when asked to audit, check, validate, compare, or find drift in a repo-seed repository, including stale artifacts and competing agent guidance. To apply updates use rs-repository-upgrade.
+description: Audits a repository that uses or is expected to use repo-seed for drift from its installed state and reports an actionable findings list without changing anything. Use when asked to audit, check, validate, compare, or find drift in a repo-seed repository, including stale artifacts and competing agent guidance. To apply updates use rs-repository-upgrade.
 ---
 
 # Repository Audit
 
 Follow the applicable `AGENTS.md` files and `.agents/project.md` when it exists.
-This skill covers repo-seed drift and relevant adoption setup only. Use `rs-code-review` for general code review
+This skill covers repo-seed drift only. Use `rs-code-review` for general code review
 and do not repeat the coding guidance in `AGENTS.md` or `.agents/guidelines/`.
 
 The audit is read-only. Do not edit files or run a writing sync unless the user
@@ -39,16 +39,11 @@ separately asks for fixes.
    a thin wrapper, or `.agents/project.md` restating managed rules), skills
    under `.agents/skills/` or `.claude/skills/` whose names or purposes
    overlap a managed skill, and differences between the two skill surfaces.
-6. When relevant to the audit scope, inspect actual repo-seed workflow callers.
-   Report their refs, pack selection (explicit pin or default), installed pack
-   and comparison source separately; different versions alone are not drift.
+6. For applicable repo-seed automation, report actual caller refs and pack pins
+   or default selection separately from installed/source versions; differing
+   workflow refs alone are not managed drift. When diagnosing automation, check
+   relevant setup with authorized read-only access and report unavailable evidence.
    Open other project-owned files only when needed to explain a finding.
-   For hosted targets, use authorized read-only access to check applicable
-   setup: automated PR creation permissions, dependency alerts/security
-   updates, and merged-branch cleanup. Respect project and host policy; report
-   confirmed enabled, disabled, not applicable or unverifiable states with
-   evidence. Missing access or ambiguous results do not prove a setting is
-   disabled. Do not query hosted state for an offline-only audit.
 7. Verify each candidate finding before reporting it. Do not report style-only
    points or speculative cleanup.
 
@@ -66,10 +61,8 @@ separately asks for fixes.
   CHANGELOG, `.agents/project.md`, child `AGENTS.md` files, workflows, GitHub
   templates, and `docs/project/`. These are not drift. List them separately and
   do not recommend overwriting them.
-- **Adoption setup**: workflow references, pack selection and confirmed hosted
-  settings; report separately from managed drift.
-- **Unverifiable**: anything that needs human judgment or evidence you could
-  not obtain, including inaccessible hosted settings.
+- **Unverifiable**: anything that needs human judgment, hosted state such as
+  labels or branch protection, or evidence you could not obtain.
 
 ## Findings
 
@@ -78,8 +71,8 @@ give the affected path or state, the expected repo-seed behavior, the evidence
 (the script line or file inspected), and the smallest useful correction, such as
 the sync command that would resolve it. A managed file edited locally is
 corrected by a sync, which overwrites the edit, so say that before recommending
-it. Then list adoption setup results, intentional project-owned differences
-and unverifiable items. If nothing is wrong, say so.
+it. Then list the intentional project-owned differences and the unverifiable
+items. If nothing is wrong, say so.
 
 ## Completion
 

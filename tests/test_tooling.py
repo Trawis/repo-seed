@@ -507,16 +507,6 @@ args = sys.argv[1:]
 state = Path(os.environ["SYNC_PR_STATE"])
 actions = Path(os.environ["SYNC_PR_ACTIONS"])
 prs = json.loads(state.read_text())
-if args[0] == "api":
-    assert args[1].endswith("/actions/permissions/workflow"), args
-    with actions.open("a") as log:
-        print("preflight", file=log)
-    setting = os.environ.get("SYNC_PR_SETTING", "unavailable")
-    if setting == "unavailable":
-        sys.exit(1)
-    print(json.dumps({"can_approve_pull_request_reviews": setting == "enabled"}))
-    sys.exit(0)
-
 assert args[0] == "pr", args
 operation = args[1]
 
@@ -535,9 +525,10 @@ if operation == "list":
     sys.exit(0)
 
 if operation == "create":
-    if os.environ.get("SYNC_DENY_CREATE") == "true":
-        print("GraphQL: GitHub Actions is not permitted to create or approve pull requests (createPullRequest)", file=sys.stderr)
-        sys.exit(1)
+    error = os.environ.get("SYNC_CREATE_ERROR")
+    if error:
+        print(error, file=sys.stderr)
+        sys.exit(7)
     prs.append({"number": len(prs) + 1, "state": "OPEN",
                 "headRefOid": head(), "isCrossRepository": False,
                 "body": Path(args[args.index("--body-file") + 1]).read_text()})
@@ -574,8 +565,7 @@ with actions.open("a") as log:
         self.git("config", "user.email", "test@example.invalid", cwd=target)
         return target
 
-    def run_sync(self, content="new\n", *, changed=True, target=None,
-                 builtin=False, setting="unavailable", deny_create=False):
+    def run_sync(self, content="new\n", *, changed=True, target=None, create_error=""):
         target = target or self.clone()
         if changed:
             (target / "AGENTS.md").write_text(content, encoding="utf-8")
@@ -589,10 +579,7 @@ with actions.open("a") as log:
             "SYNC_BASE": "main",
             "CHANGED": "true" if changed else "false",
             "GH_TOKEN": "test-token",
-            "USE_BUILTIN_TOKEN": "true" if builtin else "false",
-            "GITHUB_REPOSITORY": "example/target",
-            "SYNC_PR_SETTING": setting,
-            "SYNC_DENY_CREATE": "true" if deny_create else "false",
+            "SYNC_CREATE_ERROR": create_error,
             "RUNNER_TEMP": str(self.root),
             "PACK_TAG": "v6.19.0",
         }
@@ -625,42 +612,25 @@ with actions.open("a") as log:
         self.assertEqual(self.head(), updated)
         self.assertEqual(self.actions.read_text().splitlines(), ["create", "edit", "close", "create"])
 
-    def test_disabled_setting_stops_before_pushing(self):
-        result = self.run_sync(builtin=True, setting="disabled")
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn("Allow GitHub Actions to create and approve pull requests", result.stdout)
-        self.assertEqual(self.git("--git-dir", str(self.origin), "branch", "--list",
-                                  "chore/repo-seed-sync"), "")
-        self.assertEqual(self.actions.read_text().splitlines(), ["preflight"])
-
-    def test_unavailable_preflight_falls_back_to_create(self):
-        result = self.run_sync(builtin=True)
-        self.assert_success(result)
-        self.assertIn("could not be verified", result.stdout)
-        self.assertEqual(self.actions.read_text().splitlines(), ["preflight", "create"])
-
-    def test_noop_and_custom_token_do_not_require_setting(self):
-        self.assert_success(self.run_sync(changed=False, builtin=True, setting="disabled"))
-        self.assertEqual(self.actions.read_text(), "")
-        self.assert_success(self.run_sync(setting="disabled"))
-        self.assertEqual(self.actions.read_text().splitlines(), ["create"])
-
-    def test_permission_denial_reports_preserved_branch(self):
-        result = self.run_sync(builtin=True, deny_create=True)
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn("Allow GitHub Actions to create and approve pull requests", result.stdout)
-        self.assertIn(self.head(), result.stdout)
-        self.assertIn("Review chore/repo-seed-sync", result.stdout)
-        self.assertEqual(json.loads(self.state.read_text()), [])
-
-    def test_permission_denial_preserves_preexisting_branch(self):
-        self.assert_success(self.run_sync())
-        self.assert_success(self.run_sync(changed=False))
-        previous = self.head()
-        result = self.run_sync(builtin=True, deny_create=True)
-        self.assertNotEqual(result.returncode, 0)
-        self.assertEqual(self.head(), previous)
-        self.assertIn("Review chore/repo-seed-sync", result.stdout)
+    def test_create_failure_reports_recovery_and_preserves_branch(self):
+        for error, denied in (
+            ("GraphQL: GitHub Actions is not permitted to create or approve pull requests", True),
+            ("network failure", False),
+        ):
+            with self.subTest(error=error):
+                result = self.run_sync(create_error=error)
+                self.assertEqual(result.returncode, 7)
+                self.assertIn(error, result.stderr)
+                self.assertEqual("Workflow permissions" in result.stdout, denied)
+                self.assertIn(self.head(), result.stdout)
+                self.assertIn("manual recovery", result.stdout)
+                self.assertEqual(json.loads(self.state.read_text()), [])
+                head = self.head()
+                retry = self.run_sync()
+                self.assertNotEqual(retry.returncode, 0)
+                self.assertIn("no verified ownership", retry.stdout)
+                self.assertEqual(self.head(), head)
+                self.git("--git-dir", str(self.origin), "branch", "-D", "chore/repo-seed-sync")
 
     def test_refuse_human_commit_on_owned_branch(self):
         self.assert_success(self.run_sync())
