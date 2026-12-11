@@ -23,7 +23,8 @@ Precedence: user request, applicable child instructions (closest first),
 - `docs/templates/` is managed, read-only reference material. Never edit target
   templates or treat placeholders as live requirements.
 - `.agents/project.md`, child `AGENTS.md` files, optional `.agents/custom/`
-  convention files, project documentation, and workflows stay project-owned.
+  convention files, project documentation, workflows, and other project-owned
+  paths stay project-owned.
   Read custom conventions only when relevant and explicitly referenced by
   project instructions; apply the existing precedence and report conflicts.
 - Add a child `AGENTS.md` only when a subtree needs narrower instructions. It
