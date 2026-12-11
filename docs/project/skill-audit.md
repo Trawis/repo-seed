@@ -47,3 +47,40 @@ structural change.
 
 No skill was split or retired. Skills are edited under `.agents/skills/`. The pack ships only that
 tree, and `sync-docs.py` installs the same files under `.claude/skills/`, so both surfaces stay identical in targets.
+
+## Consolidation review (2026-12-11, #247)
+
+The original upstream adaptation decisions above remain historical evidence.
+This review compares the current fourteen skill bodies against distributed
+AGENTS.md and task-loaded guidelines. The [Claude Code capability
+documentation](https://code.claude.com/docs/en/how-claude-code-works) and
+[Codex prompting guide](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide)
+describe native repository inspection, editing and validation; this establishes
+capability, not equivalent compliance with these skills.
+
+| Skill | Decision in this revision | Distinct behavior to preserve or compare |
+|---|---|---|
+| rs-code-review | Reduce | Fixed comparison base, issue acceptance coverage, evidence and validation |
+| rs-technical-design | Reduce | Design threshold, live design location, template, no implicit implementation |
+| rs-documentation-bootstrap | Keep | Evidence-only documentation and optional project-owned context |
+| rs-issue-authoring | Keep | Canonical issue contract, duplicate search, security reporting and hosted authorization |
+| rs-issue-implementation | Keep | Live issue and acceptance conditions, scope and hosted authorization |
+| rs-repository-audit | Keep | Offline sync audit, ownership and caller-reference reporting |
+| rs-repository-bootstrap | Keep | Explicit selection, preview and first-install ownership |
+| rs-repository-upgrade | Keep | Newer source script, recorded selection, overwrite preview and verification |
+| rs-code-simplification | Keep pending comparison | Exact behavior preservation and test equivalence versus refactoring |
+| rs-refactor | Keep pending comparison | Supported behavior, compatibility boundaries and structural cleanup |
+| rs-bug-fix | Keep pending comparison | Reproduction loop, root cause, visual verification and stop conditions |
+| rs-test-driven-development | Keep pending comparison | Explicit red-green-refactor with meaningful failing test |
+| rs-dependency-upgrade | Keep pending comparison | Current migration evidence, lockfile and supported-runtime constraints |
+| rs-architecture-review | Keep pending comparison | Read-only evidence-backed architecture friction and design boundary |
+
+Static comparison identifies overlap in the last six skills, but the distinct
+safeguards above are not demonstrated to survive retirement. No representative
+agent runs with and without those skills were available in this review.
+Retain names, manifest entries, licenses, notices and cross-references rather
+than manufacturing a major release. Before deciding retirement, compare the
+same scoped tasks with and without each candidate in separate sessions: verify
+the identified safeguards and project contracts, record actual outcomes, and
+only then decide whether a breaking removal is warranted. No new always-loaded
+generic rules are needed.
