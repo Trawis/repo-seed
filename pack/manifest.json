@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "pack_version": "7.0.7",
+  "pack_version": "8.0.0",
   "state_file": ".repo-seed-state.json",
   "profiles": [
     "minimal",
@@ -56,31 +56,6 @@
       "profiles": ["minimal", "library", "app", "game"]
     },
     {
-      "path": ".agents/skills/rs-bug-fix/SKILL.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"]
-    },
-    {
-      "path": ".agents/skills/rs-code-simplification/SKILL.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"]
-    },
-    {
-      "path": ".agents/skills/rs-code-simplification/NOTICE.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"]
-    },
-    {
-      "path": ".agents/skills/rs-refactor/SKILL.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"]
-    },
-    {
-      "path": ".agents/skills/rs-dependency-upgrade/SKILL.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"]
-    },
-    {
       "path": ".agents/skills/rs-issue-authoring/SKILL.md",
       "type": "managed",
       "profiles": ["minimal", "library", "app", "game"]
@@ -104,26 +79,6 @@
       "path": ".agents/skills/rs-repository-upgrade/SKILL.md",
       "type": "managed",
       "profiles": ["minimal", "library", "app", "game"]
-    },
-    {
-      "path": ".agents/skills/rs-test-driven-development/SKILL.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"]
-    },
-    {
-      "path": ".agents/skills/rs-test-driven-development/NOTICE.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"]
-    },
-    {
-      "path": ".agents/skills/rs-architecture-review/SKILL.md",
-      "type": "managed",
-      "profiles": ["library", "app", "game"]
-    },
-    {
-      "path": ".agents/skills/rs-architecture-review/NOTICE.md",
-      "type": "managed",
-      "profiles": ["library", "app", "game"]
     },
     {
       "path": ".agents/skills/rs-technical-design/SKILL.md",

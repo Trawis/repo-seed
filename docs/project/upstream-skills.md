@@ -32,7 +32,10 @@ contacts an upstream repository.
 
 `pack/skill-sources.json` records every upstream-derived skill. It ships in
 the release archive as a package file for traceability and is not synced into
-target repositories. Each entry requires:
+target repositories. The v8 registry is empty because the three previously derived skills were
+retired. Historical attribution is in [Skill Audit](skill-audit.md) and prior
+releases. Keep the registry and its validation for any future derived skill.
+Each entry requires:
 
 | Field | Meaning |
 |---|---|
