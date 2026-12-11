@@ -9,6 +9,10 @@ this file.
 
 Use newest entries first. Do not dump raw git commits here.
 
+## 8.0.1 - 2026-12-11
+
+- Validate sync plans before applying, stage individual file replacements and report recovery details on caught failures.
+
 ## 8.0.0 - 2026-12-11
 
 - Remove six general engineering skills (bug fix, refactor, code simplification, TDD, dependency upgrade, architecture review). Retain eight repository-focused skills and shorten review/design guidance.

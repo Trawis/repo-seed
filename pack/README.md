@@ -44,7 +44,10 @@ Add only the scaffolding you need:
 
 Review the dry run, commit or back up the target, then rerun without
 `--dry-run`. Managed guidance updates only when different. Modified or
-unverified project files are kept.
+unverified project files are kept. The sync stages individual replacements
+but is not a multi-file transaction. If a failure interrupts it, review the
+completed and unconfirmed changes against your backup or pre-sync commit.
+See [recovery guidance](https://github.com/Trawis/repo-seed#safety).
 
 The `.github/workflows/` tree is always project-owned and never managed.
 `--scaffold-workflows` can create two caller files there, each once and only
