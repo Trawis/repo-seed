@@ -45,8 +45,8 @@ script lacks, report that rather than improvising.
    (replace both paths):
 
    ```bash
-   python /path/to/pack/files/scripts/sync-docs.py \
-     --source /path/to/pack --target /path/to/target --dry-run
+   python /path/to/repo-seed-source/pack/files/scripts/sync-docs.py \
+     --source /path/to/repo-seed-source/pack --target /path/to/target --dry-run
    ```
 
    Read every line: managed

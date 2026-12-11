@@ -89,8 +89,7 @@ Merge only when the task asks for it. Pick the method by branch type:
   above; a host-generated PR-number suffix is acceptable.
 - When asked to merge, also delete the merged feature, release, and hotfix
   branch unless the task says to keep it. Never delete `develop`,
-  `dev`, `main`, or `master`. If authorized cleanup is unavailable, report the
-  remaining branches for manual cleanup.
+  `dev`, `main`, or `master`.
 - Resolve conflicts by merging the base branch into your branch. Do not rebase
   or force-push a shared branch.
 - If the repository documents a different merge method, follow it.

@@ -41,9 +41,11 @@ separately asks for fixes.
    overlap a managed skill, and differences between the two skill surfaces.
 6. For applicable repo-seed automation, report actual caller refs and pack pins
    or default selection separately from installed/source versions; differing
-   workflow refs alone are not managed drift. When diagnosing automation, check
-   relevant setup with authorized read-only access and report unavailable evidence.
-   Open other project-owned files only when needed to explain a finding.
+   workflow refs alone are not managed drift. Report intentional caller
+   differences as project-owned differences. When diagnosing automation, check
+   relevant setup with authorized read-only access; classify inaccessible
+   evidence as unverifiable. Open other project-owned files only when needed
+   to explain a finding.
 7. Verify each candidate finding before reporting it. Do not report style-only
    points or speculative cleanup.
 

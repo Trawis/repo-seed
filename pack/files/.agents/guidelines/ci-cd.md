@@ -27,9 +27,8 @@ default labeling can introduce labels outside the canonical catalog. Preserve
 project-owned configuration, other ecosystems and security-update settings.
 See [issue guidance](issues.md) for the canonical labels.
 
-Respect supported runtime and dependency constraints. Keep necessary update
-exclusions narrow and distinguish routine version updates from vulnerability
-monitoring; do not silently suppress security remediation.
+Successful version-update runs do not establish that security alerts or updates
+are enabled; keep necessary version exclusions narrow and documented.
 
 ## Versioning
 
