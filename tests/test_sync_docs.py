@@ -1675,6 +1675,94 @@ class SyncBehaviorTests(unittest.TestCase):
                 sync.synchronize(PACK_ROOT, target, "minimal")
             self.assertEqual(agents.read_text(encoding="utf-8"), "preserve me\n")
 
+    def test_invalid_source_is_rejected_before_target_writes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            pack = root / "pack"
+            shutil.copytree(PACK_ROOT, pack)
+            (pack / "files/.agents/guidelines/git.md").write_bytes(b"\xff")
+            target = root / "target"
+            target.mkdir()
+            existing = target / "AGENTS.md"
+            existing.write_bytes(b"before\n")
+
+            with self.assertRaises(UnicodeDecodeError):
+                sync.synchronize(pack, target, "minimal")
+
+            self.assertEqual(existing.read_bytes(), b"before\n")
+            self.assertEqual(list(target.iterdir()), [existing])
+
+    def test_staging_failure_preserves_existing_file(self):
+        with tempfile.TemporaryDirectory() as temp:
+            target = Path(temp)
+            existing = target / "AGENTS.md"
+            existing.write_bytes(b"before\n")
+
+            def fail_copy(source, destination):
+                Path(destination).write_bytes(b"incomplete")
+                raise OSError("injected staging failure")
+
+            with mock.patch.object(sync.shutil, "copy2", side_effect=fail_copy):
+                with self.assertRaises(OSError) as caught:
+                    sync.synchronize(PACK_ROOT, target, "minimal")
+
+            self.assertIn("AGENTS.md", str(caught.exception))
+            self.assertEqual(existing.read_bytes(), b"before\n")
+            self.assertEqual(list(target.iterdir()), [existing])
+
+    def test_replacement_failure_reports_completed_and_unconfirmed_paths(self):
+        with tempfile.TemporaryDirectory() as temp:
+            target = Path(temp)
+            wrapper = target / "CLAUDE.md"
+            wrapper.write_bytes(b"before\n")
+            original_replace = Path.replace
+
+            def fail_replace(source, destination):
+                if Path(destination) == wrapper:
+                    raise OSError("injected replacement failure")
+                return original_replace(source, destination)
+
+            with mock.patch.object(Path, "replace", new=fail_replace):
+                with self.assertRaises(OSError) as caught:
+                    sync.synchronize(PACK_ROOT, target, "minimal")
+
+            message = str(caught.exception)
+            completed, pending = message.split("Planned changes not confirmed:", 1)
+            self.assertIn("copy AGENTS.md", completed)
+            self.assertIn("copy CLAUDE.md", pending)
+            self.assertTrue((target / "AGENTS.md").is_file())
+            self.assertEqual(wrapper.read_bytes(), b"before\n")
+            self.assertFalse((target / ".repo-seed-state.json").exists())
+            self.assertFalse(list(target.rglob(".repo-seed-*")))
+
+    def test_state_replacement_failure_preserves_previous_state_and_allows_reviewed_retry(self):
+        with tempfile.TemporaryDirectory() as temp:
+            target = Path(temp)
+            sync.synchronize(PACK_ROOT, target, "minimal", conventions=frozenset({"python"}))
+            state = target / ".repo-seed-state.json"
+            before = state.read_bytes()
+            original_replace = Path.replace
+
+            def fail_replace(source, destination):
+                if Path(destination) == state:
+                    raise OSError("injected state replacement failure")
+                return original_replace(source, destination)
+
+            with mock.patch.object(Path, "replace", new=fail_replace):
+                with self.assertRaises(OSError) as caught:
+                    sync.synchronize(PACK_ROOT, target, "minimal", conventions=frozenset({"csharp"}))
+
+            message = str(caught.exception)
+            completed, pending = message.split("Planned changes not confirmed:", 1)
+            self.assertIn("remove .agents/conventions/python.md", completed)
+            self.assertIn("copy .agents/conventions/csharp.md", completed)
+            self.assertIn("state .repo-seed-state.json", pending)
+            self.assertEqual(state.read_bytes(), before)
+            self.assertFalse(list(target.rglob(".repo-seed-*")))
+            sync.synchronize(PACK_ROOT, target, "minimal", conventions=frozenset({"csharp"}), dry_run=True)
+            sync.synchronize(PACK_ROOT, target, "minimal", conventions=frozenset({"csharp"}))
+            self.assertEqual(json.loads(state.read_text(encoding="utf-8"))["conventions"], ["csharp"])
+
     def test_dry_run_validates_but_writes_nothing(self):
         with tempfile.TemporaryDirectory() as temp:
             target = Path(temp)

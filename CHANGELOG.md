@@ -9,6 +9,10 @@ this file.
 
 Use newest entries first. Do not dump raw git commits here.
 
+## 7.0.8 - 2026-12-11
+
+- Validate sync plans before applying, stage individual file replacements and report recovery details on caught failures.
+
 ## 7.0.7 - 2026-12-11
 
 - Reduce review and technical design guidance while preserving repository contracts. Clarify optional project context during documentation bootstrap.
