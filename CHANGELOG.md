@@ -9,9 +9,9 @@ this file.
 
 Use newest entries first. Do not dump raw git commits here.
 
-## 7.0.4 - 2026-12-10
+## 7.0.4 - 2026-12-11
 
-- Diagnose automatic sync PR creation permission failures and report the branch for manual review.
+- Clarify automatic sync PR creation permission failures and manual recovery.
 
 ## 7.0.3 - 2026-12-01
 

@@ -347,11 +347,9 @@ review the branch and recover it manually rather than bypassing ownership.
 Setup the repository needs:
 
 - Settings, Actions, General, Workflow permissions: allow GitHub Actions to
-  create and approve pull requests when using the built-in token. Before
-  creating a PR, sync checks this setting if the token can read it; otherwise
-  it continues and reports a specific permission denial if PR creation fails.
-  Failed PR creation reports the branch and generated commit for manual
-  review; it does not delete the branch.
+  create and approve pull requests when using the built-in token. Failed PR
+  creation reports the branch and generated commit for manual review; it does
+  not delete the branch.
 - Pull-request workflows triggered by `GITHUB_TOKEN` on opened, synchronize,
   or reopened events require approval. For unattended checks, pass an appropriately
   scoped personal access token or GitHub App token as `secrets.token`. See
