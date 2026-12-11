@@ -9,6 +9,11 @@ this file.
 
 Use newest entries first. Do not dump raw git commits here.
 
+## 7.0.5 - 2026-12-11
+
+- Clarify repo-seed caller/version reporting and authorized upgrade source paths.
+- Clarify dependency exclusions, dependent PRs, squash titles, release coordination and validation guidance.
+
 ## 7.0.4 - 2026-12-11
 
 - Clarify automatic sync PR creation permission failures and manual recovery.
