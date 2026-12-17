@@ -9,6 +9,10 @@ this file.
 
 Use newest entries first. Do not dump raw git commits here.
 
+## 7.0.7 - 2026-12-17
+
+- Remove the discontinued Project Seeds from the PHP convention's reusable components.
+
 ## 7.0.6 - 2026-12-11
 
 - Document optional project-owned custom conventions without changing selection or sync behavior.
