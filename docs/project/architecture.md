@@ -12,8 +12,8 @@ They do not form a shared application framework or runtime service.
 | Repository | Owns | Distribution / use |
 |---|---|---|
 | [Repo Seed](https://github.com/Trawis/repo-seed) | Agent guidance, documentation templates, manifest and ownership state contract, sync and optional reusable workflows | Versioned universal pack ZIP plus SHA-256; sync managed files into repositories |
-| [Project Plugins](https://github.com/Trawis/project-plugins) | Optional application components, module metadata and packaging | Select and copy the needed modules at development/build time; the consuming application installs and locks declared dependencies |
-| [Project Tools](https://github.com/Trawis/project-tools) | Standalone development, archive and infrastructure utilities | Use a selected tool according to its own requirements, version and installation instructions |
+| Project Plugins (private) | Optional application components, module metadata and packaging | Select and copy the needed modules at development/build time; the consuming application installs and locks declared dependencies |
+| Project Tools (private) | Standalone development, archive and infrastructure utilities | Use a selected tool according to its own requirements, version and installation instructions |
 
 ```text
 Repo Seed ─── managed guidance ──────► project repositories

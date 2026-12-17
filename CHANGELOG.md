@@ -12,6 +12,7 @@ Use newest entries first. Do not dump raw git commits here.
 ## 7.0.7 - 2026-12-17
 
 - Remove the discontinued Project Seeds from the PHP convention's reusable components.
+- Remove links to private repositories from the PHP and CI/CD guidance.
 
 ## 7.0.6 - 2026-12-11
 

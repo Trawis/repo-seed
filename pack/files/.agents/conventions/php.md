@@ -60,8 +60,7 @@ code take precedence over these defaults.
 
 ## Reusable Components
 
-Use [project-plugins](https://github.com/Trawis/project-plugins) for optional
-components, when available. Select and verify compatible source
+Use existing optional components, such as Project Plugins, when available. Select and verify compatible source
 versions at development or build time. The consuming application owns its
 routes, authentication, storage, configuration, installation and dependencies.
 Do not download executable components during installation or make these
