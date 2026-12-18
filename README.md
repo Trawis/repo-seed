@@ -7,7 +7,7 @@ Reusable coding-agent guidance and project-document templates with a small sync 
 **Sync behavior**: Never copied into target repositories
 
 See the [ecosystem architecture and compatibility contract](docs/project/architecture.md)
-for how Repo Seed relates to Project Seeds, Project Plugins, and Project Tools.
+for how Repo Seed relates to Project Plugins and Project Tools.
 
 ## What It Provides
 

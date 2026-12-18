@@ -6,23 +6,21 @@
 
 ## Boundaries
 
-The four repositories provide independently usable development resources.
+These repositories provide independently usable development resources.
 They do not form a shared application framework or runtime service.
 
 | Repository | Owns | Distribution / use |
 |---|---|---|
 | [Repo Seed](https://github.com/Trawis/repo-seed) | Agent guidance, documentation templates, manifest and ownership state contract, sync and optional reusable workflows | Versioned universal pack ZIP plus SHA-256; sync managed files into repositories |
-| [Project Seeds](https://github.com/Trawis/project-seeds) | Independent application starters, core helpers and native framework recipes | Copy a selected starter or run its documented native generator; components own their versions and validation |
-| [Project Plugins](https://github.com/Trawis/project-plugins) | Optional application components, module metadata and packaging | Select and copy the needed modules at development/build time; the consuming application installs and locks declared dependencies |
-| [Project Tools](https://github.com/Trawis/project-tools) | Standalone development, archive and infrastructure utilities | Use a selected tool according to its own requirements, version and installation instructions |
+| Project Plugins (private) | Optional application components, module metadata and packaging | Select and copy the needed modules at development/build time; the consuming application installs and locks declared dependencies |
+| Project Tools (private) | Standalone development, archive and infrastructure utilities | Use a selected tool according to its own requirements, version and installation instructions |
 
 ```text
 Repo Seed ─── managed guidance ──────► project repositories
-    │                                   (including Seeds, Plugins, Tools)
+    │                                   (including Plugins, Tools)
     │ optional pinned workflow caller
     └────────────────────────────────► project CI
 
-Project Seeds ── starter source ─────► consuming application
 Project Plugins ─ optional modules ──► consuming application
 Project Tools ─ optional utilities ──► development / build / host tasks
 ```
@@ -33,8 +31,11 @@ An application's routes, authorization, configuration, dependency lockfiles,
 deployment and operational validation belong to that application.
 
 Repo Seed's [ownership contract](document-ownership.md) governs only its
-managed assets. Starter and module code copied into an application is
+managed assets. Module code copied into an application is
 maintained by that application; Repo Seed does not synchronize it.
+
+Project Seeds, which held application starters, is discontinued and archived.
+Applications keep owning any starter code they copied from it.
 
 ## Versions and compatibility
 
@@ -44,8 +45,8 @@ maintained by that application; Repo Seed does not synchronize it.
   behavior are public compatibility boundaries. A reusable workflow ref and
   the pack selected by that workflow are separate versions; choose and update
   each deliberately.
-- Project Seeds and Project Plugins version components independently, not
-  whole repositories. Use the component's README, version, changelog, runtime
+- Project Plugins versions components independently, not the
+  whole repository. Use the component's README, version, changelog, runtime
   requirements and any source-pack metadata to select a compatible version.
   Copied code is not automatically upgraded by publishing a new component.
 - Project Tools has no required shared tool runtime or repository-wide version.
@@ -68,7 +69,7 @@ automatically upgrades or supports that change.
 Choose only the resources needed. Review the selected component's docs and
 validation requirements, then integrate and test it in the target. For Repo
 Seed, use the newer pack's sync script with a dry run and review the resulting
-diff. For starters and optional modules, review source changes and the
+diff. For optional modules, review source changes and the
 application's own integration/acceptance tests. For tools, follow the tool's
 documented installation, safety and validation steps. A new component
 release does not authorize changes to consumers or their infrastructure.
