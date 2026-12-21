@@ -15,11 +15,9 @@ python pack/files/scripts/sync-docs.py \
 ```
 
 Choose `minimal`, `library`, `app`, or `game`. Use `--conventions` for the
-languages and tools you use (`angular`, `c`, `cpp`, `csharp`, `css`, `dart`,
-`django`, `fastapi`, `flutter`, `gdscript`, `go`, `html`, `java`, `javascript`,
-`kotlin`, `laravel`, `lua`, `nextjs`, `nodejs`, `php`, `powershell`, `python`,
-`rails`, `react`, `ruby`, `rust`, `scripts`, `shell`, `springboot`, `sql`,
-`swift`, `typescript`, `unity`, `vue`).
+languages and tools you use (`csharp`, `css`, `html`, `javascript`,
+`laravel`, `php`, `powershell`, `python`, `scripts`, `shell`, `sql`, or
+`unity`).
 A fresh sync installs none by default.
 
 Every profile installs `rs-code-review`, `rs-issue-authoring`,
@@ -28,7 +26,7 @@ and `rs-repository-upgrade`. The `library`, `app`, and `game` profiles also
 install `rs-technical-design` and `rs-documentation-bootstrap`. Git, CI/CD,
 documentation, and language rules stay in `.agents/` guidance.
 
-Version 8 retires six general engineering skills. See the [v8 migration
+Version 8 retires six general engineering skills and unused built-in conventions. See the [v8 migration
 guidance](https://github.com/Trawis/repo-seed#upgrading-to-v8) for the removed
 names and ownership-safe upgrade procedure.
 
