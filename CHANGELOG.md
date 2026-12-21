@@ -15,6 +15,11 @@ Use newest entries first. Do not dump raw git commits here.
 - Clarify optional project context during documentation bootstrap.
 - Breaking change: review retired skill references and ownership-safe upgrade guidance in the README. No changes to sync selection or state schemas.
 
+## 7.0.7 - 2026-12-17
+
+- Remove the discontinued Project Seeds from the PHP convention's reusable components.
+- Remove links to private repositories from the PHP and CI/CD guidance.
+
 ## 7.0.6 - 2026-12-11
 
 - Document optional project-owned custom conventions without changing selection or sync behavior.
