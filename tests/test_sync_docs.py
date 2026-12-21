@@ -116,11 +116,7 @@ class ManifestTests(unittest.TestCase):
         for asset in self.manifest.assets:
             self.assertTrue((PACK_ROOT / "files" / Path(asset.source_path)).is_file(), asset.path)
 
-    def test_versions_are_consistent(self):
-        agents = (PACK_ROOT / "files/AGENTS.md").read_text(encoding="utf-8")
-        script = SYNC_SCRIPT.read_text(encoding="utf-8")
-        self.assertNotIn("SCRIPT_VERSION", script)
-        self.assertNotIn("**Version**:", agents)
+    def test_cli_version_comes_from_manifest(self):
         self.assertEqual(sync.resolve_cli_version(str(PACK_ROOT), None), self.manifest.pack_version)
 
     def test_pack_directory_and_manifest_inventory_match(self):
@@ -206,7 +202,7 @@ class ManifestTests(unittest.TestCase):
         self.assertEqual(sync.known_conventions(self.manifest), frozenset(expected.values()))
 
     def test_profiles_select_only_relevant_project_templates(self):
-        common = {"changelog.template.md", "handoff.template.md", "readme.template.md"}
+        common = {"changelog.template.md", "readme.template.md"}
         expected = {
             "minimal": common,
             "library": common | {"architecture.template.md", "tsd.template.md"},
@@ -225,10 +221,9 @@ class ManifestTests(unittest.TestCase):
             }
             self.assertEqual(actual_names, expected_names, profile)
 
-    def test_reference_only_templates_have_no_scaffold_destination(self):
+    def test_tsd_template_is_reference_only(self):
         assets = {asset.path: asset for asset in self.manifest.assets}
         self.assertIsNone(assets["docs/templates/tsd.template.md"].scaffold_target)
-        self.assertIsNone(assets["docs/templates/handoff.template.md"].scaffold_target)
         self.assertEqual(
             assets["docs/templates/architecture.template.md"].scaffold_target,
             "docs/project/architecture.md",

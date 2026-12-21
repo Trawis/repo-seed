@@ -68,9 +68,9 @@ pre-sync commit or backup. Restore affected files and state together if
 needed, or review a fresh dry run and audit with the same pack and selections
 before rerunning. Do not repair state by hand. Forced process termination,
 power loss and concurrent changes are not covered by this recovery report;
-a terminated process may leave a temporary `.repo-seed-staging-*` directory. Inspect
-it before removing it. Each target keeps `.repo-seed-state.json` as committed
-ownership metadata.
+a terminated process may leave a temporary `.repo-seed-staging-*` directory.
+Inspect it before removing it. Each target keeps `.repo-seed-state.json` as
+committed ownership metadata.
 
 See [Document ownership](docs/project/document-ownership.md) for path
 ownership.
@@ -109,7 +109,7 @@ scaffolds    = optional project documents, created only when needed
 
 | Profile | Reference templates available |
 |---|---|
-| `minimal` | README, changelog, and an on-demand session handoff reference |
+| `minimal` | README and changelog templates |
 | `library` | Minimal plus architecture and an on-demand TSD reference |
 | `app` | Library plus FSD and user-guide templates |
 | `game` | Library plus a GDD template |
@@ -139,6 +139,10 @@ If an existing state records one of these IDs, sync stops before writing and ask
 for an explicit current `--conventions` selection. Keep genuinely project-specific
 rules in `.agents/project.md`, scoped `AGENTS.md`, or explicitly referenced
 `.agents/custom/` files.
+
+Version 8 also removes the unused reference-only session handoff template. If a
+project still wants temporary handoff notes, keep them entirely project-owned;
+Repo Seed no longer defines their format or location.
 
 The first sync needs `--profile`. Later syncs reuse the recorded profile.
 
@@ -196,8 +200,6 @@ Each document has one job:
 - FSD or GDD: accepted product or gameplay behavior;
 - architecture: the verified current technical system;
 - TSD under `docs/project/designs/`: one substantial change;
-- session handoff, outside `docs/project/`: temporary, non-authoritative state for
-  continuing unfinished work in a new agent session;
 - user guide: current user workflows.
 
 Top-level documents become short indexes as detail documents are added.
@@ -276,145 +278,60 @@ lack newer fixes. Pass `--profile` to change the profile.
 
 ## Automatic Drift Check
 
-Optional. A target repository can find out on its own when a newer pack is
-released or its managed files drift, instead of waiting for someone to run the
-script. Add a workflow that calls the reusable audit workflow in this
-repository. Either run `sync-docs.py --scaffold-audit-workflow`, which creates the
-file below once, pinned to the pack release that created it, and never changes
-an existing file, or write it yourself:
+Optional. `--scaffold-audit-workflow` creates a project-owned caller pinned to
+the Repo Seed release that created it; existing callers are never overwritten.
+The canonical caller is
+[`repo-seed-audit.template.yml`](pack/files/docs/templates/.github/repo-seed-audit.template.yml).
 
-```yaml
-name: repo-seed audit
-on:
-  schedule:
-    - cron: "17 6 * * 1"
-  workflow_dispatch:
-jobs:
-  audit:
-    permissions:
-      contents: read
-      issues: write
-    uses: Trawis/repo-seed/.github/workflows/audit.yml@vX.Y.Z   # a release tag, such as the one the scaffold uses
-```
+The caller grants `contents: read` and `issues: write`. Each run downloads the
+latest Repo Seed release, verifies its SHA-256, and audits the target without
+changing files. While drift exists it maintains one marker-owned issue and
+closes that issue when the audit is clean. Repositories without recorded Repo
+Seed state, or with issues unavailable, are skipped rather than modified.
 
-Pin `@` to a release tag. See [Dependabot for workflow references](#dependabot-for-workflow-references)
-for optional version updates. Each run downloads the
-latest release, checks its SHA-256, and runs `sync-docs.py --audit` against the
-repository. While the audit reports drift, exactly one open issue titled
-`repo-seed: managed files are out of date` carries the audit output, and it
-closes itself once the audit is clean. The workflow only edits or closes issues
-whose body starts with its hidden `<!-- repo-seed-audit -->` marker. An open issue with the same title
-but no marker, such as one created by an earlier release or by hand, is left alone, and a new issue is
-opened; close the old one manually. The job fails only when the tooling
-itself fails, such as a checksum mismatch, not when drift is found. It needs
-`issues: write` and network access to GitHub. It changes no file; apply updates
-with the steps above.
-
-**What you are trusting.** The pinned tag fixes only the workflow file. The
-script it runs is always the latest release of this repository, and the
-checksum comes from that same release, so it detects a corrupted download, not
-a compromised publisher. The script runs without the job token (checkout does
-not persist it, and only the two `gh` steps receive it), so it cannot use it to
-write. Pin to a commit or fork the workflow if you need a stricter guarantee. A
-repository without `.repo-seed-state.json`, or with issues disabled, is skipped
-with a notice instead of failing.
+The pinned caller fixes the reusable workflow version, not the pack it audits.
+The checksum detects download corruption, not a compromised publisher. Pin or
+fork the workflow if your trust model requires stronger control.
 
 ## Automatic Sync Pull Request
 
-Optional. Instead of running the script by hand, a target repository can let a
-workflow open the update. `sync-docs.py --scaffold-sync-workflow` creates
-`.github/workflows/repo-seed-sync.yml` once, pinned to the pack release that
-created it, and never changes an existing file. See [Dependabot for workflow references](#dependabot-for-workflow-references)
-for optional version updates. Delete the file to turn the sync off. It calls the reusable sync workflow in this repository:
+Optional. `--scaffold-sync-workflow` creates a project-owned caller for the
+canonical
+[`repo-seed-sync.template.yml`](pack/files/docs/templates/.github/repo-seed-sync.template.yml).
+It needs `contents: write` and `pull-requests: write`.
 
-```yaml
-name: repo-seed sync
-on:
-  schedule:
-    - cron: "43 6 * * 1"
-  workflow_dispatch:
-jobs:
-  sync:
-    permissions:
-      contents: write
-      pull-requests: write
-    uses: Trawis/repo-seed/.github/workflows/sync.yml@vX.Y.Z   # a release tag
-    # with:
-    #   pack-version: "X.Y.Z"             # pin the pack instead of using the latest
-    # secrets:
-    #   token: ${{ secrets.REPO_SEED_TOKEN }}
-```
+The reusable workflow downloads the latest pack unless `pack-version` is set,
+verifies its checksum, and syncs only recorded managed state: no scaffold flags
+are used. When changes exist it opens or updates the owned
+`chore/repo-seed-sync` pull request. Updates require the workflow's ownership
+record and use force-with-lease; unrelated or unverified branches are never
+adopted automatically.
 
-Each run downloads the latest release (or the pinned one), checks its SHA-256,
-and runs `sync-docs.py` with the recorded profile and conventions and no
-`--scaffold-*` flag, so project-owned files are never touched. When managed
-files differ, it opens or updates one pull request on `chore/repo-seed-sync`.
-Identical pending updates are left unchanged. The PR records its generated head;
-updates require that ownership record and use a force-with-lease. The PR lists
-the dry-run output, flags overwrites and includes residual audit findings.
-When the default branch already matches, the workflow closes its owned PR and
-leaves the branch available for a later update. It skips repositories without
-`.repo-seed-state.json` and runs from the default branch only.
+When PR creation fails before ownership is recorded, review the pushed branch
+and hosted pull requests first. Preserve unrelated work, then delete an
+unrecorded sync branch only after confirming that no valid PR would be lost.
+Do not bypass the ownership check.
 
-Use sync-only for automatic updates, or audit-only for drift issues. Sync reports
-remaining manual-review findings in its job summary even when there is no PR.
-Enabling both callers intentionally produces both reports. Existing callers are
-project-owned; remove the separate audit caller only if you want sync-only.
+With the built-in `GITHUB_TOKEN`, enable the repository setting that allows
+Actions to create pull requests. Pull-request workflows triggered by that token
+may still require approval; use an appropriately scoped PAT or GitHub App token
+only when the project deliberately needs unattended checks. Review every sync
+PR before merging.
 
-An existing sync branch without a matching ownership record, including legacy
-sync PRs, requires maintainer review. Preserve unrelated work, then resolve or
-close the legacy update and remove its branch deliberately before retrying.
-If PR creation failed or a run was interrupted before recording its head in
-the PR, a retry cannot adopt the unrecorded branch. Review
-`chore/repo-seed-sync` and its pull requests. Preserve unrelated work and
-confirm that no valid pull request would be lost, then delete the unrecorded
-branch and re-run the workflow. Do not bypass the ownership check.
-
-Setup the repository needs:
-
-- Settings, Actions, General, Workflow permissions: allow GitHub Actions to
-  create and approve pull requests when using the built-in token. Failed PR
-  creation reports the branch and generated commit for the manual recovery
-  described above; it does not delete the branch.
-- Pull-request workflows triggered by `GITHUB_TOKEN` on opened, synchronize,
-  or reopened events require approval. For unattended checks, pass an appropriately
-  scoped personal access token or GitHub App token as `secrets.token`. See
-  [GitHub token behavior](https://docs.github.com/en/actions/concepts/security/github_token).
-- If a sync job fails before its first step, inspect the run annotations and
-  Actions settings or runner availability before diagnosing the sync script.
-  A missing check or log does not establish a script failure.
-
-The same trust model as the drift check applies: the script that runs comes from
-the release, and the checksum detects corruption, not a compromised publisher.
-The script runs in steps that do not hold the write token. Pin `pack-version`
-to control which release is applied. Review the pull request before merging.
+Use sync-only for automatic updates, audit-only for drift issues, or both when
+both reports are wanted. Delete a project-owned caller to disable that mode.
 
 ## Dependabot for Workflow References
 
-Dependabot can keep pinned reusable workflow references current. For routine
-GitHub Actions version updates, prefer weekly checks on Mondays unless the
-project needs a different cadence. In the repository's default branch, create
-or update its project-owned `.github/dependabot.yml`:
+Repo Seed does not manage `.github/dependabot.yml`. If a project wants updates
+for pinned reusable-workflow refs, add or preserve a normal `github-actions`
+Dependabot entry. Weekly checks are a reasonable default; set
+`labels: ["type: chore"]` only after verifying that hosted label exists.
+Preserve other ecosystems and project-specific settings.
 
-```yaml
-version: 2
-updates:
-  - package-ecosystem: github-actions
-    directory: /
-    schedule:
-      interval: weekly
-      day: monday
-    labels:
-      - "type: chore"
-```
-
-Ensure the hosted `type: chore` label exists first (see [Hosted GitHub Labels](#hosted-github-labels)).
-An explicit `labels` list replaces Dependabot's default labels, such as
-`dependencies` and `github_actions`; custom labels that do not exist are ignored.
-Keep other ecosystem entries and project-specific settings when editing an
-existing configuration. The schedule controls version checks, not security
-update timing. Repo Seed does not create or synchronize this file or remove
-existing hosted labels. See the [Dependabot options reference](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference).
+Dependabot's schedule controls version checks, not vulnerability-remediation
+timing. See the
+[Dependabot options reference](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference).
 
 ## Source Layout
 
