@@ -4,79 +4,46 @@
 **Sync destination**: `.agents/conventions/php.md`
 **Local editing**: Do not customize this synced copy
 
-Apply repository rules first. This covers PHP libraries and applications.
-Framework conventions, such as Laravel, add to this file. Configured tools,
-such as PHP-CS-Fixer, PHP_CodeSniffer, Pint, PHPStan, or Psalm, and nearby
-code take precedence over these defaults.
+Repository rules, Composer metadata, configured analyzers/formatters, and nearby
+code take precedence. Laravel guidance, when selected, adds to this file.
 
 ## Compatibility and Dependencies
 
-- Target the PHP versions in `composer.json` (`require.php`), CI, and the
-  platform config. Do not use syntax or functions newer than the minimum.
-- PHP compatibility is independent of any framework. Keep framework-neutral
-  libraries and vanilla applications usable on their supported runtimes; do
-  not add Laravel or raise the minimum merely to match another project.
-- Manage dependencies with Composer. Change `composer.json` only when the task
-  requires it, and commit the matching `composer.lock` when the project tracks
-  it. Do not edit `vendor/`.
-- Follow the project's PSR-4 autoload mapping: one class per file, with the
-  namespace and path matching the mapping.
+- Target the PHP versions declared by `composer.json`, CI, and platform
+  configuration. Do not use newer syntax or APIs than the supported minimum.
+- Keep framework-neutral code framework-neutral; do not raise PHP requirements
+  or add a framework merely to match another project.
+- Change Composer dependencies through the project's existing mechanism and
+  update `composer.lock` when the repository tracks it. Do not edit `vendor/`.
+- Preserve the existing PSR-4 namespace/path mapping.
 
-## Style and Naming
+## Types and Runtime Behavior
 
-- Follow the configured standard. Without one, use PER Coding Style, which
-  extends PSR-12 for newer PHP syntax.
-- Use `StudlyCaps` for classes, interfaces, traits, and enums, `camelCase` for
-  methods and properties, and `UPPER_CASE` for class constants, unless the
-  project differs.
-- Add `declare(strict_types=1);` to new files only when the project already
-  uses it. It changes how scalar arguments are coerced.
-- Omit the closing `?>` tag in PHP-only files.
+- Add `declare(strict_types=1);` only where the project already uses it; it
+  changes scalar coercion behavior.
+- Keep parameter, return, property, and PHPDoc contracts compatible with the
+  minimum supported PHP version and existing public API.
+- Use PHPDoc for information native types cannot express rather than repeating
+  native declarations.
+- Preserve exception causes with `$previous` when wrapping errors.
 
-## Types and APIs
+## Security
 
-- Declare parameter, return, and property types where the minimum PHP version
-  supports them. Prefer `?Type` or union types to undocumented `mixed`.
-- Use `readonly` properties, enums, and constructor promotion only when
-  supported and consistent with nearby code.
-- Use PHPDoc for essential information native types cannot express, such as
-  array shapes, generics, or thrown exceptions, and required API documentation.
-  Do not repeat native types.
-- Use strict comparison (`===`, `!==`, `in_array(..., true)`) unless loose
-  comparison is intended.
-
-## Errors and Security
-
-- Throw specific exceptions, extending SPL or project exception types. Do not
-  suppress errors with `@` or catch `Throwable` without rethrowing or reporting.
-- Preserve the cause with the `$previous` argument when wrapping exceptions.
-- Use prepared statements or the project's query builder; never concatenate
-  input into SQL.
-- Escape output for its context (HTML, attributes, JavaScript, URLs). Do not
-  pass user input to `unserialize`, `eval`, `include`, or shell functions; use
-  `escapeshellarg` when a shell is unavoidable.
-- Use `password_hash` and `password_verify` for passwords and `random_bytes` or
-  `random_int` for secrets and tokens.
-
-## Reusable Components
-
-Use existing optional components, such as Project Plugins, when available. Select and verify compatible source
-versions at development or build time. The consuming application owns its
-routes, authentication, storage, configuration, installation and dependencies.
-Do not download executable components during installation or make these
-repositories runtime dependencies.
+- Use prepared statements or the project's query builder; never interpolate
+  untrusted values into SQL.
+- Escape output for its actual context. Do not pass untrusted input to
+  `unserialize`, `eval`, `include`, or shell execution.
+- Use `password_hash`/`password_verify` for passwords and
+  `random_bytes`/`random_int` for security-sensitive randomness.
 
 ## Validation
 
-Run the project's configured test runner (PHPUnit or Pest), static analyzer,
-and formatter in check mode, for example `composer test` or the scripts in
-`composer.json`. Use `php -l` for a quick syntax check. Do not reformat files
-outside the change or raise the static-analysis level incidentally.
+Use the repository's configured tests, analyzer, and formatter. `php -l` is a
+useful narrow syntax check; do not raise analysis levels or reformat unrelated
+files incidentally.
 
 ## References
 
-- [PER Coding Style](https://www.php-fig.org/per/coding-style/)
-- [PSR-12](https://www.php-fig.org/psr/psr-12/) and [PSR-4](https://www.php-fig.org/psr/psr-4/)
 - [PHP manual](https://www.php.net/manual/en/)
-- [PHPDoc reference](https://docs.phpdoc.org/guide/references/phpdoc/index.html)
-- [PHPStan](https://phpstan.org/user-guide/getting-started) and [Psalm](https://psalm.dev/docs/)
+- [PER Coding Style](https://www.php-fig.org/per/coding-style/)
+- [PSR-4](https://www.php-fig.org/psr/psr-4/)

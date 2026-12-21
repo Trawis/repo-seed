@@ -16,6 +16,7 @@ Use newest entries first. Do not dump raw git commits here.
 - Breaking change: review retired skill references and ownership-safe upgrade guidance in the README. No changes to sync selection or state schemas.
 - Remove the now-unused upstream-skill provenance registry, `check` command, and historical skill-audit maintenance docs; future derived skills can add provenance when there is an actual need.
 - Retire 22 unobserved built-in conventions and keep the 12 convention IDs selected by current verified adopters; removed recorded IDs use the existing explicit-selection migration path.
+- Tighten retained language/framework conventions around project precedence, compatibility, non-obvious correctness and safety; remove generic style tutorials and hard-coded current-framework recommendations.
 
 ## 7.0.7 - 2026-12-17
 
