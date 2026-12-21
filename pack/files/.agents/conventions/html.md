@@ -21,13 +21,11 @@ nearby markup, take precedence.
 - Use the native element for the job: `button` for actions, `a href` for
   navigation, lists for lists, and `table` with headers for tabular data. Do
   not rebuild these from `div` and `span`.
-- Every interactive element must be reachable and operable by keyboard, with a
-  visible focus state. Do not use positive `tabindex`.
+- Make interactive elements keyboard-operable; avoid positive `tabindex`.
 - Give images meaningful `alt` text, or `alt=""` when decorative.
 - Give icon-only controls an accessible name.
 - Prefer native semantics to ARIA. Add ARIA only when no native element fits,
   and keep roles, states, and keyboard behavior consistent with the pattern.
-- Do not convey information by color alone.
 
 ## Forms
 
@@ -69,5 +67,3 @@ screen reader or the browser's accessibility tree.
 - [MDN HTML reference](https://developer.mozilla.org/en-US/docs/Web/HTML)
 - [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/)
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
-- [MDN HTML code style](https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Code_style_guide/HTML)
-  (an example style, not a standard)
