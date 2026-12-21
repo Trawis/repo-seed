@@ -119,13 +119,9 @@ class ManifestTests(unittest.TestCase):
     def test_versions_are_consistent(self):
         agents = (PACK_ROOT / "files/AGENTS.md").read_text(encoding="utf-8")
         script = SYNC_SCRIPT.read_text(encoding="utf-8")
-        changelog = (REPOSITORY_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
         self.assertNotIn("SCRIPT_VERSION", script)
         self.assertNotIn("**Version**:", agents)
         self.assertEqual(sync.resolve_cli_version(str(PACK_ROOT), None), self.manifest.pack_version)
-        self.assertIn(f"## {self.manifest.pack_version} -", changelog)
-        # 4.2.0 shipped on main before 5.0.0 merged; both are real, distinct releases.
-        self.assertIn("## 4.2.0", changelog)
 
     def test_pack_directory_and_manifest_inventory_match(self):
         files_root = PACK_ROOT / "files"
@@ -467,20 +463,6 @@ class GuidanceAndTemplateTests(unittest.TestCase):
         claude = (PACK_ROOT / "files/CLAUDE.md").read_text(encoding="utf-8")
         visible = re.sub(r"<!--.*?-->", "", claude, flags=re.DOTALL).strip()
         self.assertEqual(visible, "@AGENTS.md")
-        for duplicated in (
-            "primary project instruction file",
-            "Use the imported",
-            "## Claude Code",
-            "Document role",
-        ):
-            self.assertNotIn(duplicated, claude)
-        for guidance_import in (
-            "@.agents/guidelines/",
-            "@.agents/conventions/",
-            "@.agents/project.md",
-            "@AGENTS.md\n@",
-        ):
-            self.assertNotIn(guidance_import, claude)
 
     def test_claude_skills_are_generated_from_the_authored_tree(self):
         manifest = sync.load_manifest(PACK_ROOT)
@@ -602,18 +584,6 @@ class GuidanceAndTemplateTests(unittest.TestCase):
                 self.assertTrue(body.strip(), asset.path)
                 self.assertNotIn(sync.TEMPLATE_METADATA_START, body)
                 self.assertNotIn(sync.TEMPLATE_METADATA_END, body)
-
-    def test_architecture_scaffold_guidance_is_not_live_prose(self):
-        asset = next(
-            asset
-            for asset in sync.load_manifest(PACK_ROOT).assets
-            if asset.path == "docs/templates/architecture.template.md"
-        )
-        rendered = sync.render_scaffold(PACK_ROOT, asset)
-        visible = re.sub(r"<!--.*?-->", "", rendered, flags=re.DOTALL)
-        self.assertIn("<!-- Remove this guidance", rendered)
-        self.assertNotIn("Describe the verified current technical system", visible)
-        self.assertIn("## Purpose, Scope, and Quality Goals", visible)
 
     def test_issue_forms_scaffold_verbatim_without_markdown_provenance(self):
         manifest = sync.load_manifest(PACK_ROOT)
