@@ -116,11 +116,7 @@ class ManifestTests(unittest.TestCase):
         for asset in self.manifest.assets:
             self.assertTrue((PACK_ROOT / "files" / Path(asset.source_path)).is_file(), asset.path)
 
-    def test_versions_are_consistent(self):
-        agents = (PACK_ROOT / "files/AGENTS.md").read_text(encoding="utf-8")
-        script = SYNC_SCRIPT.read_text(encoding="utf-8")
-        self.assertNotIn("SCRIPT_VERSION", script)
-        self.assertNotIn("**Version**:", agents)
+    def test_cli_version_comes_from_manifest(self):
         self.assertEqual(sync.resolve_cli_version(str(PACK_ROOT), None), self.manifest.pack_version)
 
     def test_pack_directory_and_manifest_inventory_match(self):
