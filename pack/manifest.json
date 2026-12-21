@@ -369,16 +369,6 @@
       ]
     },
     {
-      "path": "docs/templates/handoff.template.md",
-      "type": "template",
-      "profiles": [
-        "minimal",
-        "library",
-        "app",
-        "game"
-      ]
-    },
-    {
       "path": "docs/templates/gdd.template.md",
       "type": "template",
       "profiles": [
