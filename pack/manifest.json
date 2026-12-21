@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "pack_version": "7.0.7",
+  "pack_version": "8.0.0",
   "state_file": ".repo-seed-state.json",
   "profiles": [
     "minimal",
@@ -11,446 +11,465 @@
   "package_files": [
     "README.md",
     "LICENSE",
-    "github-labels.json",
-    "skill-sources.json"
+    "github-labels.json"
   ],
   "assets": [
     {
       "path": "AGENTS.md",
       "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"]
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ]
     },
     {
       "path": "CLAUDE.md",
       "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"]
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ]
     },
     {
       "path": "scripts/sync-docs.py",
       "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"]
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ]
     },
     {
       "path": ".agents/guidelines/documentation.md",
       "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"]
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ]
     },
     {
       "path": ".agents/guidelines/git.md",
       "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"]
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ]
     },
     {
       "path": ".agents/guidelines/ci-cd.md",
       "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"]
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ]
     },
     {
       "path": ".agents/guidelines/issues.md",
       "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"]
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ]
     },
     {
       "path": ".agents/skills/rs-code-review/SKILL.md",
       "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"]
-    },
-    {
-      "path": ".agents/skills/rs-bug-fix/SKILL.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"]
-    },
-    {
-      "path": ".agents/skills/rs-code-simplification/SKILL.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"]
-    },
-    {
-      "path": ".agents/skills/rs-code-simplification/NOTICE.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"]
-    },
-    {
-      "path": ".agents/skills/rs-refactor/SKILL.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"]
-    },
-    {
-      "path": ".agents/skills/rs-dependency-upgrade/SKILL.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"]
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ]
     },
     {
       "path": ".agents/skills/rs-issue-authoring/SKILL.md",
       "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"]
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ]
     },
     {
       "path": ".agents/skills/rs-issue-implementation/SKILL.md",
       "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"]
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ]
     },
     {
       "path": ".agents/skills/rs-repository-audit/SKILL.md",
       "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"]
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ]
     },
     {
       "path": ".agents/skills/rs-repository-bootstrap/SKILL.md",
       "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"]
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ]
     },
     {
       "path": ".agents/skills/rs-repository-upgrade/SKILL.md",
       "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"]
-    },
-    {
-      "path": ".agents/skills/rs-test-driven-development/SKILL.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"]
-    },
-    {
-      "path": ".agents/skills/rs-test-driven-development/NOTICE.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"]
-    },
-    {
-      "path": ".agents/skills/rs-architecture-review/SKILL.md",
-      "type": "managed",
-      "profiles": ["library", "app", "game"]
-    },
-    {
-      "path": ".agents/skills/rs-architecture-review/NOTICE.md",
-      "type": "managed",
-      "profiles": ["library", "app", "game"]
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ]
     },
     {
       "path": ".agents/skills/rs-technical-design/SKILL.md",
       "type": "managed",
-      "profiles": ["library", "app", "game"]
+      "profiles": [
+        "library",
+        "app",
+        "game"
+      ]
     },
     {
       "path": ".agents/skills/rs-documentation-bootstrap/SKILL.md",
       "type": "managed",
-      "profiles": ["library", "app", "game"]
+      "profiles": [
+        "library",
+        "app",
+        "game"
+      ]
     },
     {
       "path": ".agents/conventions/csharp.md",
       "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ],
       "convention": "csharp"
     },
     {
       "path": ".agents/conventions/scripts.md",
       "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ],
       "convention": "scripts"
     },
     {
       "path": ".agents/conventions/python.md",
       "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ],
       "convention": "python"
     },
     {
       "path": ".agents/conventions/shell.md",
       "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ],
       "convention": "shell"
     },
     {
       "path": ".agents/conventions/unity.md",
       "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ],
       "convention": "unity"
     },
     {
       "path": ".agents/conventions/php.md",
       "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ],
       "convention": "php"
     },
     {
       "path": ".agents/conventions/laravel.md",
       "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ],
       "convention": "laravel"
     },
     {
       "path": ".agents/conventions/javascript.md",
       "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ],
       "convention": "javascript"
-    },
-    {
-      "path": ".agents/conventions/typescript.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
-      "convention": "typescript"
-    },
-    {
-      "path": ".agents/conventions/nodejs.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
-      "convention": "nodejs"
     },
     {
       "path": ".agents/conventions/html.md",
       "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ],
       "convention": "html"
     },
     {
       "path": ".agents/conventions/css.md",
       "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ],
       "convention": "css"
-    },
-    {
-      "path": ".agents/conventions/react.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
-      "convention": "react"
-    },
-    {
-      "path": ".agents/conventions/nextjs.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
-      "convention": "nextjs"
     },
     {
       "path": ".agents/conventions/sql.md",
       "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ],
       "convention": "sql"
-    },
-    {
-      "path": ".agents/conventions/java.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
-      "convention": "java"
-    },
-    {
-      "path": ".agents/conventions/springboot.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
-      "convention": "springboot"
-    },
-    {
-      "path": ".agents/conventions/go.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
-      "convention": "go"
-    },
-    {
-      "path": ".agents/conventions/c.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
-      "convention": "c"
-    },
-    {
-      "path": ".agents/conventions/cpp.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
-      "convention": "cpp"
-    },
-    {
-      "path": ".agents/conventions/rust.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
-      "convention": "rust"
     },
     {
       "path": ".agents/conventions/powershell.md",
       "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ],
       "convention": "powershell"
-    },
-    {
-      "path": ".agents/conventions/kotlin.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
-      "convention": "kotlin"
-    },
-    {
-      "path": ".agents/conventions/swift.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
-      "convention": "swift"
-    },
-    {
-      "path": ".agents/conventions/dart.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
-      "convention": "dart"
-    },
-    {
-      "path": ".agents/conventions/flutter.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
-      "convention": "flutter"
-    },
-    {
-      "path": ".agents/conventions/vue.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
-      "convention": "vue"
-    },
-    {
-      "path": ".agents/conventions/angular.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
-      "convention": "angular"
-    },
-    {
-      "path": ".agents/conventions/django.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
-      "convention": "django"
-    },
-    {
-      "path": ".agents/conventions/fastapi.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
-      "convention": "fastapi"
-    },
-    {
-      "path": ".agents/conventions/ruby.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
-      "convention": "ruby"
-    },
-    {
-      "path": ".agents/conventions/rails.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
-      "convention": "rails"
-    },
-    {
-      "path": ".agents/conventions/lua.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
-      "convention": "lua"
-    },
-    {
-      "path": ".agents/conventions/gdscript.md",
-      "type": "managed",
-      "profiles": ["minimal", "library", "app", "game"],
-      "convention": "gdscript"
     },
     {
       "path": "docs/templates/readme.template.md",
       "type": "template",
-      "profiles": ["minimal", "library", "app", "game"],
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ],
       "scaffold_group": "project",
       "scaffold_target": "README.md"
     },
     {
       "path": "docs/templates/changelog.template.md",
       "type": "template",
-      "profiles": ["minimal", "library", "app", "game"],
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ],
       "scaffold_group": "project",
       "scaffold_target": "CHANGELOG.md"
     },
     {
       "path": "docs/templates/editorconfig.template",
       "type": "template",
-      "profiles": ["minimal", "library", "app", "game"],
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ],
       "scaffold_group": "editorconfig",
       "scaffold_target": ".editorconfig"
     },
     {
       "path": "docs/templates/architecture.template.md",
       "type": "template",
-      "profiles": ["library", "app", "game"],
+      "profiles": [
+        "library",
+        "app",
+        "game"
+      ],
       "scaffold_group": "optional",
       "scaffold_target": "docs/project/architecture.md"
     },
     {
       "path": "docs/templates/user-guide.template.md",
       "type": "template",
-      "profiles": ["app"],
+      "profiles": [
+        "app"
+      ],
       "scaffold_group": "optional",
       "scaffold_target": "docs/project/user-guide.md"
     },
     {
       "path": "docs/templates/fsd.template.md",
       "type": "template",
-      "profiles": ["app"],
+      "profiles": [
+        "app"
+      ],
       "scaffold_group": "optional",
       "scaffold_target": "docs/project/fsd.md"
     },
     {
       "path": "docs/templates/tsd.template.md",
       "type": "template",
-      "profiles": ["library", "app", "game"]
-    },
-    {
-      "path": "docs/templates/handoff.template.md",
-      "type": "template",
-      "profiles": ["minimal", "library", "app", "game"]
+      "profiles": [
+        "library",
+        "app",
+        "game"
+      ]
     },
     {
       "path": "docs/templates/gdd.template.md",
       "type": "template",
-      "profiles": ["game"],
+      "profiles": [
+        "game"
+      ],
       "scaffold_group": "optional",
       "scaffold_target": "docs/project/gdd.md"
     },
     {
       "path": "docs/templates/.github/bug-report.template.yml",
       "type": "template",
-      "profiles": ["minimal", "library", "app", "game"],
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ],
       "scaffold_group": "github",
       "scaffold_target": ".github/ISSUE_TEMPLATE/bug_report.yml"
     },
     {
       "path": "docs/templates/.github/feature-request.template.yml",
       "type": "template",
-      "profiles": ["minimal", "library", "app", "game"],
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ],
       "scaffold_group": "github",
       "scaffold_target": ".github/ISSUE_TEMPLATE/feature_request.yml"
     },
     {
       "path": "docs/templates/.github/tech-debt.template.yml",
       "type": "template",
-      "profiles": ["minimal", "library", "app", "game"],
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ],
       "scaffold_group": "github",
       "scaffold_target": ".github/ISSUE_TEMPLATE/tech_debt.yml"
     },
     {
       "path": "docs/templates/.github/chore.template.yml",
       "type": "template",
-      "profiles": ["minimal", "library", "app", "game"],
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ],
       "scaffold_group": "github",
       "scaffold_target": ".github/ISSUE_TEMPLATE/chore.yml"
     },
     {
       "path": "docs/templates/.github/config.template.yml",
       "type": "template",
-      "profiles": ["minimal", "library", "app", "game"],
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ],
       "scaffold_group": "github",
       "scaffold_target": ".github/ISSUE_TEMPLATE/config.yml"
     },
     {
       "path": "docs/templates/.github/pull-request.template.md",
       "type": "template",
-      "profiles": ["minimal", "library", "app", "game"],
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ],
       "scaffold_group": "github",
       "scaffold_target": ".github/pull_request_template.md"
     },
     {
       "path": "docs/templates/.github/repo-seed-audit.template.yml",
       "type": "template",
-      "profiles": ["minimal", "library", "app", "game"],
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ],
       "scaffold_group": "workflows",
       "scaffold_target": ".github/workflows/repo-seed-audit.yml"
     },
     {
       "path": "docs/templates/.github/repo-seed-sync.template.yml",
       "type": "template",
-      "profiles": ["minimal", "library", "app", "game"],
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ],
       "scaffold_group": "workflows",
       "scaffold_target": ".github/workflows/repo-seed-sync.yml"
     }

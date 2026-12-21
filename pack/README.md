@@ -1,6 +1,6 @@
 # Repo Seed Pack
 
-Package-only instructions for the downloadable pack. This file, `LICENSE`, `github-labels.json`, and `skill-sources.json` are in the archive but never synced into targets.
+Package-only instructions for the downloadable pack. This file, `LICENSE`, and `github-labels.json` are in the archive but never synced into targets.
 
 ## First Sync
 
@@ -15,24 +15,20 @@ python pack/files/scripts/sync-docs.py \
 ```
 
 Choose `minimal`, `library`, `app`, or `game`. Use `--conventions` for the
-languages and tools you use (`angular`, `c`, `cpp`, `csharp`, `css`, `dart`,
-`django`, `fastapi`, `flutter`, `gdscript`, `go`, `html`, `java`, `javascript`,
-`kotlin`, `laravel`, `lua`, `nextjs`, `nodejs`, `php`, `powershell`, `python`,
-`rails`, `react`, `ruby`, `rust`, `scripts`, `shell`, `springboot`, `sql`,
-`swift`, `typescript`, `unity`, `vue`).
+languages and tools you use (`csharp`, `css`, `html`, `javascript`,
+`laravel`, `php`, `powershell`, `python`, `scripts`, `shell`, `sql`, or
+`unity`).
 A fresh sync installs none by default.
 
-Every profile installs Codex and Claude Code skills for code review, bug fixing,
-refactoring, dependency upgrades, issues, TDD, code simplification, repository
-audit, bootstrap, and upgrade. `library`, `app`, and `game` also install
-`rs-technical-design`, `rs-documentation-bootstrap`, and `rs-architecture-review`. Git, CI/CD,
+Every profile installs `rs-code-review`, `rs-issue-authoring`,
+`rs-issue-implementation`, `rs-repository-audit`, `rs-repository-bootstrap`,
+and `rs-repository-upgrade`. The `library`, `app`, and `game` profiles also
+install `rs-technical-design` and `rs-documentation-bootstrap`. Git, CI/CD,
 documentation, and language rules stay in `.agents/` guidance.
 
-Since v7.0.0, all distributed skills use the `rs-` prefix, for example
-`rs-code-review` and `rs-bug-fix`. Replace old invocations and references by
-prepending `rs-`. Sync retires old recorded managed files when their hashes
-match; modified retired files are preserved and reported. Review those files
-before removing them. Unrecorded original skills at old paths are untouched.
+Version 8 retires six general engineering skills and unused built-in conventions. See the [v8 migration
+guidance](https://github.com/Trawis/repo-seed#upgrading-to-v8) for the removed
+names and ownership-safe upgrade procedure.
 
 Add only the scaffolding you need:
 

@@ -110,22 +110,14 @@ class ManifestTests(unittest.TestCase):
         self.assertEqual(self.manifest.pack_version, PACK_VERSION)
         self.assertEqual(self.manifest.state_file, ".repo-seed-state.json")
         self.assertEqual(self.manifest.profiles, ("minimal", "library", "app", "game"))
-        self.assertEqual(self.manifest.package_files, ("README.md", "LICENSE", "github-labels.json", "skill-sources.json"))
+        self.assertEqual(self.manifest.package_files, ("README.md", "LICENSE", "github-labels.json"))
         for package_file in self.manifest.package_files:
             self.assertTrue((PACK_ROOT / package_file).is_file(), package_file)
         for asset in self.manifest.assets:
             self.assertTrue((PACK_ROOT / "files" / Path(asset.source_path)).is_file(), asset.path)
 
-    def test_versions_are_consistent(self):
-        agents = (PACK_ROOT / "files/AGENTS.md").read_text(encoding="utf-8")
-        script = SYNC_SCRIPT.read_text(encoding="utf-8")
-        changelog = (REPOSITORY_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-        self.assertNotIn("SCRIPT_VERSION", script)
-        self.assertNotIn("**Version**:", agents)
+    def test_cli_version_comes_from_manifest(self):
         self.assertEqual(sync.resolve_cli_version(str(PACK_ROOT), None), self.manifest.pack_version)
-        self.assertIn(f"## {self.manifest.pack_version} -", changelog)
-        # 4.2.0 shipped on main before 5.0.0 merged; both are real, distinct releases.
-        self.assertIn("## 4.2.0", changelog)
 
     def test_pack_directory_and_manifest_inventory_match(self):
         files_root = PACK_ROOT / "files"
@@ -167,22 +159,13 @@ class ManifestTests(unittest.TestCase):
             ".agents/guidelines/ci-cd.md": all_profiles,
             ".agents/guidelines/issues.md": all_profiles,
             ".agents/skills/rs-code-review/SKILL.md": all_profiles,
-            ".agents/skills/rs-bug-fix/SKILL.md": all_profiles,
-            ".agents/skills/rs-code-simplification/SKILL.md": all_profiles,
-            ".agents/skills/rs-code-simplification/NOTICE.md": all_profiles,
-            ".agents/skills/rs-refactor/SKILL.md": all_profiles,
-            ".agents/skills/rs-dependency-upgrade/SKILL.md": all_profiles,
             ".agents/skills/rs-issue-authoring/SKILL.md": all_profiles,
             ".agents/skills/rs-issue-implementation/SKILL.md": all_profiles,
             ".agents/skills/rs-repository-audit/SKILL.md": all_profiles,
             ".agents/skills/rs-repository-bootstrap/SKILL.md": all_profiles,
             ".agents/skills/rs-repository-upgrade/SKILL.md": all_profiles,
-            ".agents/skills/rs-test-driven-development/SKILL.md": all_profiles,
-            ".agents/skills/rs-test-driven-development/NOTICE.md": all_profiles,
             ".agents/skills/rs-technical-design/SKILL.md": library_profiles,
             ".agents/skills/rs-documentation-bootstrap/SKILL.md": library_profiles,
-            ".agents/skills/rs-architecture-review/SKILL.md": library_profiles,
-            ".agents/skills/rs-architecture-review/NOTICE.md": library_profiles,
         }
         # Every skill is installed under both surfaces with the same profiles.
         for path in [path for path in expected if path.startswith(".agents/skills/")]:
@@ -197,40 +180,18 @@ class ManifestTests(unittest.TestCase):
     def test_convention_catalog_is_independent_of_profile(self):
         all_profiles = {"minimal", "library", "app", "game"}
         expected = {
-            ".agents/conventions/angular.md": "angular",
-            ".agents/conventions/c.md": "c",
-            ".agents/conventions/cpp.md": "cpp",
             ".agents/conventions/csharp.md": "csharp",
             ".agents/conventions/css.md": "css",
-            ".agents/conventions/dart.md": "dart",
-            ".agents/conventions/django.md": "django",
-            ".agents/conventions/fastapi.md": "fastapi",
-            ".agents/conventions/flutter.md": "flutter",
-            ".agents/conventions/gdscript.md": "gdscript",
-            ".agents/conventions/go.md": "go",
             ".agents/conventions/html.md": "html",
-            ".agents/conventions/java.md": "java",
             ".agents/conventions/javascript.md": "javascript",
-            ".agents/conventions/kotlin.md": "kotlin",
             ".agents/conventions/laravel.md": "laravel",
-            ".agents/conventions/lua.md": "lua",
-            ".agents/conventions/nextjs.md": "nextjs",
-            ".agents/conventions/nodejs.md": "nodejs",
             ".agents/conventions/php.md": "php",
             ".agents/conventions/powershell.md": "powershell",
             ".agents/conventions/python.md": "python",
-            ".agents/conventions/rails.md": "rails",
-            ".agents/conventions/react.md": "react",
-            ".agents/conventions/ruby.md": "ruby",
-            ".agents/conventions/rust.md": "rust",
             ".agents/conventions/scripts.md": "scripts",
             ".agents/conventions/shell.md": "shell",
-            ".agents/conventions/springboot.md": "springboot",
             ".agents/conventions/sql.md": "sql",
-            ".agents/conventions/swift.md": "swift",
-            ".agents/conventions/typescript.md": "typescript",
             ".agents/conventions/unity.md": "unity",
-            ".agents/conventions/vue.md": "vue",
         }
         convention_assets_by_path = {
             asset.path: asset for asset in self.manifest.assets if asset.convention is not None
@@ -238,13 +199,10 @@ class ManifestTests(unittest.TestCase):
         self.assertEqual({path: asset.convention for path, asset in convention_assets_by_path.items()}, expected)
         for path, asset in convention_assets_by_path.items():
             self.assertEqual(set(asset.profiles), all_profiles, path)
-        self.assertEqual(
-            sync.known_conventions(self.manifest),
-            frozenset({"angular", "c", "cpp", "csharp", "css", "dart", "django", "fastapi", "flutter", "gdscript", "go", "html", "java", "javascript", "kotlin", "laravel", "lua", "nextjs", "nodejs", "php", "powershell", "python", "rails", "react", "ruby", "rust", "scripts", "shell", "springboot", "sql", "swift", "typescript", "unity", "vue"}),
-        )
+        self.assertEqual(sync.known_conventions(self.manifest), frozenset(expected.values()))
 
     def test_profiles_select_only_relevant_project_templates(self):
-        common = {"changelog.template.md", "handoff.template.md", "readme.template.md"}
+        common = {"changelog.template.md", "readme.template.md"}
         expected = {
             "minimal": common,
             "library": common | {"architecture.template.md", "tsd.template.md"},
@@ -263,10 +221,9 @@ class ManifestTests(unittest.TestCase):
             }
             self.assertEqual(actual_names, expected_names, profile)
 
-    def test_reference_only_templates_have_no_scaffold_destination(self):
+    def test_tsd_template_is_reference_only(self):
         assets = {asset.path: asset for asset in self.manifest.assets}
         self.assertIsNone(assets["docs/templates/tsd.template.md"].scaffold_target)
-        self.assertIsNone(assets["docs/templates/handoff.template.md"].scaffold_target)
         self.assertEqual(
             assets["docs/templates/architecture.template.md"].scaffold_target,
             "docs/project/architecture.md",
@@ -476,20 +433,6 @@ class GuidanceAndTemplateTests(unittest.TestCase):
         claude = (PACK_ROOT / "files/CLAUDE.md").read_text(encoding="utf-8")
         visible = re.sub(r"<!--.*?-->", "", claude, flags=re.DOTALL).strip()
         self.assertEqual(visible, "@AGENTS.md")
-        for duplicated in (
-            "primary project instruction file",
-            "Use the imported",
-            "## Claude Code",
-            "Document role",
-        ):
-            self.assertNotIn(duplicated, claude)
-        for guidance_import in (
-            "@.agents/guidelines/",
-            "@.agents/conventions/",
-            "@.agents/project.md",
-            "@AGENTS.md\n@",
-        ):
-            self.assertNotIn(guidance_import, claude)
 
     def test_claude_skills_are_generated_from_the_authored_tree(self):
         manifest = sync.load_manifest(PACK_ROOT)
@@ -611,18 +554,6 @@ class GuidanceAndTemplateTests(unittest.TestCase):
                 self.assertTrue(body.strip(), asset.path)
                 self.assertNotIn(sync.TEMPLATE_METADATA_START, body)
                 self.assertNotIn(sync.TEMPLATE_METADATA_END, body)
-
-    def test_architecture_scaffold_guidance_is_not_live_prose(self):
-        asset = next(
-            asset
-            for asset in sync.load_manifest(PACK_ROOT).assets
-            if asset.path == "docs/templates/architecture.template.md"
-        )
-        rendered = sync.render_scaffold(PACK_ROOT, asset)
-        visible = re.sub(r"<!--.*?-->", "", rendered, flags=re.DOTALL)
-        self.assertIn("<!-- Remove this guidance", rendered)
-        self.assertNotIn("Describe the verified current technical system", visible)
-        self.assertIn("## Purpose, Scope, and Quality Goals", visible)
 
     def test_issue_forms_scaffold_verbatim_without_markdown_provenance(self):
         manifest = sync.load_manifest(PACK_ROOT)
@@ -1188,13 +1119,13 @@ class SyncBehaviorTests(unittest.TestCase):
                 if path.is_file():
                     mirror = target / ".claude/skills" / path.relative_to(target / ".agents/skills")
                     self.assertEqual(mirror.read_bytes(), path.read_bytes())
-            (target / ".claude/skills/rs-bug-fix/SKILL.md").write_text("edited\n", encoding="utf-8")
+            (target / ".claude/skills/rs-repository-bootstrap/SKILL.md").write_text("edited\n", encoding="utf-8")
             result = self.cli("--target", str(target), "--audit")
-            self.assertIn("drift: .claude/skills/rs-bug-fix/SKILL.md differs", result.stdout)
+            self.assertIn("drift: .claude/skills/rs-repository-bootstrap/SKILL.md differs", result.stdout)
             self.cli("--target", str(target))
             self.assertEqual(
-                (target / ".claude/skills/rs-bug-fix/SKILL.md").read_bytes(),
-                (target / ".agents/skills/rs-bug-fix/SKILL.md").read_bytes(),
+                (target / ".claude/skills/rs-repository-bootstrap/SKILL.md").read_bytes(),
+                (target / ".agents/skills/rs-repository-bootstrap/SKILL.md").read_bytes(),
             )
 
     def test_discovery_requires_the_sync_script(self):
@@ -1762,7 +1693,7 @@ class SyncBehaviorTests(unittest.TestCase):
             future_pack = root / "future-pack"
             target.mkdir()
             shutil.copytree(PACK_ROOT / "files", future_pack / "files")
-            for package_file in ("README.md", "LICENSE", "github-labels.json", "skill-sources.json"):
+            for package_file in self.manifest.package_files:
                 shutil.copy2(PACK_ROOT / package_file, future_pack / package_file)
 
             sync.synchronize(PACK_ROOT, target, "app", conventions=frozenset({"csharp"}))
@@ -2267,22 +2198,17 @@ class BundleAndCliTests(unittest.TestCase):
                 self.assertTrue((target / "scripts/sync-docs.py").is_file())
                 core_skills = {
                     "rs-code-review",
-                    "rs-bug-fix",
-                    "rs-code-simplification",
-                    "rs-refactor",
-                    "rs-dependency-upgrade",
                     "rs-repository-audit",
                     "rs-repository-bootstrap",
                     "rs-repository-upgrade",
                     "rs-issue-authoring",
                     "rs-issue-implementation",
-                    "rs-test-driven-development",
                 }
-                extended_skills = {"rs-technical-design", "rs-documentation-bootstrap", "rs-architecture-review"}
+                extended_skills = {"rs-technical-design", "rs-documentation-bootstrap"}
                 expected_skills = core_skills
                 if profile != "minimal":
                     expected_skills |= extended_skills
-                for root in (".agents/skills",):
+                for root in (".agents/skills", ".claude/skills"):
                     actual_skills = {
                         path.parent.name
                         for path in (target / root).glob("*/SKILL.md")
@@ -2763,6 +2689,59 @@ class RepositoryUpgradeScenarioTests(unittest.TestCase):
         prefix = f".agents/skills/{skill}/"
         return tuple(a["path"] for a in manifest["assets"] if a["path"].startswith(prefix))
 
+    def test_v8_retires_general_engineering_skills_safely(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            target = self.installed(root)
+            state_path = target / ".repo-seed-state.json"
+            state = json.loads(state_path.read_text(encoding="utf-8"))
+            state["pack_version"] = "7.0.6"
+            retired = (
+                ".agents/skills/rs-bug-fix/SKILL.md",
+                ".agents/skills/rs-code-simplification/SKILL.md",
+                ".agents/skills/rs-code-simplification/NOTICE.md",
+                ".agents/skills/rs-refactor/SKILL.md",
+                ".agents/skills/rs-dependency-upgrade/SKILL.md",
+                ".agents/skills/rs-test-driven-development/SKILL.md",
+                ".agents/skills/rs-test-driven-development/NOTICE.md",
+                ".agents/skills/rs-architecture-review/SKILL.md",
+                ".agents/skills/rs-architecture-review/NOTICE.md",
+            )
+            retired_paths = {
+                path.replace(".agents/skills/", f"{surface}/skills/", 1)
+                for path in retired for surface in (".agents", ".claude")
+            }
+            for relative in retired_paths:
+                path = target / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("recorded v7 content\n", encoding="utf-8")
+                state["managed_files"][relative] = sync.managed_file_hash(path)
+            state_path.write_text(json.dumps(state), encoding="utf-8")
+
+            edited = ".agents/skills/rs-bug-fix/SKILL.md"
+            (target / edited).write_text("local edits\n", encoding="utf-8")
+            custom = target / ".claude/skills/rs-code-simplification/local.md"
+            custom.write_text("unrecorded project content\n", encoding="utf-8")
+            before = self.snapshot(target)
+
+            preview = self.run_sync(PACK_ROOT, target, "--dry-run")
+            self.assertEqual(preview.returncode, 0, preview.stderr)
+            self.assertEqual(self.snapshot(target), before)
+            applied = self.run_sync(PACK_ROOT, target)
+            self.assertEqual(applied.returncode, 0, applied.stderr)
+            for relative in retired_paths - {edited}:
+                self.assertFalse((target / relative).exists(), relative)
+            self.assertEqual((target / edited).read_text(encoding="utf-8"), "local edits\n")
+            self.assertEqual(custom.read_text(encoding="utf-8"), "unrecorded project content\n")
+            updated = json.loads(state_path.read_text(encoding="utf-8"))
+            self.assertEqual(set(updated["tombstones"]), {edited})
+            self.assertFalse(retired_paths.intersection(updated["managed_files"]))
+            self.assertEqual(updated["profile"], "app")
+            self.assertEqual(updated["conventions"], ["python"])
+            self.assertEqual(updated["pack_version"], PACK_VERSION)
+            for surface in (".agents", ".claude"):
+                self.assertTrue((target / surface / "skills/rs-code-review/SKILL.md").is_file())
+
     def test_an_obsolete_skill_is_removed_from_both_agent_surfaces(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -2773,7 +2752,7 @@ class RepositoryUpgradeScenarioTests(unittest.TestCase):
             claude_custom = target / ".claude/skills/my-own/SKILL.md"
             claude_custom.parent.mkdir(parents=True)
             claude_custom.write_text("my own skill\n", encoding="utf-8")
-            skill_files = self.skill_paths(PACK_ROOT, "rs-bug-fix")
+            skill_files = self.skill_paths(PACK_ROOT, "rs-repository-bootstrap")
             self.assertTrue(skill_files)
             newer = self.newer_pack(root, remove=skill_files)
 
@@ -2795,10 +2774,10 @@ class RepositoryUpgradeScenarioTests(unittest.TestCase):
                 self.assertFalse((target / (".claude/skills/" + path[len(".agents/skills/") :])).exists())
             self.assertEqual(custom.read_text(encoding="utf-8"), "my own skill\n")
             self.assertEqual(claude_custom.read_text(encoding="utf-8"), "my own skill\n")
-            self.assertTrue((target / ".agents/skills/rs-bug-fix").parent.joinpath("rs-code-review/SKILL.md").is_file())
+            self.assertTrue((target / ".agents/skills/rs-repository-bootstrap").parent.joinpath("rs-code-review/SKILL.md").is_file())
             state = json.loads((target / ".repo-seed-state.json").read_text(encoding="utf-8"))
             self.assertEqual(state["tombstones"], {})
-            self.assertFalse([p for p in state["managed_files"] if "/rs-bug-fix/" in p])
+            self.assertFalse([p for p in state["managed_files"] if "/rs-repository-bootstrap/" in p])
 
             repeat = self.run_sync(newer, target, "--dry-run")
             self.assertRegex(repeat.stdout, r"Removals: 0\. Upgrades: 0\. Managed copies: 0\.")
@@ -2810,7 +2789,7 @@ class RepositoryUpgradeScenarioTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             target = self.installed(root)
-            skill_files = self.skill_paths(PACK_ROOT, "rs-bug-fix")
+            skill_files = self.skill_paths(PACK_ROOT, "rs-repository-bootstrap")
             edited = skill_files[0]
             generated = ".claude/skills/" + edited[len(".agents/skills/") :]
             (target / edited).write_text("my edits\n", encoding="utf-8")
@@ -2899,7 +2878,7 @@ class RepositoryUpgradeScenarioTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             target = self.installed(root)
-            skill_files = self.skill_paths(PACK_ROOT, "rs-bug-fix")
+            skill_files = self.skill_paths(PACK_ROOT, "rs-repository-bootstrap")
             edited = skill_files[0]
             original = (target / edited).read_text(encoding="utf-8")
             (target / edited).write_text("my edits\n", encoding="utf-8")

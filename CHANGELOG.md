@@ -9,6 +9,18 @@ this file.
 
 Use newest entries first. Do not dump raw git commits here.
 
+## 8.0.0 - 2026-12-11
+
+- Remove six general engineering skills (bug fix, refactor, code simplification, TDD, dependency upgrade, architecture review). Retain eight repository-focused skills and shorten review/design guidance.
+- Clarify optional project context during documentation bootstrap.
+- Breaking change: review retired skill references and ownership-safe upgrade guidance in the README. No changes to sync selection or state schemas.
+- Remove the now-unused upstream-skill provenance registry, `check` command, and historical skill-audit maintenance docs; future derived skills can add provenance when there is an actual need.
+- Retire 22 unobserved built-in conventions and keep the 12 convention IDs selected by current verified adopters; removed recorded IDs use the existing explicit-selection migration path.
+- Tighten retained language/framework conventions around project precedence, compatibility, non-obvious correctness and safety; remove generic style tutorials and hard-coded current-framework recommendations.
+- Reduce shared Git, CI/CD, documentation, and issue guidance to durable policy/contracts; remove duplicated workflow tutorials now owned by skills or native agent knowledge.
+- Reduce the always-loaded distributed `AGENTS.md` to precedence, ownership, scope/safety, task routing, and validation honesty; move conditional detail to demand-loaded guidance.
+- Retire the unused reference-only session handoff template; technical-design remains the only reference-only document template because the retained design skill consumes it.
+
 ## 7.0.7 - 2026-12-17
 
 - Remove the discontinued Project Seeds from the PHP convention's reusable components.

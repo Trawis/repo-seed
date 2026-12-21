@@ -121,7 +121,6 @@ For sync-script or packaging changes, run:
 python -m unittest discover -s tests -v
 python pack/files/scripts/sync-docs.py --help
 python scripts/repo-seed.py --help
-python scripts/repo-seed.py check
 python -m py_compile pack/files/scripts/sync-docs.py scripts/repo-seed.py tests/test_sync_docs.py tests/test_tooling.py
 git diff --check
 ```
