@@ -121,17 +121,20 @@ Use the v8 pack's sync script with `--dry-run` before applying the upgrade.
 Unchanged recorded retired files, including notices, are removed from both
 skill surfaces. Locally modified files are preserved as tombstones; unrecorded
 files are left alone. Review preserved files and resolve them deliberately.
-No profile or convention change is required.
+No profile change is required. Version 8 also retires built-in conventions that
+have no observed use in the verified Repo Seed adopter set: `angular`, `c`, `cpp`, `dart`, `django`, `fastapi`, `flutter`, `gdscript`, `go`, `java`, `kotlin`, `lua`, `nextjs`, `nodejs`, `rails`, `react`, `ruby`, `rust`, `springboot`, `swift`, `typescript`, `vue`.
+If an existing state records one of these IDs, sync stops before writing and asks
+for an explicit current `--conventions` selection. Keep genuinely project-specific
+rules in `.agents/project.md`, scoped `AGENTS.md`, or explicitly referenced
+`.agents/custom/` files.
 
 The first sync needs `--profile`. Later syncs reuse the recorded profile.
 
 ### Conventions
 
-Pick `angular`, `c`, `cpp`, `csharp`, `css`, `dart`, `django`, `fastapi`,
-`flutter`, `gdscript`, `go`, `html`, `java`, `javascript`, `kotlin`, `laravel`,
-`lua`, `nextjs`, `nodejs`, `php`, `powershell`, `python`, `rails`, `react`,
-`ruby`, `rust`, `scripts`, `shell`, `springboot`, `sql`, `swift`, `typescript`,
-`unity`, or `vue` with `--conventions`.
+Pick `csharp`, `css`, `html`, `javascript`, `laravel`, `php`,
+`powershell`, `python`, `scripts`, `shell`, `sql`, or `unity` with
+`--conventions`.
 The choice is saved in `.repo-seed-state.json`:
 
 ```bash
@@ -151,23 +154,12 @@ managed conventions or pass custom names to `--conventions`; repo-seed does
 not create or scan the custom directory.
 
 ```text
-C# desktop application:     profile app,     conventions csharp
-Unity game:                 profile game,    conventions csharp,unity
-small Python utility:       profile minimal, conventions python
-Laravel web application:    profile app,     conventions php,laravel
-Node.js TypeScript service: profile app,     conventions javascript,typescript,nodejs
-static website:             profile minimal, conventions html,css
-Next.js web application:    profile app,     conventions javascript,typescript,react,nextjs
-Spring Boot service:        profile app,     conventions java,springboot
-native C++ library:         profile library, conventions cpp
-Rust command-line tool:     profile minimal, conventions rust,scripts
-PowerShell automation:      profile minimal, conventions scripts,powershell
-Android Kotlin app:         profile app,     conventions kotlin
-Flutter mobile app:         profile app,     conventions dart,flutter
-Angular web application:    profile app,     conventions javascript,typescript,angular
-FastAPI service:            profile app,     conventions python,fastapi
-Rails web application:      profile app,     conventions ruby,rails
-Godot game:                 profile game,    conventions gdscript
+C# desktop application:  profile app,     conventions csharp
+Unity game:              profile game,    conventions csharp,unity
+small Python utility:    profile minimal, conventions python
+Laravel web application: profile app,     conventions php,laravel
+static website:          profile minimal, conventions html,css
+PowerShell automation:   profile minimal, conventions scripts,powershell
 ```
 
 A pre-5.0 state file is no longer converted. Sync once with the

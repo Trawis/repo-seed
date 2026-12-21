@@ -184,40 +184,18 @@ class ManifestTests(unittest.TestCase):
     def test_convention_catalog_is_independent_of_profile(self):
         all_profiles = {"minimal", "library", "app", "game"}
         expected = {
-            ".agents/conventions/angular.md": "angular",
-            ".agents/conventions/c.md": "c",
-            ".agents/conventions/cpp.md": "cpp",
             ".agents/conventions/csharp.md": "csharp",
             ".agents/conventions/css.md": "css",
-            ".agents/conventions/dart.md": "dart",
-            ".agents/conventions/django.md": "django",
-            ".agents/conventions/fastapi.md": "fastapi",
-            ".agents/conventions/flutter.md": "flutter",
-            ".agents/conventions/gdscript.md": "gdscript",
-            ".agents/conventions/go.md": "go",
             ".agents/conventions/html.md": "html",
-            ".agents/conventions/java.md": "java",
             ".agents/conventions/javascript.md": "javascript",
-            ".agents/conventions/kotlin.md": "kotlin",
             ".agents/conventions/laravel.md": "laravel",
-            ".agents/conventions/lua.md": "lua",
-            ".agents/conventions/nextjs.md": "nextjs",
-            ".agents/conventions/nodejs.md": "nodejs",
             ".agents/conventions/php.md": "php",
             ".agents/conventions/powershell.md": "powershell",
             ".agents/conventions/python.md": "python",
-            ".agents/conventions/rails.md": "rails",
-            ".agents/conventions/react.md": "react",
-            ".agents/conventions/ruby.md": "ruby",
-            ".agents/conventions/rust.md": "rust",
             ".agents/conventions/scripts.md": "scripts",
             ".agents/conventions/shell.md": "shell",
-            ".agents/conventions/springboot.md": "springboot",
             ".agents/conventions/sql.md": "sql",
-            ".agents/conventions/swift.md": "swift",
-            ".agents/conventions/typescript.md": "typescript",
             ".agents/conventions/unity.md": "unity",
-            ".agents/conventions/vue.md": "vue",
         }
         convention_assets_by_path = {
             asset.path: asset for asset in self.manifest.assets if asset.convention is not None
@@ -225,10 +203,7 @@ class ManifestTests(unittest.TestCase):
         self.assertEqual({path: asset.convention for path, asset in convention_assets_by_path.items()}, expected)
         for path, asset in convention_assets_by_path.items():
             self.assertEqual(set(asset.profiles), all_profiles, path)
-        self.assertEqual(
-            sync.known_conventions(self.manifest),
-            frozenset({"angular", "c", "cpp", "csharp", "css", "dart", "django", "fastapi", "flutter", "gdscript", "go", "html", "java", "javascript", "kotlin", "laravel", "lua", "nextjs", "nodejs", "php", "powershell", "python", "rails", "react", "ruby", "rust", "scripts", "shell", "springboot", "sql", "swift", "typescript", "unity", "vue"}),
-        )
+        self.assertEqual(sync.known_conventions(self.manifest), frozenset(expected.values()))
 
     def test_profiles_select_only_relevant_project_templates(self):
         common = {"changelog.template.md", "handoff.template.md", "readme.template.md"}
