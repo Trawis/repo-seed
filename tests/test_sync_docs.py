@@ -1846,7 +1846,7 @@ class SyncBehaviorTests(unittest.TestCase):
             future_pack = root / "future-pack"
             target.mkdir()
             shutil.copytree(PACK_ROOT / "files", future_pack / "files")
-            for package_file in self.manifest.package_files:
+            for package_file in sync.load_manifest(PACK_ROOT).package_files:
                 shutil.copy2(PACK_ROOT / package_file, future_pack / package_file)
 
             sync.synchronize(PACK_ROOT, target, "app", conventions=frozenset({"csharp"}))
