@@ -128,6 +128,10 @@ for an explicit current `--conventions` selection. Keep genuinely project-specif
 rules in `.agents/project.md`, scoped `AGENTS.md`, or explicitly referenced
 `.agents/custom/` files.
 
+Version 8 also removes the unused reference-only session handoff template. If a
+project still wants temporary handoff notes, keep them entirely project-owned;
+Repo Seed no longer defines their format or location.
+
 The first sync needs `--profile`. Later syncs reuse the recorded profile.
 
 ### Conventions
