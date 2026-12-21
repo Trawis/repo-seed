@@ -9,6 +9,11 @@ this file.
 
 Use newest entries first. Do not dump raw git commits here.
 
+## 8.0.2 - 2026-12-21
+
+- Trim repeated generic scripting and frontend styling advice while retaining
+  existing skill and convention IDs, selection, and safety requirements.
+
 ## 8.0.1 - 2026-12-11
 
 - Validate sync plans before applying, stage individual file replacements and report recovery details on caught failures.

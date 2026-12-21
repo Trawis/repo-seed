@@ -28,15 +28,11 @@ rules take precedence. Do not introduce a new CSS framework or methodology.
 
 ## Naming and Tokens
 
-- Follow the existing naming scheme. Name classes for their purpose, not their
-  appearance.
 - Use the project's design tokens or custom properties for colors, spacing,
   typography, and breakpoints. Do not hard-code values that a token covers.
 
 ## Layout and Responsive Design
 
-- Use flexbox and grid for layout, not floats or absolute positioning, unless
-  the effect requires them.
 - Design for small screens and content growth: avoid fixed heights and widths
   on text containers, and let content wrap.
 - Use relative units such as `rem` for type and spacing where the project does,
@@ -69,5 +65,3 @@ rules take precedence. Do not introduce a new CSS framework or methodology.
 - [MDN: Cascade, specificity, and inheritance](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Handling_conflicts)
 - [MDN: CSS and JavaScript accessibility](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/CSS_and_JavaScript)
 - [Stylelint](https://stylelint.io/)
-- [MDN CSS code style](https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Code_style_guide/CSS)
-  (an example style, not a standard)
