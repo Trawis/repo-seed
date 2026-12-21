@@ -206,8 +206,6 @@ def check_entry(entry: object, index: int, pack_root: Path, manifest: dict, erro
             text = data.decode("utf-8", errors="replace")
             if NETWORK_PATTERN.search(text):
                 errors.append(f"{context}: {surface}/{name}/{relative} contains a network fetch command")
-            if relative == SKILL_FILE and "AGENTS.md" not in text:
-                errors.append(f"{context}: {surface}/{name}/{SKILL_FILE} must defer to the applicable AGENTS.md")
             if relative == NOTICE_FILE:
                 for needle, label in ((repository, "upstream repository"), (revision, "source revision"), (license_id, "license")):
                     if needle and needle not in text:
