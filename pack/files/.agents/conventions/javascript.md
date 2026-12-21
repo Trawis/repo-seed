@@ -5,8 +5,8 @@
 **Local editing**: Do not customize this synced copy
 
 Apply repository rules first. This covers JavaScript language practice for any
-runtime. Runtime, TypeScript, and framework conventions, when selected, add to
-this file. Configured ESLint, Prettier, or other tools, and nearby code, take
+runtime. Project-specific runtime, typing, or framework guidance can add to this
+file. Configured ESLint, Prettier, or other tools, and nearby code, take
 precedence over these defaults.
 
 ## Compatibility
