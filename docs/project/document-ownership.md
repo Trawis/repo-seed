@@ -11,7 +11,7 @@ This document defines ownership only. Usage belongs in `README.md`.
 | Class | Location | Lifecycle |
 |---|---|---|
 | Repository-only | Repo-seed root and `docs/project/` | Maintained only for repo-seed |
-| Package-only | `pack/README.md`, `pack/LICENSE`, `pack/github-labels.json`, and `pack/skill-sources.json` | Included in releases; never synced |
+| Package-only | `pack/README.md`, `pack/LICENSE`, and `pack/github-labels.json` | Included in releases; never synced |
 | Managed | Listed path under `pack/files/` | Updated when pack content differs |
 | Managed template | `pack/files/docs/templates/` | Updated as a read-only reference when content differs |
 | Managed state | `.repo-seed-state.json` in a target | Records active managed hashes and unresolved tombstones; a recorded path is deleted only if unchanged and under a pack-owned tree |
@@ -43,13 +43,6 @@ when the file still matches its recorded hash and lies under `.agents/guidelines
 tombstoned, because state alone does not prove a path is safe to delete.
 
 `pack/manifest.json` is the sole distributed inventory. Template files remain read-only references; agents update the corresponding project-owned document instead.
-
-## Upstream-Derived Skills
-
-`pack/skill-sources.json` and `scripts/repo-seed.py check` are
-repo-seed-side tooling and never synced. Derived
-skills ship through `pack/manifest.json` like other managed skills, with a `NOTICE.md`. See
-[Upstream-derived skills](upstream-skills.md).
 
 ## Profiles, Conventions, and Scaffolds
 

@@ -420,7 +420,6 @@ pack/
   README.md                  # package-only quick start
   LICENSE                    # package-only license
   github-labels.json         # hosted-label catalog
-  skill-sources.json         # provenance of upstream-derived skills
   files/                     # mirrors target repository paths
     AGENTS.md
     CLAUDE.md
@@ -431,7 +430,7 @@ pack/
     docs/templates/
     scripts/sync-docs.py
 docs/project/                # documentation about repo-seed
-scripts/repo-seed.py         # maintainer tooling: build, check, labels, notes
+scripts/repo-seed.py         # maintainer tooling: build, labels, notes
 tests/                       # pack and tooling tests
 .github/                     # this repository's CI and release, plus the reusable audit and sync workflows
 CHANGELOG.md                 # release history; the top entry is the release notes
@@ -445,7 +444,6 @@ Skills hold repeatable workflows. Policy and language rules stay in
 
 ```bash
 python -m unittest discover -s tests
-python scripts/repo-seed.py check   # skill provenance and licences
 python scripts/repo-seed.py build   # writes dist/
 ```
 
@@ -457,8 +455,6 @@ The build writes `dist/repo-seed-pack-<version>.zip` from `pack/manifest.json`.
 ## Project and Community
 
 - [Document ownership](docs/project/document-ownership.md)
-- [Upstream-derived skills](docs/project/upstream-skills.md)
-- [Skill audit](docs/project/skill-audit.md)
 - [Issue guidance](pack/files/.agents/guidelines/issues.md)
 - [Contributing](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)

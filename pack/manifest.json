@@ -11,8 +11,7 @@
   "package_files": [
     "README.md",
     "LICENSE",
-    "github-labels.json",
-    "skill-sources.json"
+    "github-labels.json"
   ],
   "assets": [
     {

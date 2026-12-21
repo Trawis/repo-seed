@@ -1,6 +1,6 @@
 # Repo Seed Pack
 
-Package-only instructions for the downloadable pack. This file, `LICENSE`, `github-labels.json`, and `skill-sources.json` are in the archive but never synced into targets.
+Package-only instructions for the downloadable pack. This file, `LICENSE`, and `github-labels.json` are in the archive but never synced into targets.
 
 ## First Sync
 
