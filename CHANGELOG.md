@@ -9,6 +9,12 @@ this file.
 
 Use newest entries first. Do not dump raw git commits here.
 
+## 8.0.3 - 2026-12-22
+
+- Shorten technical-design guidance by delegating design threshold, destination,
+  status, and template ownership to the shared documentation guideline while
+  retaining the skill ID and implementation-authorization boundary.
+
 ## 8.0.2 - 2026-12-21
 
 - Trim repeated generic scripting and frontend styling advice while retaining
