@@ -114,12 +114,17 @@ scaffolds    = optional project documents, created only when needed
 | `app` | Library plus FSD and user-guide templates |
 | `game` | Library plus a GDD template |
 
-All profiles install six core skills: `rs-code-review`, `rs-issue-authoring`,
-`rs-issue-implementation`, `rs-repository-audit`, `rs-repository-bootstrap`,
-and `rs-repository-upgrade`. The `library`, `app`, and `game` profiles also
+All profiles install seven core skills: `rs-code-review`, `rs-issue-authoring`,
+`rs-issue-implementation`, `rs-project-review`, `rs-repository-audit`,
+`rs-repository-bootstrap`, and `rs-repository-upgrade`. The `library`,
+`app`, and `game` profiles also
 install `rs-technical-design` and `rs-documentation-bootstrap`. A profile
 never installs a language convention. Both agent skill surfaces receive the
 same files. Since v7.0.0 retained skill names use the `rs-` prefix.
+
+Use `rs-project-review` for whole-product evaluation, including products
+already in use. It coordinates risk-based testing, architecture and
+documentation review, and evidence-based assessment without authorizing fixes.
 
 ### Upgrading to v8
 

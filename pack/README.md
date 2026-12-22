@@ -21,10 +21,14 @@ languages and tools you use (`csharp`, `css`, `html`, `javascript`,
 A fresh sync installs none by default.
 
 Every profile installs `rs-code-review`, `rs-issue-authoring`,
-`rs-issue-implementation`, `rs-repository-audit`, `rs-repository-bootstrap`,
-and `rs-repository-upgrade`. The `library`, `app`, and `game` profiles also
+`rs-issue-implementation`, `rs-project-review`, `rs-repository-audit`,
+`rs-repository-bootstrap`, and `rs-repository-upgrade`. The `library`,
+`app`, and `game` profiles also
 install `rs-technical-design` and `rs-documentation-bootstrap`. Git, CI/CD,
 documentation, and language rules stay in `.agents/` guidance.
+
+Use `rs-project-review` for comprehensive product assessment at any lifecycle
+stage, including existing deployed or distributed products.
 
 Version 8 retires six general engineering skills and unused built-in conventions. See the [v8 migration
 guidance](https://github.com/Trawis/repo-seed#upgrading-to-v8) for the removed
