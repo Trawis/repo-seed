@@ -1329,10 +1329,10 @@ def main(argv: list[str] | None = None) -> int:
             for line in report:
                 print(line)
             return 0
+        state = read_managed_state(target_root, manifest)
         if args.profile:
             profile = args.profile
         else:
-            state = read_managed_state(target_root, manifest)
             if not state.exists or state.profile not in manifest.profiles:
                 raise ValueError(
                     "No reusable project profile is recorded; pass --profile with "
@@ -1361,6 +1361,14 @@ def main(argv: list[str] | None = None) -> int:
     print(f"source         {source_root}")
     print(f"target         {target_root}")
     print(f"profile        {profile}")
+    if state.pack_version and version_key(state.pack_version, "target pack version") > version_key(
+        manifest.pack_version, "source pack version"
+    ):
+        effect = "would downgrade" if dry_run else "downgraded"
+        print(
+            f"NOTE: this pack ({manifest.pack_version}) is older than the installed version "
+            f"({state.pack_version}), so the sync {effect} this repository."
+        )
     for action in actions:
         print(f"{action.action:<14} {action.path} ({action.detail})")
         if action.diff:

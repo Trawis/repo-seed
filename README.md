@@ -71,10 +71,11 @@ and paths that resolve outside the repository are kept and tombstoned.
 Run `--dry-run` first and commit or back up the target. The dry run marks a
 managed overwrite that would discard local edits with `and discard local
 changes`, and one with no recorded baseline (for example on a first sync over an
-existing file) with `no recorded baseline`. Add `--diff` to also print, for each
-file with local edits, a diff from the pack's version to the local file: `+`
-lines exist only locally and would be lost. `--diff` writes nothing, and a normal
-sync still overwrites managed files.
+existing file) with `no recorded baseline`. A `NOTE:` line near the top appears
+when the pack is older than the installed version, which would downgrade the
+target. Add `--diff` to also print, for each file with local edits, a diff from
+the pack's version to the local file: `+` lines exist only locally and would be
+lost. `--diff` writes nothing, and a normal sync still overwrites managed files.
 
 The sync validates the complete plan before writes and stages each replacement
 beside its destination, including the ownership state. Writes are not a
