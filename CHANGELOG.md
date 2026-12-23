@@ -9,6 +9,13 @@ this file.
 
 Use newest entries first. Do not dump raw git commits here.
 
+## 8.0.4 - 2026-12-30
+
+- Document the project-owned `CLAUDE.md` that lets Claude Code load a child `AGENTS.md`, and ask agents to read child instructions before running files as well as before editing them.
+- Print a note when a dry run or sync uses a pack older than the installed version. Packs before 8.0.4 do not print it.
+- Remove the 22 retired convention IDs from the `--conventions` help.
+- Read the issue guidance during issue implementation only when the issue's type, structure, or readiness is unclear.
+
 ## 8.0.3 - 2026-12-22
 
 - Shorten technical-design guidance by delegating design threshold, destination,
