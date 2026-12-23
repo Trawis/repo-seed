@@ -1,10 +1,65 @@
-# Ecosystem Architecture and Compatibility
+# Repo Seed Architecture and Compatibility
 
 **Document role**: Repo-seed project documentation
 
 **Sync behavior**: Never copied into target repositories
 
-## Boundaries
+## System overview
+
+Repo Seed is a filesystem-oriented Python CLI and a versioned collection of
+agent guidance and document templates. It has no application server, database,
+or persistent remote runtime. GitHub hosts release artifacts and optional
+automation; local synchronization does not require network access.
+
+```text
+Repository source
+  pack/manifest.json + pack/files/ + package-only files
+        | scripts/repo-seed.py build
+        v
+  Versioned ZIP (pack/ tree) -- release workflow publishes SHA-256
+        |
+        v
+  Extracted pack + existing target + explicit/recorded selections
+        | sync-docs.py: validate, plan, then apply (unless preview/audit)
+        v
+  Selected managed files + requested scaffolds + .repo-seed-state.json
+```
+
+| Component | Responsibility |
+|---|---|
+| `pack/manifest.json` | Sole distributed inventory; profiles, conventions, template destinations and pack version |
+| `pack/files/` | Authored managed files, templates and sync CLI; skills authored once and mirrored to both target skill surfaces |
+| `pack/files/scripts/sync-docs.py` | Validate pack and target, select assets, plan and apply sync, or report local drift |
+| `scripts/repo-seed.py` | Repository-side archive builder, hosted label reconciler and release-note extractor |
+| `.github/workflows/` | Repository CI and release publication; reusable optional audit and sync workflows for targets |
+| `tests/` | Tooling, packaging, selection, ownership and safety regression tests |
+
+## Synchronization and state
+
+The manifest and target state are distinct contracts: the current manifest
+schema is 3, while target `.repo-seed-state.json` uses schema 2. State records
+the source pack version, selected profile and conventions, active managed
+hashes and unresolved tombstones. It is committed with the target and is not
+manually edited. No state is needed to preview a first sync with explicit
+profile selection.
+
+Sync resolves the selected assets and explicitly requested scaffold destinations,
+validates paths and comparable text, and plans all operations before changing
+files. It removes eligible stale recorded content, copies selected managed
+assets, creates or refreshes requested scaffolds when safe, then writes state.
+Each replacement is staged beside its destination; the sequence is not a
+multi-file transaction. Modified stale files remain for review. The sync and
+recovery rules are described in [Safety](../../README.md#safety) and the
+[ownership contract](document-ownership.md).
+
+Audit compares source and target without writing. Dry run previews the sync
+plan; `--diff` also shows managed local changes that would be lost and implies
+dry run. Neither action runs the hosted label reconciler. Optional reusable
+workflows run in GitHub Actions: audit maintains a drift issue; sync proposes
+a managed update in a pull request. Target callers are project-owned and
+pinned separately from the pack version they select.
+
+## Ecosystem boundaries
 
 These repositories provide independently usable development resources.
 They do not form a shared application framework or runtime service.
