@@ -321,6 +321,24 @@ PR before merging.
 Use sync-only for automatic updates, audit-only for drift issues, or both when
 both reports are wanted. Delete a project-owned caller to disable that mode.
 
+### Optional runner selection
+
+Both reusable workflows default to `ubuntu-latest`. For a compatible trusted
+caller, the optional `runner-json` input accepts a JSON runner selector:
+
+```yaml
+with:
+  runner-json: '{"group":"your-runner-group"}'
+```
+
+The caller must have access to the selected runner group. A self-hosted runner
+needs Git, Bash, GitHub CLI, jq, ZIP extraction and checksum tools, and a
+supported Python 3.14 setup with a writable tool cache. Keep untrusted refs off
+persistent runners. Use `'"ubuntu-latest"'` as the input value (or omit the
+input) for hosted execution. An unavailable self-hosted runner does not trigger
+automatic hosted failover; cancel a queued run and start a new one with the
+hosted selector. Prefer a repository-level or dispatch override where needed.
+
 ## Dependabot for Workflow References
 
 Repo Seed does not manage `.github/dependabot.yml`. If a project wants updates
