@@ -9,6 +9,11 @@ this file.
 
 Use newest entries first. Do not dump raw git commits here.
 
+## 8.1.0 - 2026-12-23
+
+- Add optional JSON runner selection to reusable maintenance workflows while retaining hosted defaults and existing caller contracts.
+- Document runner ownership restrictions, manual cloud recovery, and low-overhead CI practices for adopters.
+
 ## 8.0.3 - 2026-12-22
 
 - Shorten technical-design guidance by delegating design threshold, destination,
