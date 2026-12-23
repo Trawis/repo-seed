@@ -152,7 +152,6 @@ class ManifestTests(unittest.TestCase):
         library_profiles = {"library", "app", "game"}
         expected = {
             "AGENTS.md": all_profiles,
-            "CLAUDE.md": all_profiles,
             "scripts/sync-docs.py": all_profiles,
             ".agents/guidelines/documentation.md": all_profiles,
             ".agents/guidelines/git.md": all_profiles,
@@ -429,10 +428,9 @@ class ManifestTests(unittest.TestCase):
 
 
 class GuidanceAndTemplateTests(unittest.TestCase):
-    def test_managed_claude_wrapper_is_a_minimal_agents_import(self):
-        claude = (PACK_ROOT / "files/CLAUDE.md").read_text(encoding="utf-8")
-        visible = re.sub(r"<!--.*?-->", "", claude, flags=re.DOTALL).strip()
-        self.assertEqual(visible, "@AGENTS.md")
+    def test_pack_ships_no_claude_instruction_file(self):
+        paths = {asset.path for asset in sync.load_manifest(PACK_ROOT).assets}
+        self.assertFalse({path for path in paths if Path(path).name in {"CLAUDE.md", "CLAUDE.local.md"}})
 
     def test_claude_skills_are_generated_from_the_authored_tree(self):
         manifest = sync.load_manifest(PACK_ROOT)
@@ -1046,7 +1044,7 @@ class SyncBehaviorTests(unittest.TestCase):
             self.assertIn("not valid UTF-8", result.stderr)
             self.assertEqual((target / "AGENTS.md").read_bytes(), b"caf\xe9 not utf-8")
             self.assertFalse((target / ".repo-seed-state.json").exists())
-            self.assertFalse((target / "CLAUDE.md").exists())
+            self.assertFalse((target / "scripts/sync-docs.py").exists())
 
     def test_overwrite_without_baseline_shows_a_diff_and_a_note(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -1171,13 +1169,13 @@ class SyncBehaviorTests(unittest.TestCase):
             target = Path(temp)
             sync.synchronize(PACK_ROOT, target, "minimal")
             agents = target / "AGENTS.md"
-            claude = target / "CLAUDE.md"
+            guideline = target / ".agents/guidelines/git.md"
             state_path = target / ".repo-seed-state.json"
             marker_time = 1_600_000_000_000_000_000
             os.utime(agents, ns=(marker_time, marker_time))
             os.utime(state_path, ns=(marker_time, marker_time))
-            claude.write_text(claude.read_text(encoding="utf-8"), encoding="utf-8", newline="\r\n")
-            claude_bytes = claude.read_bytes()
+            guideline.write_text(guideline.read_text(encoding="utf-8"), encoding="utf-8", newline="\r\n")
+            guideline_bytes = guideline.read_bytes()
 
             actions = sync.synchronize(PACK_ROOT, target, "minimal")
             managed = [
@@ -1195,7 +1193,7 @@ class SyncBehaviorTests(unittest.TestCase):
             )
             self.assertEqual(agents.stat().st_mtime_ns, marker_time)
             self.assertEqual(state_path.stat().st_mtime_ns, marker_time)
-            self.assertEqual(claude.read_bytes(), claude_bytes)
+            self.assertEqual(guideline.read_bytes(), guideline_bytes)
 
             dry_run_actions = sync.synchronize(PACK_ROOT, target, "minimal", dry_run=True)
             self.assertEqual(
@@ -1224,31 +1222,35 @@ class SyncBehaviorTests(unittest.TestCase):
             self.assertFalse((target / "README.md").exists())
             self.assertFalse((target / "LICENSE").exists())
 
-    def test_old_format_claude_wrapper_is_overwritten_with_the_minimal_import(self):
-        with tempfile.TemporaryDirectory() as temp:
-            target = Path(temp)
-            claude = target / "CLAUDE.md"
-            claude.write_text(
-                "# CLAUDE.md\n\n@AGENTS.md\n\n## Claude Code\n\n"
-                "Use the imported `AGENTS.md` as the primary project instruction file.\n",
-                encoding="utf-8",
-            )
-
-            actions = sync.synchronize(PACK_ROOT, target, "minimal")
-
-            self.assertEqual(claude.read_bytes(), (PACK_ROOT / "files/CLAUDE.md").read_bytes())
-            self.assertNotIn("primary project instruction file", claude.read_text(encoding="utf-8"))
-            self.assertTrue(any(action.path == "CLAUDE.md" and action.action == "copy" for action in actions))
-
-    def test_every_profile_syncs_the_identical_minimal_claude_wrapper(self):
-        source_bytes = (PACK_ROOT / "files/CLAUDE.md").read_bytes()
+    def test_first_sync_keeps_an_existing_claude_file(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             for profile in sync.load_manifest(PACK_ROOT).profiles:
                 target = root / profile
                 target.mkdir()
+                (target / "CLAUDE.md").write_text("project rules\n", encoding="utf-8")
                 sync.synchronize(PACK_ROOT, target, profile)
-                self.assertEqual((target / "CLAUDE.md").read_bytes(), source_bytes, profile)
+                self.assertEqual((target / "CLAUDE.md").read_text(encoding="utf-8"), "project rules\n", profile)
+
+    def test_retired_claude_wrapper_is_kept_and_reported_until_deleted(self):
+        content = b"<!-- wrapper -->\n@AGENTS.md\n"
+        with tempfile.TemporaryDirectory() as temp:
+            target = Path(temp)
+            sync.synchronize(PACK_ROOT, target, "minimal")
+            (target / "CLAUDE.md").write_bytes(content)
+            state_path = target / ".repo-seed-state.json"
+            state = json.loads(state_path.read_text(encoding="utf-8"))
+            state["pack_version"] = "8.0.3"
+            state["managed_files"]["CLAUDE.md"] = sync.managed_file_hash(target / "CLAUDE.md")
+            state_path.write_text(json.dumps(state), encoding="utf-8")
+
+            sync.synchronize(PACK_ROOT, target, "minimal")
+            self.assertEqual((target / "CLAUDE.md").read_bytes(), content)
+            self.assertTrue(any("CLAUDE.md" in line for line in sync.audit_target(PACK_ROOT, target, None)))
+
+            (target / "CLAUDE.md").unlink()
+            sync.synchronize(PACK_ROOT, target, "minimal")
+            self.assertEqual(sync.audit_target(PACK_ROOT, target, None)[-1], "no drift detected")
 
     def test_every_profile_transition_leaves_exact_managed_selection(self):
         manifest = sync.load_manifest(PACK_ROOT)
@@ -1620,11 +1622,11 @@ class SyncBehaviorTests(unittest.TestCase):
             target = Path(temp)
             agents = target / "AGENTS.md"
             agents.write_text("preserve me\n", encoding="utf-8")
-            (target / "CLAUDE.md").mkdir()
+            (target / "scripts/sync-docs.py").mkdir(parents=True)
             with self.assertRaisesRegex(ValueError, "not a file"):
                 sync.synchronize(PACK_ROOT, target, "minimal")
             self.assertEqual(agents.read_text(encoding="utf-8"), "preserve me\n")
-            self.assertFalse((target / "CLAUDE.md/CLAUDE.md").exists())
+            self.assertEqual(list((target / "scripts/sync-docs.py").iterdir()), [])
 
     def test_preflight_rejects_parent_file_before_copying(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -1693,12 +1695,13 @@ class SyncBehaviorTests(unittest.TestCase):
     def test_replacement_failure_reports_completed_and_unconfirmed_paths(self):
         with tempfile.TemporaryDirectory() as temp:
             target = Path(temp)
-            wrapper = target / "CLAUDE.md"
-            wrapper.write_bytes(b"before\n")
+            script = target / "scripts/sync-docs.py"
+            script.parent.mkdir()
+            script.write_bytes(b"before\n")
             original_replace = Path.replace
 
             def fail_replace(source, destination):
-                if Path(destination) == wrapper:
+                if Path(destination) == script:
                     raise OSError("injected replacement failure")
                 return original_replace(source, destination)
 
@@ -1709,9 +1712,9 @@ class SyncBehaviorTests(unittest.TestCase):
             message = str(caught.exception)
             completed, pending = message.split("Planned changes not confirmed:", 1)
             self.assertIn("copy AGENTS.md", completed)
-            self.assertIn("copy CLAUDE.md", pending)
+            self.assertIn("copy scripts/sync-docs.py", pending)
             self.assertTrue((target / "AGENTS.md").is_file())
-            self.assertEqual(wrapper.read_bytes(), b"before\n")
+            self.assertEqual(script.read_bytes(), b"before\n")
             self.assertFalse((target / ".repo-seed-state.json").exists())
             self.assertFalse(list(target.rglob(".repo-seed-staging-*")))
 
@@ -2696,7 +2699,7 @@ class RepositoryUpgradeScenarioTests(unittest.TestCase):
         pack = root / "newer-pack"
         shutil.copytree(PACK_ROOT, pack, ignore=shutil.ignore_patterns("__pycache__"))
         manifest = json.loads((pack / "manifest.json").read_text(encoding="utf-8"))
-        manifest["pack_version"] = "9.0.0"
+        manifest["pack_version"] = "99.0.0"
         manifest["assets"] = [a for a in manifest["assets"] if a["path"] not in remove]
         for asset in manifest["assets"]:
             if asset["path"] in (reprofile or {}):
@@ -2810,7 +2813,7 @@ class RepositoryUpgradeScenarioTests(unittest.TestCase):
             self.assertEqual((target / ".agents/guidelines/git.md").read_text(encoding="utf-8"), "newer git guidance\n")
             self.assertEqual(project_file.read_text(encoding="utf-8"), "project notes\n")
             state = json.loads((target / ".repo-seed-state.json").read_text(encoding="utf-8"))
-            self.assertEqual(state["pack_version"], "9.0.0")
+            self.assertEqual(state["pack_version"], "99.0.0")
             self.assertEqual(state["profile"], "app")
             self.assertEqual(state["conventions"], ["python"])
 

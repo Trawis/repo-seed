@@ -63,9 +63,9 @@ Commit the generated `.repo-seed-state.json`. It lets a smaller profile or a
 changed convention selection, or a release that drops a file, remove unchanged
 stale files and keep modified ones as tombstones for review.
 
-If the project has child `AGENTS.md` files, add the small `CLAUDE.md` described
-under [Nested Instructions](https://github.com/Trawis/repo-seed#nested-instructions)
-so that Claude Code loads them.
+Version 9 no longer ships a root `CLAUDE.md`. Delete an existing one that only
+imports `AGENTS.md`. See the [v9 upgrade
+steps](https://github.com/Trawis/repo-seed#upgrading-to-v9).
 
 ## Update an Existing Project
 
