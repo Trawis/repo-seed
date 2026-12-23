@@ -323,21 +323,34 @@ both reports are wanted. Delete a project-owned caller to disable that mode.
 
 ### Optional runner selection
 
-Both reusable workflows default to `ubuntu-latest`. For a compatible trusted
-caller, the optional `runner-json` input accepts a JSON runner selector:
+Both reusable workflows default to `ubuntu-latest`. Existing callers need no
+changes. A compatible trusted caller owned by the same user or organization
+as the reusable workflow can opt into an authorized self-hosted runner group:
 
 ```yaml
 with:
   runner-json: '{"group":"your-runner-group"}'
 ```
 
-The caller must have access to the selected runner group. A self-hosted runner
-needs Git, Bash, GitHub CLI, jq, ZIP extraction and checksum tools, and a
-supported Python 3.14 setup with a writable tool cache. Keep untrusted refs off
-persistent runners. Use `'"ubuntu-latest"'` as the input value (or omit the
-input) for hosted execution. An unavailable self-hosted runner does not trigger
-automatic hosted failover; cancel a queued run and start a new one with the
-hosted selector. Prefer a repository-level or dispatch override where needed.
+GitHub does not grant a cross-owner reusable workflow access to the caller's
+self-hosted runners. For example, callers in another organization should keep
+the hosted default when referencing `Trawis/repo-seed`. If local execution is
+necessary, maintain a reviewed copy of the reusable workflow under the
+caller's owner and explicitly grant runner access. See
+[runner access rules](https://docs.github.com/actions/sharing-automations/reusing-workflows#access-to-self-hosted-runners).
+
+A self-hosted runner needs Git, Bash, GitHub CLI, jq, ZIP extraction and
+checksum tools, and Python 3.14 setup with a writable tool cache. Keep
+untrusted refs off persistent runners. Omit the input or pass
+`'"ubuntu-latest"'` for hosted execution. GitHub does not automatically
+fall back when a self-hosted runner is unavailable: cancel the queued run,
+select the hosted runner, and start a new run.
+
+Prefer one weekly maintenance caller when its reporting meets your needs.
+Sync reports residual findings in its job summary and PR; audit maintains an
+independent persistent issue. Keep both only when both reporting contracts
+are needed. A sync run is not equivalent to the audit issue lifecycle; no
+existing caller or issue is automatically removed.
 
 ## Dependabot for Workflow References
 
