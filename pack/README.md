@@ -63,6 +63,10 @@ Commit the generated `.repo-seed-state.json`. It lets a smaller profile or a
 changed convention selection, or a release that drops a file, remove unchanged
 stale files and keep modified ones as tombstones for review.
 
+If the project has child `AGENTS.md` files, add the small `CLAUDE.md` described
+under [Nested Instructions](https://github.com/Trawis/repo-seed#nested-instructions)
+so that Claude Code loads them.
+
 ## Update an Existing Project
 
 Use the script from the newly extracted pack, so the newest validation runs

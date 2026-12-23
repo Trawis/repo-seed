@@ -9,7 +9,8 @@ Repository-level instructions for coding agents.
 
 1. Follow the current user request.
 2. Read `.agents/project.md` when it exists.
-3. Before editing, read applicable child `AGENTS.md` files along affected paths.
+3. Before editing or running files, read applicable child `AGENTS.md` files
+   along their paths.
 4. Load only task-relevant project requirements, conventions, guidelines, and
    skills. Do not scan `docs/project/` or skill directories by default.
 

@@ -189,6 +189,9 @@ only relevant files using the existing instruction precedence. Do not edit
 managed conventions or pass custom names to `--conventions`; repo-seed does
 not create or scan the custom directory.
 
+See [Nested Instructions](#nested-instructions) when a child `AGENTS.md` must
+load in Claude Code.
+
 ```text
 C# desktop application:  profile app,     conventions csharp
 Unity game:              profile game,    conventions csharp,unity
@@ -201,6 +204,21 @@ PowerShell automation:   profile minimal, conventions scripts,powershell
 A pre-5.0 state file is no longer converted. Sync once with the
 [5.13.2 pack](https://github.com/Trawis/repo-seed/releases/tag/v5.13.2) and
 `--conventions <list>`, then use a current pack.
+
+### Nested Instructions
+
+By default, Claude Code reads `AGENTS.md` files directly only when no
+`CLAUDE.md` exists at or above the working directory. The managed root
+`CLAUDE.md` is such a file, so child `AGENTS.md` files do not load on their own.
+Beside each child `AGENTS.md`, add a project-owned `CLAUDE.md` containing only:
+
+```md
+@AGENTS.md
+```
+
+Claude Code then loads the child instructions when it reads a file in that
+directory. Sync never touches these files. Copilot CLI may load the child
+instructions twice.
 
 ### Scaffolds
 
