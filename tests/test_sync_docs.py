@@ -2461,6 +2461,16 @@ class BundleAndCliTests(unittest.TestCase):
         for removed in ("--branch-name", "--base-branch", "--exclude", "--skip-editorconfig"):
             self.assertNotIn(removed, result.stdout)
 
+    def test_conventions_help_names_only_supported_ids(self):
+        help_text = next(action.help for action in sync.build_parser()._actions if action.dest == "conventions")
+        listed = {
+            item.strip()
+            for id_list in re.findall(r"[a-z]+(?:,\s*[a-z]+)+", help_text)
+            for item in id_list.split(",")
+        }
+        self.assertTrue(listed)
+        self.assertLessEqual(listed, sync.known_conventions(sync.load_manifest(PACK_ROOT)))
+
     def test_repository_text_files_are_utf8(self):
         extensions = {".md", ".py", ".json", ".yml", ".yaml", ".template"}
         for path in REPOSITORY_ROOT.rglob("*"):
