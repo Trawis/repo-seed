@@ -1,14 +1,19 @@
 # Repo Seed
 
-Reusable coding-agent guidance and project-document templates with a small sync tool.
+**Consistent AI coding-agent guidance across your repositories.**
 
 **Document role**: Repository-only overview
 
 **Sync behavior**: Never copied into target repositories
 
-Repo Seed installs shared guidance and reference templates into existing or
-new repositories. It is not an application starter, runtime dependency, or
-hosted service. Project-specific requirements, code, and workflows remain yours.
+Repo Seed is a versioned pack of agent instructions, reusable skills, engineering
+guidance, and project-document templates, with a small deterministic sync tool.
+Adopt it in new or existing repositories, preview changes, audit drift, and
+review updates without imposing a technology stack or application framework.
+
+Project-specific requirements, code, and workflows remain yours. Shared managed
+files follow the pack; local edits to them are overwritten on sync. Repo Seed
+is not an application starter, runtime dependency, or hosted service.
 
 [First sync](#download-and-first-sync) · [Update](#update-an-existing-project) ·
 [Profiles and conventions](#profiles-conventions-and-scaffolds) ·
@@ -16,6 +21,22 @@ hosted service. Project-specific requirements, code, and workflows remain yours.
 [Releases](https://github.com/Trawis/repo-seed/releases)
 
 ## What It Provides
+
+```mermaid
+flowchart TD
+    source["Repo Seed source"] --> release["Versioned ZIP + SHA-256"]
+    release --> sync["Sync tool"]
+    sync --> managed["Managed instructions, skills and guidance"]
+    sync --> templates["Read-only reference templates"]
+    sync --> state["Recorded target state"]
+    templates -->|When requested| scaffolds["Project-owned scaffolds"]
+    source -->|Optional reusable workflows| ci["Target GitHub Actions"]
+    ci -->|Audit or propose sync PR| target["Target repository"]
+    managed --> target
+    templates --> target
+    state --> target
+    scaffolds --> target
+```
 
 - portable `AGENTS.md` guidance with a `CLAUDE.md` wrapper;
 - portable skills for code and acceptance review, issue authoring and
@@ -41,6 +62,19 @@ The scripts use only the Python standard library. CI runs Python 3.14 on Linux
 and Windows only. Older Python versions are not supported, and macOS is not tested.
 
 ## Safety
+
+```mermaid
+flowchart TD
+    target["Target repository"] --> managed["Pack-managed files and state"]
+    target --> scaffolds["Project-owned scaffolds"]
+    target --> project["Other project-owned files"]
+    managed --> update["Refresh selected managed content"]
+    managed --> stale["Preserve modified stale files for review"]
+    scaffolds --> create["Create when missing"]
+    scaffolds --> refresh["Refresh only verified unchanged Markdown when requested"]
+    project --> preserve["Leave untouched"]
+```
+
 
 Selected managed files are repo-seed-owned and are updated to the current pack
 content whenever they differ. Do not customize them in target repositories;
@@ -240,6 +274,20 @@ even when a copy already exists. Before the first real run:
 | Drift | A target that differs from what the pack and recorded state expect (`--audit`). |
 
 ## Download and First Sync
+
+```mermaid
+flowchart TD
+    release["Download release and checksum"] --> verify["Verify checksum and extract"]
+    verify --> backup["Commit or back up target; preserve local rules"]
+    backup --> preview["Preview with --dry-run --diff"]
+    preview --> review{"Approve planned changes?"}
+    review -->|No| stop["Stop or revise selection"]
+    review -->|Yes| sync["Apply sync"]
+    sync --> commit["Review diff and commit files with state"]
+    commit --> audit["Audit periodically"]
+    audit -->|New pack to adopt| release
+```
+
 
 Download the ZIP and its matching `.zip.sha256` file from
 [GitHub Releases](https://github.com/Trawis/repo-seed/releases). Verify the
