@@ -14,9 +14,9 @@ This document defines ownership only. Usage belongs in `README.md`.
 | Package-only | `pack/README.md`, `pack/LICENSE`, and `pack/github-labels.json` | Included in releases; never synced |
 | Managed | Listed path under `pack/files/` | Updated when pack content differs |
 | Managed template | `pack/files/docs/templates/` | Updated as a read-only reference when content differs |
-| Managed state | `.repo-seed-state.json` in a target | Records active managed hashes and unresolved tombstones; a recorded path is deleted only if unchanged and under a pack-owned tree |
+| Managed state | `.repo-seed-state.json` in a target | Records pack version, profile, conventions, active managed hashes and unresolved tombstones |
 | Project-owned scaffold | Template destination | Created when missing; verified unchanged Markdown scaffolds may be upgraded |
-| Unmapped | Any unlisted target path | Never touched |
+| Unmapped | Target path neither selected/recorded as managed nor an explicit scaffold destination | Outside sync ownership; never touched |
 
 ## Managed Target Paths
 
@@ -25,7 +25,7 @@ This document defines ownership only. Usage belongs in `README.md`.
 - `docs/templates/`
 - `.agents/skills/` and `.claude/skills/` (the pack ships `.agents/skills/`; sync installs the same files under `.claude/skills/`)
 - `scripts/sync-docs.py`
-- `.repo-seed-state.json` generated in each target repository
+- `.repo-seed-state.json` generated in each synchronized target repository
 
 ## Project-Owned Target Paths
 
@@ -36,11 +36,15 @@ This document defines ownership only. Usage belongs in `README.md`.
 - scaffolded GitHub issue files, `.github/pull_request_template.md`, and the optional
   `.github/workflows/repo-seed-audit.yml` and `.github/workflows/repo-seed-sync.yml` once created
 
-A managed path that a release removes from the manifest is deleted from a target only
-when the file still matches its recorded hash and lies under `.agents/guidelines/`,
-`.agents/conventions/`, `.agents/skills/`, `.claude/skills/`, or `docs/templates/`
-(`RETIRABLE_TREES` in `sync-docs.py`). Anything else recorded in state is kept and
-tombstoned, because state alone does not prove a path is safe to delete.
+For an unselected recorded path that is still in the manifest, sync can remove
+it if it is an unchanged regular file within the target. For a path no longer
+in the manifest, removal additionally requires it to lie under
+`.agents/guidelines/`, `.agents/conventions/`, `.agents/skills/`, `.claude/skills/`,
+or `docs/templates/` (`RETIRABLE_TREES` in `sync-docs.py`). Modified files,
+unsafe paths and historical paths outside those trees are preserved with
+unresolved tombstones. A path now designated as a project-owned scaffold is
+preserved without a tombstone; absent stale files need no tombstone. Unrecorded
+unselected files are not pruned.
 
 `pack/manifest.json` is the sole distributed inventory. Template files remain read-only references; agents update the corresponding project-owned document instead.
 
@@ -75,11 +79,11 @@ repo-seed instructions into it.
 
 ## Canonical Issue and Label Catalog
 
-`.agents/guidelines/issues.md` is the only source for issue creation, labels,
-and issue structure, and the only part of this catalog sent to targets.
-`pack/github-labels.json` and `scripts/repo-seed.py labels` are
-maintainer-side: the label catalog and its optional reconciler (see
-[README](../../README.md)). Repository files cannot prove which labels exist in
+`.agents/guidelines/issues.md` is the canonical agent guidance for issue
+creation, labels and issue structure. The hosted label definitions are in
+`pack/github-labels.json`, a package-only archive file that is never synced.
+The optional `scripts/repo-seed.py labels` reconciler is repository-side
+(see [README](../../README.md#hosted-github-labels)). Repository files cannot prove which labels exist in
 GitHub. Label reconciliation is separate from file sync and from `--audit`,
 neither of which needs network access.
 
@@ -93,6 +97,9 @@ deletes the copy.
 scaffolds. `.gitignore` is fully project-owned and not scaffolded. A Markdown
 scaffold is upgraded only when its provenance markers prove it is unchanged.
 One with no or mismatched provenance is treated as project-owned and kept.
+Sync only considers scaffold creation or refresh when the relevant scaffold
+flag is requested; audit can report outdated verified Markdown scaffolds
+without upgrading them.
 
 Commit the managed state file. It lets later syncs tell pack-owned files from
 project files and retry safe removal of stale managed files.
