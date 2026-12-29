@@ -24,18 +24,29 @@ is not an application starter, runtime dependency, or hosted service.
 
 ```mermaid
 flowchart TD
-    source["Repo Seed source"] --> release["Versioned ZIP + SHA-256"]
-    release --> sync["Sync tool"]
-    sync --> managed["Managed instructions, skills and guidance"]
-    sync --> templates["Read-only reference templates"]
-    sync --> state["Recorded target state"]
-    templates -->|When requested| scaffolds["Project-owned scaffolds"]
-    source -->|Optional reusable workflows| ci["Target GitHub Actions"]
-    ci -->|Audit or propose sync PR| target["Target repository"]
-    managed --> target
-    templates --> target
-    state --> target
-    scaffolds --> target
+    source["Repo Seed<br/>Manifest + pack files"]:::source
+    archive["Versioned release<br/>ZIP + SHA-256"]:::source
+    sync("Validate, plan and sync"):::action
+    ci("Optional GitHub Actions"):::action
+
+    subgraph target["Target repository"]
+        direction LR
+        managed["Managed guidance<br/>Instructions · skills · templates"]:::managed
+        state["Recorded state<br/>.repo-seed-state.json"]:::managed
+        scaffolds["Project-owned scaffolds<br/>On request"]:::project
+    end
+
+    source --> archive --> sync
+    archive -.-> ci
+    sync --> managed
+    sync --> state
+    sync --> scaffolds
+    ci -.->|Audit or sync PR| target
+
+    classDef source fill:#E0E7FF,stroke:#6366F1,color:#252B59,stroke-width:1.5px
+    classDef action fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E,stroke-width:1.5px
+    classDef managed fill:#E0E7FF,stroke:#6366F1,color:#252B59,stroke-width:1.5px
+    classDef project fill:#DCFCE7,stroke:#16A34A,color:#14532D,stroke-width:1.5px
 ```
 
 - portable `AGENTS.md` guidance with a `CLAUDE.md` wrapper;
@@ -65,14 +76,21 @@ and Windows only. Older Python versions are not supported, and macOS is not test
 
 ```mermaid
 flowchart TD
-    target["Target repository"] --> managed["Pack-managed files and state"]
-    target --> scaffolds["Project-owned scaffolds"]
-    target --> project["Other project-owned files"]
-    managed --> update["Refresh selected managed content"]
-    managed --> stale["Preserve modified stale files for review"]
-    scaffolds --> create["Create when missing"]
-    scaffolds --> refresh["Refresh only verified unchanged Markdown when requested"]
-    project --> preserve["Leave untouched"]
+    target["Target repository"]:::action
+
+    target --> managed["Pack-managed files and state"]:::managed
+    target --> scaffolds["Project-owned scaffolds"]:::project
+    target --> project["Other project-owned files"]:::project
+
+    managed --> refresh["Refresh selected files<br/>Local edits are overwritten"]:::managed
+    managed --> stale["Keep modified stale files<br/>Record for review"]:::review
+    scaffolds --> scaffoldPolicy["Create if missing<br/>Refresh verified unchanged Markdown<br/>only when requested"]:::project
+    project --> preserve["Leave untouched"]:::project
+
+    classDef action fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E,stroke-width:1.5px
+    classDef managed fill:#E0E7FF,stroke:#6366F1,color:#252B59,stroke-width:1.5px
+    classDef project fill:#DCFCE7,stroke:#16A34A,color:#14532D,stroke-width:1.5px
+    classDef review fill:#FEF3C7,stroke:#D97706,color:#78350F,stroke-width:1.5px
 ```
 
 
@@ -277,15 +295,24 @@ even when a copy already exists. Before the first real run:
 
 ```mermaid
 flowchart TD
-    release["Download release and checksum"] --> verify["Verify checksum and extract"]
-    verify --> backup["Commit or back up target; preserve local rules"]
-    backup --> preview["Preview with --dry-run --diff"]
-    preview --> review{"Approve planned changes?"}
-    review -->|No| stop["Stop or revise selection"]
-    review -->|Yes| sync["Apply sync"]
-    sync --> commit["Review diff and commit files with state"]
-    commit --> audit["Audit periodically"]
-    audit -->|New pack to adopt| release
+    release["01 · Prepare release<br/>Verify checksum and extract"]:::source
+    backup["02 · Protect the target<br/>Commit or back up; preserve local rules"]:::project
+    preview["03 · Preview changes<br/>--dry-run --diff"]:::action
+    review{"Approve plan?"}:::review
+    stop["Stop or revise selection"]:::review
+    sync["04 · Apply sync"]:::action
+    commit["05 · Review and commit<br/>Include recorded state"]:::project
+    audit["06 · Audit periodically"]:::action
+
+    release --> backup --> preview --> review
+    review -->|No| stop
+    review -->|Yes| sync --> commit --> audit
+    audit -.->|New pack to adopt| release
+
+    classDef source fill:#E0E7FF,stroke:#6366F1,color:#252B59,stroke-width:1.5px
+    classDef action fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E,stroke-width:1.5px
+    classDef project fill:#DCFCE7,stroke:#16A34A,color:#14532D,stroke-width:1.5px
+    classDef review fill:#FEF3C7,stroke:#D97706,color:#78350F,stroke-width:1.5px
 ```
 
 
