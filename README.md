@@ -22,32 +22,7 @@ is not an application starter, runtime dependency, or hosted service.
 
 ## What It Provides
 
-```mermaid
-flowchart TD
-    source["Repo Seed<br/>Manifest + pack files"]:::source
-    archive["Versioned release<br/>ZIP + SHA-256"]:::source
-    sync("Validate, plan and sync"):::action
-    ci("Optional GitHub Actions"):::action
-
-    subgraph target["Target repository"]
-        direction LR
-        managed["Managed guidance<br/>Instructions · skills · templates"]:::managed
-        state["Recorded state<br/>.repo-seed-state.json"]:::managed
-        scaffolds["Project-owned scaffolds<br/>On request"]:::project
-    end
-
-    source --> archive --> sync
-    archive -.-> ci
-    sync --> managed
-    sync --> state
-    sync --> scaffolds
-    ci -.->|Audit or sync PR| target
-
-    classDef source fill:#E0E7FF,stroke:#6366F1,color:#252B59,stroke-width:1.5px
-    classDef action fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E,stroke-width:1.5px
-    classDef managed fill:#E0E7FF,stroke:#6366F1,color:#252B59,stroke-width:1.5px
-    classDef project fill:#DCFCE7,stroke:#16A34A,color:#14532D,stroke-width:1.5px
-```
+![One source, many repositories: versioned guidance and deterministic sync, with optional GitHub Actions for drift or update pull requests.](.github/assets/overview.svg)
 
 - portable `AGENTS.md` guidance with a `CLAUDE.md` wrapper;
 - portable skills for code and acceptance review, issue authoring and
@@ -74,24 +49,7 @@ and Windows only. Older Python versions are not supported, and macOS is not test
 
 ## Safety
 
-```mermaid
-flowchart TD
-    target["Target repository"]:::action
-
-    target --> managed["Pack-managed files and state"]:::managed
-    target --> scaffolds["Project-owned scaffolds"]:::project
-    target --> project["Other project-owned files"]:::project
-
-    managed --> refresh["Refresh selected files<br/>Local edits are overwritten"]:::managed
-    managed --> stale["Keep modified stale files<br/>Record for review"]:::review
-    scaffolds --> scaffoldPolicy["Create if missing<br/>Refresh verified unchanged Markdown<br/>only when requested"]:::project
-    project --> preserve["Leave untouched"]:::project
-
-    classDef action fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E,stroke-width:1.5px
-    classDef managed fill:#E0E7FF,stroke:#6366F1,color:#252B59,stroke-width:1.5px
-    classDef project fill:#DCFCE7,stroke:#16A34A,color:#14532D,stroke-width:1.5px
-    classDef review fill:#FEF3C7,stroke:#D97706,color:#78350F,stroke-width:1.5px
-```
+![Ownership boundaries: selected managed files are refreshed; project-owned content is preserved subject to unchanged scaffold rules; modified stale files are retained for review.](.github/assets/ownership.svg)
 
 
 Selected managed files are repo-seed-owned and are updated to the current pack
@@ -293,27 +251,7 @@ even when a copy already exists. Before the first real run:
 
 ## Download and First Sync
 
-```mermaid
-flowchart TD
-    release["01 · Prepare release<br/>Verify checksum and extract"]:::source
-    backup["02 · Protect the target<br/>Commit or back up; preserve local rules"]:::project
-    preview["03 · Preview changes<br/>--dry-run --diff"]:::action
-    review{"Approve plan?"}:::review
-    stop["Stop or revise selection"]:::review
-    sync["04 · Apply sync"]:::action
-    commit["05 · Review and commit<br/>Include recorded state"]:::project
-    audit["06 · Audit periodically"]:::action
-
-    release --> backup --> preview --> review
-    review -->|No| stop
-    review -->|Yes| sync --> commit --> audit
-    audit -.->|New pack to adopt| release
-
-    classDef source fill:#E0E7FF,stroke:#6366F1,color:#252B59,stroke-width:1.5px
-    classDef action fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E,stroke-width:1.5px
-    classDef project fill:#DCFCE7,stroke:#16A34A,color:#14532D,stroke-width:1.5px
-    classDef review fill:#FEF3C7,stroke:#D97706,color:#78350F,stroke-width:1.5px
-```
+![Adoption lifecycle: verify and extract the release, protect the target, preview changes, apply if approved, review and commit with state, then audit periodically.](.github/assets/lifecycle.svg)
 
 
 Download the ZIP and its matching `.zip.sha256` file from
