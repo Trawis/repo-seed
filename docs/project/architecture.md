@@ -11,18 +11,21 @@ agent guidance and document templates. It has no application server, database,
 or persistent remote runtime. GitHub hosts release artifacts and optional
 automation; local synchronization does not require network access.
 
-```text
-Repository source
-  pack/manifest.json + pack/files/ + package-only files
-        | scripts/repo-seed.py build
-        v
-  Versioned ZIP (pack/ tree) -- release workflow publishes SHA-256
-        |
-        v
-  Extracted pack + existing target + explicit/recorded selections
-        | sync-docs.py: validate, plan, then apply (unless preview/audit)
-        v
-  Selected managed files + requested scaffolds + .repo-seed-state.json
+```mermaid
+flowchart TD
+    manifest["Manifest and pack files"] --> build["Validate and build archive"]
+    build --> release["Versioned ZIP + SHA-256"]
+    release --> resolve["Resolve source, target and selections"]
+    target["Existing target and recorded state"] --> resolve
+    resolve --> mode{"Requested operation"}
+    mode -->|Audit| audit["Compare expected and actual state"]
+    mode -->|Sync or preview| plan["Validate paths and plan changes"]
+    plan --> preview{"Dry run or diff?"}
+    preview -->|Yes| report["Report plan without writes"]
+    preview -->|No| prune["Remove eligible stale files"]
+    prune --> managed["Stage and replace selected managed files"]
+    managed --> scaffold["Create or refresh requested eligible scaffolds"]
+    scaffold --> state["Write target state"]
 ```
 
 | Component | Responsibility |
@@ -70,14 +73,12 @@ They do not form a shared application framework or runtime service.
 | Project Plugins (private) | Optional application components, module metadata and packaging | Select and copy the needed modules at development/build time; the consuming application installs and locks declared dependencies |
 | Project Tools (private) | Standalone development, archive and infrastructure utilities | Use a selected tool according to its own requirements, version and installation instructions |
 
-```text
-Repo Seed ─── managed guidance ──────► project repositories
-    │                                   (including Plugins, Tools)
-    │ optional pinned workflow caller
-    └────────────────────────────────► project CI
-
-Project Plugins ─ optional modules ──► consuming application
-Project Tools ─ optional utilities ──► development / build / host tasks
+```mermaid
+flowchart LR
+    seed["Repo Seed"] -->|Managed guidance| repos["Project repositories"]
+    seed -.->|Optional pinned caller| ci["Project CI"]
+    plugins["Project Plugins"] -->|Optional modules| app["Consuming application"]
+    tools["Project Tools"] -->|Optional utilities| tasks["Development, build or host tasks"]
 ```
 
 Arrows describe optional adoption or distribution, not shared runtime
