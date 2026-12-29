@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img" aria-labelledby="title description">
+  <title id="title">Adopt, review, maintain</title>
+  <desc id="description">Verify and extract a release. Back up or commit the target and preserve local rules. Preview with dry run and diff. Apply only after approval. Review and commit the files with recorded state. Audit periodically and repeat with a new release as needed.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1 L6 4 L1 7" fill="none" stroke="#A5E2BF" stroke-width="1.2" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="478" rx="24" fill="#101820" stroke="#39505E" stroke-width="2"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="36" y="38" font-size="15" font-weight="700" fill="#A5E2BF" text-anchor="start">03 / LIFECYCLE</text>
+    <text x="36" y="76" font-size="30" font-weight="700" fill="#F1F5F9" text-anchor="start">Adopt. Review. Maintain.</text>
+    <rect x="36" y="105" width="260" height="134" rx="14" fill="#1D3247" stroke="#52789B"/>
+    <text x="54" y="135" font-size="16" font-weight="700" fill="#A4CFFA" text-anchor="start">01</text>
+    <text x="54" y="166" font-size="25" font-weight="700" fill="#F1F5F9" text-anchor="start">Prepare</text>
+    <text x="54" y="196" font-size="18" font-weight="400" fill="#A9BFCC" text-anchor="start">Verify checksum</text>
+    <text x="54" y="220" font-size="18" font-weight="400" fill="#A9BFCC" text-anchor="start">Extract release</text>
+    <rect x="350" y="105" width="260" height="134" rx="14" fill="#19372C" stroke="#54866A"/>
+    <text x="368" y="135" font-size="16" font-weight="700" fill="#A5E2BF" text-anchor="start">02</text>
+    <text x="368" y="166" font-size="25" font-weight="700" fill="#F1F5F9" text-anchor="start">Protect</text>
+    <text x="368" y="196" font-size="18" font-weight="400" fill="#A9BFCC" text-anchor="start">Back up or commit</text>
+    <text x="368" y="220" font-size="18" font-weight="400" fill="#A9BFCC" text-anchor="start">Preserve local rules</text>
+    <rect x="664" y="105" width="260" height="134" rx="14" fill="#1B2934" stroke="#39505E"/>
+    <text x="682" y="135" font-size="16" font-weight="700" fill="#A4CFFA" text-anchor="start">03</text>
+    <text x="682" y="166" font-size="25" font-weight="700" fill="#F1F5F9" text-anchor="start">Preview</text>
+    <text x="682" y="196" font-size="18" font-weight="400" fill="#A9BFCC" text-anchor="start">--dry-run --diff</text>
+    <text x="682" y="220" font-size="18" font-weight="400" fill="#A9BFCC" text-anchor="start">Review the plan</text>
+    <rect x="664" y="291" width="260" height="134" rx="14" fill="#1B2934" stroke="#39505E"/>
+    <text x="682" y="321" font-size="16" font-weight="700" fill="#A4CFFA" text-anchor="start">04</text>
+    <text x="682" y="352" font-size="25" font-weight="700" fill="#F1F5F9" text-anchor="start">Apply</text>
+    <text x="682" y="382" font-size="18" font-weight="400" fill="#A9BFCC" text-anchor="start">Only if approved</text>
+    <text x="682" y="406" font-size="18" font-weight="400" fill="#A9BFCC" text-anchor="start">Otherwise stop or revise</text>
+    <rect x="350" y="291" width="260" height="134" rx="14" fill="#19372C" stroke="#54866A"/>
+    <text x="368" y="321" font-size="16" font-weight="700" fill="#A5E2BF" text-anchor="start">05</text>
+    <text x="368" y="352" font-size="25" font-weight="700" fill="#F1F5F9" text-anchor="start">Review</text>
+    <text x="368" y="382" font-size="18" font-weight="400" fill="#A9BFCC" text-anchor="start">Inspect the diff</text>
+    <text x="368" y="406" font-size="18" font-weight="400" fill="#A9BFCC" text-anchor="start">Commit with state</text>
+    <rect x="36" y="291" width="260" height="134" rx="14" fill="#1B2934" stroke="#39505E"/>
+    <text x="54" y="321" font-size="16" font-weight="700" fill="#A4CFFA" text-anchor="start">06</text>
+    <text x="54" y="352" font-size="25" font-weight="700" fill="#F1F5F9" text-anchor="start">Audit</text>
+    <text x="54" y="382" font-size="18" font-weight="400" fill="#A9BFCC" text-anchor="start">Check drift</text>
+    <text x="54" y="406" font-size="18" font-weight="400" fill="#A9BFCC" text-anchor="start">Repeat when needed</text>
+    <path d="M296 172 H345" fill="none" stroke="#A5E2BF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M610 172 H659" fill="none" stroke="#A5E2BF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M794 239 V286" fill="none" stroke="#A5E2BF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M664 358 H615" fill="none" stroke="#A5E2BF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M350 358 H301" fill="none" stroke="#A5E2BF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M166 425 V451 H794" fill="none" stroke="#A5E2BF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 7"/>
+    <text x="480" y="470" font-size="17" font-weight="600" fill="#A5E2BF" text-anchor="middle">Adopt a newer release when ready</text>
+  </g>
+</svg>
