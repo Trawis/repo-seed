@@ -6,8 +6,9 @@ description: Implements a specific repository issue or ticket from current repos
 # Issue Implementation
 
 Follow the applicable `AGENTS.md` files and `.agents/project.md` when it exists.
-Read `.agents/guidelines/issues.md` for the issue contract this skill consumes.
-Load the language conventions and guidance for the affected code.
+Do not read `.agents/guidelines/issues.md` by default; read it when the issue's
+type, structure, or readiness is unclear. Load the language conventions and
+guidance for the affected code.
 
 The issue defines the requested scope and acceptance conditions. The live
 repository is the source of truth for current behavior. When they conflict,

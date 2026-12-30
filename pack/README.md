@@ -21,14 +21,10 @@ languages and tools you use (`csharp`, `css`, `html`, `javascript`,
 A fresh sync installs none by default.
 
 Every profile installs `rs-code-review`, `rs-issue-authoring`,
-`rs-issue-implementation`, `rs-project-review`, `rs-repository-audit`,
-`rs-repository-bootstrap`, and `rs-repository-upgrade`. The `library`,
-`app`, and `game` profiles also
+`rs-issue-implementation`, `rs-repository-audit`, `rs-repository-bootstrap`,
+and `rs-repository-upgrade`. The `library`, `app`, and `game` profiles also
 install `rs-technical-design` and `rs-documentation-bootstrap`. Git, CI/CD,
 documentation, and language rules stay in `.agents/` guidance.
-
-Use `rs-project-review` for comprehensive product assessment at any lifecycle
-stage, including existing deployed or distributed products.
 
 Version 8 retires six general engineering skills and unused built-in conventions. See the [v8 migration
 guidance](https://github.com/Trawis/repo-seed#upgrading-to-v8) for the removed
@@ -66,6 +62,10 @@ create or update `.github/dependabot.yml`. See the
 Commit the generated `.repo-seed-state.json`. It lets a smaller profile or a
 changed convention selection, or a release that drops a file, remove unchanged
 stale files and keep modified ones as tombstones for review.
+
+If the project has child `AGENTS.md` files, add the small `CLAUDE.md` described
+under [Nested Instructions](https://github.com/Trawis/repo-seed#nested-instructions)
+so that Claude Code loads them.
 
 ## Update an Existing Project
 
