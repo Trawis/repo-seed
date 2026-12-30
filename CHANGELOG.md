@@ -9,6 +9,11 @@ this file.
 
 Use newest entries first. Do not dump raw git commits here.
 
+## 8.0.5 - 2026-12-30
+
+- Clarify behavioral, runtime and visual acceptance evidence, including zero-test
+  runs, defect reproduction and unverified checks, in existing guidance.
+
 ## 8.0.4 - 2026-12-30
 
 - Document the project-owned `CLAUDE.md` that lets Claude Code load a child `AGENTS.md`, and ask agents to read child instructions before running files as well as before editing them.
