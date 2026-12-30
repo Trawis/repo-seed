@@ -64,31 +64,32 @@ pinned separately from the pack version they select.
 
 ## Ecosystem boundaries
 
-These repositories provide independently usable development resources.
-They do not form a shared application framework or runtime service.
+Repo Seed and Project Tools provide independently usable development resources.
+Project Plugins is different: it is the shared base that some self-hosted Laravel
+apps run on. None of them is a shared runtime service.
 
 | Repository | Owns | Distribution / use |
 |---|---|---|
 | [Repo Seed](https://github.com/Trawis/repo-seed) | Agent guidance, documentation templates, manifest and ownership state contract, sync and optional reusable workflows | Versioned universal pack ZIP plus SHA-256; sync managed files into repositories |
-| Project Plugins (private) | Optional application components, module metadata and packaging | Select and copy the needed modules at development/build time; the consuming application installs and locks declared dependencies |
-| Project Tools (private) | Standalone development, archive and infrastructure utilities | Use a selected tool according to its own requirements, version and installation instructions |
+| [Project Plugins](https://github.com/Trawis/project-plugins) | Shared base for self-hosted Laravel apps: installer, accounts, security headers and other plugins, with their tests | Composer package `trawis/php-base`; each app switches on the plugins it needs and locks a version |
+| [Project Tools](https://github.com/Trawis/project-tools) | Standalone development, archive and infrastructure utilities | Use a selected tool according to its own requirements, version and installation instructions |
 
 ```mermaid
 flowchart LR
     seed["Repo Seed"] -->|Managed guidance| repos["Project repositories"]
     seed -.->|Optional pinned caller| ci["Project CI"]
-    plugins["Project Plugins"] -->|Optional modules| app["Consuming application"]
+    plugins["Project Plugins"] -->|Composer package| app["Laravel application"]
     tools["Project Tools"] -->|Optional utilities| tasks["Development, build or host tasks"]
 ```
 
-Arrows describe optional adoption or distribution, not shared runtime
-dependencies. A project can use any resource without adopting the others.
-An application's routes, authorization, configuration, dependency lockfiles,
-deployment and operational validation belong to that application.
+Arrows describe optional adoption or distribution. Only Project Plugins becomes a
+runtime dependency, and only in the apps that use it. A project can use any
+resource without adopting the others. An application's business code, roles,
+configuration values, dependency lockfile, releases and operational validation
+belong to that application.
 
 Repo Seed's [ownership contract](document-ownership.md) governs only its
-managed assets. Module code copied into an application is
-maintained by that application; Repo Seed does not synchronize it.
+managed assets. Repo Seed does not synchronize the code of the other repositories.
 
 Project Seeds, which held application starters, is discontinued and archived.
 Applications keep owning any starter code they copied from it.
@@ -101,10 +102,9 @@ Applications keep owning any starter code they copied from it.
   behavior are public compatibility boundaries. A reusable workflow ref and
   the pack selected by that workflow are separate versions; choose and update
   each deliberately.
-- Project Plugins versions components independently, not the
-  whole repository. Use the component's README, version, changelog, runtime
-  requirements and any source-pack metadata to select a compatible version.
-  Copied code is not automatically upgraded by publishing a new component.
+- Project Plugins has one version for the whole package, published as Git tags.
+  An application locks a version in `composer.lock` and updates when it is ready.
+  Breaking changes get a new major version and an upgrade note.
 - Project Tools has no required shared tool runtime or repository-wide version.
   Check the selected tool's own compatibility and security instructions.
 - There is no ecosystem-wide release number or lockstep compatibility matrix.
@@ -125,7 +125,7 @@ automatically upgrades or supports that change.
 Choose only the resources needed. Review the selected component's docs and
 validation requirements, then integrate and test it in the target. For Repo
 Seed, use the newer pack's sync script with a dry run and review the resulting
-diff. For optional modules, review source changes and the
-application's own integration/acceptance tests. For tools, follow the tool's
+diff. For Project Plugins, read the
+upgrade notes and run the application's own installation and upgrade tests. For tools, follow the tool's
 documented installation, safety and validation steps. A new component
 release does not authorize changes to consumers or their infrastructure.
