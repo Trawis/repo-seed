@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="468" viewBox="0 0 960 468" role="img" aria-labelledby="title description">
+  <title id="title">One source, many repositories</title>
+  <desc id="description">Repo Seed packages shared guidance in a versioned ZIP with a checksum. The sync tool applies selected managed files, reference templates and recorded state to target repositories and creates requested project-owned scaffolds. Optional GitHub Actions can audit drift or propose a sync pull request.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1 L6 4 L1 7" fill="none" stroke="#A5E2BF" stroke-width="1.2" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="466" rx="24" fill="#101820" stroke="#39505E" stroke-width="2"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="36" y="38" font-size="15" font-weight="700" fill="#A5E2BF" text-anchor="start">01 / OVERVIEW</text>
+    <text x="36" y="76" font-size="30" font-weight="700" fill="#F1F5F9" text-anchor="start">One source, many repositories</text>
+    <rect x="36" y="106" width="288" height="276" rx="14" fill="#1B2934" stroke="#39505E"/>
+    <text x="56" y="140" font-size="24" font-weight="700" fill="#F1F5F9" text-anchor="start">Repo Seed</text>
+    <text x="56" y="169" font-size="18" font-weight="400" fill="#A9BFCC" text-anchor="start">Shared guidance</text>
+    <rect x="56" y="188" width="248" height="35" rx="7" fill="#253744" stroke="#253744"/>
+    <circle cx="70" cy="206" r="4" fill="#A4CFFA"/>
+    <text x="84" y="212" font-size="18" font-weight="400" fill="#F1F5F9" text-anchor="start">Agent instructions</text>
+    <rect x="56" y="231" width="248" height="35" rx="7" fill="#253744" stroke="#253744"/>
+    <circle cx="70" cy="249" r="4" fill="#A4CFFA"/>
+    <text x="84" y="255" font-size="18" font-weight="400" fill="#F1F5F9" text-anchor="start">Reusable skills</text>
+    <rect x="56" y="274" width="248" height="35" rx="7" fill="#253744" stroke="#253744"/>
+    <circle cx="70" cy="292" r="4" fill="#A4CFFA"/>
+    <text x="84" y="298" font-size="18" font-weight="400" fill="#F1F5F9" text-anchor="start">Engineering conventions</text>
+    <rect x="56" y="317" width="248" height="35" rx="7" fill="#253744" stroke="#253744"/>
+    <circle cx="70" cy="335" r="4" fill="#A4CFFA"/>
+    <text x="84" y="341" font-size="18" font-weight="400" fill="#F1F5F9" text-anchor="start">Reference templates</text>
+    <path d="M324 244 H360" fill="none" stroke="#A5E2BF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="362" y="166" width="224" height="156" rx="14" fill="#19372C" stroke="#54866A"/>
+    <text x="474" y="200" font-size="22" font-weight="700" fill="#A5E2BF" text-anchor="middle">Versioned pack</text>
+    <text x="474" y="232" font-size="19" font-weight="500" fill="#F1F5F9" text-anchor="middle">ZIP + SHA-256</text>
+    <path d="M390 251 H558" stroke="#54866A"/>
+    <text x="474" y="280" font-size="19" font-weight="600" fill="#F1F5F9" text-anchor="middle">Deterministic sync</text>
+    <text x="474" y="302" font-size="15" font-weight="400" fill="#A9BFCC" text-anchor="middle">Validate · plan · apply</text>
+    <path d="M586 244 H618 V146 H638" fill="none" stroke="#A5E2BF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M618 244 H638" fill="none" stroke="#A5E2BF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <path d="M618 244 V342 H638" fill="none" stroke="#A5E2BF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+    <rect x="640" y="106" width="284" height="80" rx="12" fill="#1B2934" stroke="#39505E"/>
+    <path d="M658 124 h16 l5 5 h18 v16 h-39 z" fill="none" stroke="#A5E2BF" stroke-width="2" stroke-linejoin="round"/>
+    <text x="711" y="139" font-size="21" font-weight="650" fill="#F1F5F9" text-anchor="start">Application</text>
+    <text x="658" y="166" font-size="17" font-weight="400" fill="#A9BFCC" text-anchor="start">Guidance + recorded state</text>
+    <rect x="640" y="204" width="284" height="80" rx="12" fill="#1B2934" stroke="#39505E"/>
+    <path d="M658 222 h16 l5 5 h18 v16 h-39 z" fill="none" stroke="#A5E2BF" stroke-width="2" stroke-linejoin="round"/>
+    <text x="711" y="237" font-size="21" font-weight="650" fill="#F1F5F9" text-anchor="start">Library</text>
+    <text x="658" y="264" font-size="17" font-weight="400" fill="#A9BFCC" text-anchor="start">Guidance + recorded state</text>
+    <rect x="640" y="302" width="284" height="80" rx="12" fill="#1B2934" stroke="#39505E"/>
+    <path d="M658 320 h16 l5 5 h18 v16 h-39 z" fill="none" stroke="#A5E2BF" stroke-width="2" stroke-linejoin="round"/>
+    <text x="711" y="335" font-size="21" font-weight="650" fill="#F1F5F9" text-anchor="start">Game / utility</text>
+    <text x="658" y="362" font-size="17" font-weight="400" fill="#A9BFCC" text-anchor="start">Guidance + recorded state</text>
+    <rect x="36" y="405" width="888" height="39" rx="9" fill="#192B27" stroke="#34564A"/>
+    <text x="56" y="430" font-size="17" font-weight="650" fill="#A5E2BF" text-anchor="start">Optional GitHub Actions</text>
+    <text x="902" y="430" font-size="17" font-weight="400" fill="#A9BFCC" text-anchor="end">Drift report or managed update PR</text>
+  </g>
+</svg>
