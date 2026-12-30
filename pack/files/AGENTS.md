@@ -46,6 +46,13 @@ conflicts.
 - Keep comments/docstrings only when they convey required information not
   evident from the code. Preserve required annotations, directives, and license
   notices.
+- For affected user-facing interfaces, use familiar, consistent, action-specific
+  language and clear interaction, hierarchy and feedback. Remove redundant
+  headings, labels, badges, repeated status and filler; reveal secondary detail
+  when needed rather than explaining obvious controls. Preserve essential
+  labels, accessible names, contextual help, actionable errors, warnings,
+  required information and project terminology, localization and design systems.
+  Do not redesign unaffected screens or shorten useful content just for brevity.
 - Add permanent tests only for meaningful behavior or regression risk not
   already covered. Do not test prose, formatting, trivial code, or incidental
   implementation details merely to increase coverage.
@@ -71,7 +78,19 @@ Report conflicts before implementing rather than silently choosing a direction.
 
 ## Validation and Completion
 
-Run the narrowest relevant configured checks. Before completion, review the
-final diff for scope, correctness, ownership, and accidental changes. Report
-what was actually changed and validated, what was skipped or blocked, and
-remaining risks. Never claim an action or check succeeded unless observed.
+Run the narrowest relevant checks for the change and its risks. Distinguish
+build/static checks from executed behavioral tests, integration checks and
+runtime verification; a successful command that ran no tests proves no
+behavior. Exercise affected workflows, mechanics and integrations in the
+running product or relevant environment when available, including meaningful
+failure paths. Inspect visual changes in representative supported states and
+sizes; screenshots alone do not verify interactions.
+
+For defect fixes, reproduce the failure or trace a concrete failure path if
+runtime reproduction is unavailable; verify the repair and relevant regressions.
+Do not weaken checks or substitute mocks for required real behavior.
+
+Before completion, review the final diff for scope, correctness, ownership,
+and accidental changes. Report observed evidence for material acceptance
+conditions and identify unverified, blocked or deferred checks and why.
+Never claim an action or check succeeded unless observed.

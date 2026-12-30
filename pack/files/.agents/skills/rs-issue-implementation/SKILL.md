@@ -34,14 +34,14 @@ areas.
 4. Use the applicable project guidance and normal engineering workflow.
    For substantial unresolved design work, use `rs-technical-design` when
    available or report that the issue is not implementation-ready.
-5. Make the smallest coherent change that satisfies the issue. Do not add
+5. For substantial work, follow the slicing guidance in `issues.md`.
+   Make the smallest coherent change that satisfies the issue. Do not add
    unrelated cleanup, dependency churn, renaming, reformatting, or architecture
    changes. If the issue prescribes an approach the repository has since
    outgrown, deliver the outcome by the current approach and report the
    difference.
-6. Use the smallest sufficient validation under `AGENTS.md`. Add tests only
-   when they protect meaningful behavior not already covered. Never weaken
-   meaningful existing validation to make the issue pass.
+6. Follow the validation rules in `AGENTS.md`; match evidence to the requested
+   behavior and risk. Add tests only for meaningful uncovered behavior.
 7. Run narrow checks while working, then the validation the repository requires
    for the files changed, plus the narrowest broader checks needed for
    confidence.

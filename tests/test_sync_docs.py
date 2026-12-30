@@ -161,6 +161,7 @@ class ManifestTests(unittest.TestCase):
             ".agents/skills/rs-code-review/SKILL.md": all_profiles,
             ".agents/skills/rs-issue-authoring/SKILL.md": all_profiles,
             ".agents/skills/rs-issue-implementation/SKILL.md": all_profiles,
+            ".agents/skills/rs-project-review/SKILL.md": all_profiles,
             ".agents/skills/rs-repository-audit/SKILL.md": all_profiles,
             ".agents/skills/rs-repository-bootstrap/SKILL.md": all_profiles,
             ".agents/skills/rs-repository-upgrade/SKILL.md": all_profiles,
@@ -2351,6 +2352,7 @@ class BundleAndCliTests(unittest.TestCase):
                 self.assertTrue((target / "scripts/sync-docs.py").is_file())
                 core_skills = {
                     "rs-code-review",
+                    "rs-project-review",
                     "rs-repository-audit",
                     "rs-repository-bootstrap",
                     "rs-repository-upgrade",
