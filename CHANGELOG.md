@@ -9,6 +9,11 @@ this file.
 
 Use newest entries first. Do not dump raw git commits here.
 
+## 8.1.3 - 2026-12-30
+
+- Favor concise, task-relevant interface content while retaining accessibility,
+  necessary feedback and project-owned design choices.
+
 ## 8.1.2 - 2026-12-30
 
 - Sequence broad app and game work into bounded, connected, independently
