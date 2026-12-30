@@ -9,6 +9,13 @@ this file.
 
 Use newest entries first. Do not dump raw git commits here.
 
+## 8.1.0 - 2026-12-30
+
+- Add the on-demand `rs-project-review` skill to all profiles for risk-based
+  whole-product evaluation, including runtime testing, architecture and data
+  models, documentation, test quality, and operational or release assessment.
+  Reviews remain read-only by default.
+
 ## 8.0.7 - 2026-12-30
 
 - Favor concise, task-relevant interface content while retaining accessibility,
