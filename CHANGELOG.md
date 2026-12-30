@@ -9,6 +9,11 @@ this file.
 
 Use newest entries first. Do not dump raw git commits here.
 
+## 8.1.1 - 2026-12-30
+
+- Clarify behavioral, runtime and visual acceptance evidence, including zero-test
+  runs, defect reproduction and unverified checks, in existing guidance.
+
 ## 8.1.0 - 2026-12-22
 
 - Add the on-demand `rs-project-review` skill to all profiles for risk-based
