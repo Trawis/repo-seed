@@ -6,6 +6,11 @@ name: Sync a repo-seed target
 on:
   workflow_call:
     inputs:
+      runner-json:
+        description: "JSON runner selector; use a hosted label or an authorized runner group."
+        type: string
+        required: false
+        default: '"ubuntu-latest"'
       pack-version:
         description: "Pin a pack release such as 5.19.0 instead of using the latest."
         type: string
@@ -25,7 +30,7 @@ concurrency:
 
 jobs:
   sync:
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(inputs.runner-json) }}
     timeout-minutes: 10
     permissions:
       contents: write
@@ -41,10 +46,6 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.14"
 
       - name: Check that this repository can be synced
         env:
@@ -63,6 +64,11 @@ jobs:
           echo "SYNC_BASE=$base" >> "$GITHUB_ENV"
           echo "CAN_SYNC=true" >> "$GITHUB_ENV"
 
+      - uses: actions/setup-python@v6
+        if: env.CAN_SYNC == 'true'
+        with:
+          python-version: "3.14"
+
       - name: Download the repo-seed release
         if: env.CAN_SYNC == 'true'
         env:
@@ -79,8 +85,7 @@ jobs:
             tag=$(gh release view --repo "$PACK_REPOSITORY" --json tagName --jq .tagName)
           fi
           version=${tag#v}
-          pack_root="$RUNNER_TEMP/repo-seed-pack"
-          mkdir -p "$pack_root"
+          pack_root="$(mktemp -d "$RUNNER_TEMP/repo-seed-pack.XXXXXX")"
           gh release download "$tag" --repo "$PACK_REPOSITORY" \
             --pattern "repo-seed-pack-${version}.zip" \
             --pattern "repo-seed-pack-${version}.zip.sha256" \
