@@ -47,6 +47,13 @@ conflicts.
 - Keep comments/docstrings only when they convey required information not
   evident from the code. Preserve required annotations, directives, and license
   notices.
+- For affected user-facing interfaces, use familiar, consistent, action-specific
+  language and clear interaction, hierarchy and feedback. Remove redundant
+  headings, labels, badges, repeated status and filler; reveal secondary detail
+  when needed rather than explaining obvious controls. Preserve essential
+  labels, accessible names, contextual help, actionable errors, warnings,
+  required information and project terminology, localization and design systems.
+  Do not redesign unaffected screens or shorten useful content just for brevity.
 - Add permanent tests only for meaningful behavior or regression risk not
   already covered. Do not test prose, formatting, trivial code, or incidental
   implementation details merely to increase coverage.
