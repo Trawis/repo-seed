@@ -1123,6 +1123,26 @@ class SyncBehaviorTests(unittest.TestCase):
                         else:
                             self.assertEqual(notes, [])
 
+    def test_sync_notes_a_claude_file_that_hides_agents_md(self):
+        cases = {
+            "own rules": ({"CLAUDE.md": "project rules\n"}, "CLAUDE.md"),
+            "own rules in .claude": ({".claude/CLAUDE.md": "project rules\n"}, ".claude/CLAUDE.md"),
+            "wrapper": ({"CLAUDE.md": "<!-- wrapper -->\n@AGENTS.md\n"}, None),
+            "wrapper in .claude": ({".claude/CLAUDE.md": "@../AGENTS.md\n"}, None),
+            "one of two imports": ({"CLAUDE.md": "project rules\n", ".claude/CLAUDE.md": "@../AGENTS.md\n"}, None),
+            "no file": ({}, None),
+        }
+        for name, (files, reported) in cases.items():
+            with self.subTest(name), tempfile.TemporaryDirectory() as temp:
+                for path, content in files.items():
+                    (Path(temp) / path).parent.mkdir(exist_ok=True)
+                    (Path(temp) / path).write_text(content, encoding="utf-8")
+                for extra in (("--dry-run",), ()):
+                    result = self.cli("--target", temp, "--profile", "minimal", *extra)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    notes = [line for line in result.stdout.splitlines() if "does not import AGENTS.md" in line]
+                    self.assertEqual([note.split()[1] for note in notes], [reported] if reported else [])
+
     def test_first_sync_has_no_downgrade_note(self):
         with tempfile.TemporaryDirectory() as temp:
             result = self.cli("--target", temp, "--profile", "minimal")

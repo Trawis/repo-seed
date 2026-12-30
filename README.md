@@ -43,7 +43,7 @@ is not an application starter, runtime dependency, or hosted service.
 - Python 3.14 or newer;
 - an existing target directory, writable for an actual sync;
 - Windows, Linux, or macOS;
-- Claude Code 2.1.277 or newer, when a project uses Claude Code.
+- Claude Code 2.1.281 or newer, when a project uses Claude Code.
 
 The scripts use only the Python standard library. CI runs Python 3.14 on Linux
 and Windows only. Older Python versions are not supported, and macOS is not tested.
@@ -148,7 +148,7 @@ documentation review, and evidence-based assessment without authorizing fixes.
 
 ### Upgrading to v9
 
-Version 9 retires the managed root `CLAUDE.md`. Claude Code 2.1.277 and newer
+Version 9 retires the managed root `CLAUDE.md`. Claude Code 2.1.281 and newer
 reads `AGENTS.md` directly, but only when no `CLAUDE.md` or `CLAUDE.local.md`
 exists at or above the working directory. The wrapper therefore stopped child
 `AGENTS.md` files from loading and made Copilot CLI load the root file twice.
@@ -160,8 +160,9 @@ upgrade:
 - otherwise move your own rules to `.agents/project.md`, then delete it;
 - delete any `CLAUDE.md` you added beside a child `AGENTS.md` for version 8.
 
-Keep a root `CLAUDE.md` containing `@AGENTS.md` if you use an older Claude Code
-or a personal `CLAUDE.local.md`. In that case also keep one beside each child
+Versions 2.1.277 to 2.1.280 read `AGENTS.md` only in some setups. Keep a root
+`CLAUDE.md` containing `@AGENTS.md` if you use an older Claude Code or a
+personal `CLAUDE.local.md`. In that case also keep one beside each child
 `AGENTS.md`.
 
 ### Upgrading to v8
@@ -272,7 +273,9 @@ from reading `AGENTS.md`. Before the first real run:
    `.agents/project.md`, which stays project-owned, and delete the `CLAUDE.md`.
 3. Run with `--dry-run --diff` and read what would be lost. A file with no
    recorded baseline is flagged `no recorded baseline`, and the run ends with a
-   `NOTE:` line when any managed file would be overwritten that way.
+   `NOTE:` line when any managed file would be overwritten that way. Another
+   `NOTE:` line appears while a `CLAUDE.md` that does not import `AGENTS.md`
+   remains.
 
 `--target` defaults to the current directory.
 
