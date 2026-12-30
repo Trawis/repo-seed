@@ -153,17 +153,18 @@ reads `AGENTS.md` directly, but only when no `CLAUDE.md` or `CLAUDE.local.md`
 exists at or above the working directory. The wrapper therefore stopped child
 `AGENTS.md` files from loading and made Copilot CLI load the root file twice.
 
-Sync keeps your existing root `CLAUDE.md` and reports it for review. After the
-upgrade:
+Sync keeps your existing root `CLAUDE.md` and reports it for review. Update
+Claude Code first: the first session after updating from 2.1.276 or earlier does
+not read `AGENTS.md` yet. After the upgrade:
 
 - delete it if it contains nothing except the comment and `@AGENTS.md`;
 - otherwise move your own rules to `.agents/project.md`, then delete it;
 - delete any `CLAUDE.md` you added beside a child `AGENTS.md` for version 8.
 
 Versions 2.1.277 to 2.1.280 read `AGENTS.md` only in some setups. Keep a root
-`CLAUDE.md` containing `@AGENTS.md` if you use an older Claude Code or a
-personal `CLAUDE.local.md`. In that case also keep one beside each child
-`AGENTS.md`.
+`CLAUDE.md` containing `@AGENTS.md` if you use an older Claude Code, a personal
+`CLAUDE.local.md`, or a `CLAUDE.md` in a folder above the repository. In that
+case also keep one beside each child `AGENTS.md`.
 
 ### Upgrading to v8
 
