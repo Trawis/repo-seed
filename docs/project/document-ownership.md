@@ -30,7 +30,7 @@ This document defines ownership only. Usage belongs in `README.md`.
 ## Project-Owned Target Paths
 
 - `.agents/project.md`, optional `.agents/custom/` files explicitly referenced
-  from project instructions, and child `AGENTS.md` files
+  from project instructions, child `AGENTS.md` files, and any `CLAUDE.md` beside them
 - root `README.md`, `CHANGELOG.md`, `.gitignore`, and `.editorconfig`
 - `docs/project/`
 - scaffolded GitHub issue files, `.github/pull_request_template.md`, and the optional
@@ -59,7 +59,9 @@ created from a template. Usage and flags are in the
 
 `AGENTS.md` is canonical. Keep `CLAUDE.md` as the thin `@AGENTS.md`
 compatibility wrapper; never duplicate policy or eagerly import specialized
-guidance there.
+guidance there. The root wrapper stops Claude Code from loading child
+`AGENTS.md` files directly, so each needs a project-owned `CLAUDE.md` beside it.
+See [Nested Instructions](../../README.md#nested-instructions).
 
 The pack authors skills once under `.agents/skills/` and sync installs the same
 bytes under `.claude/skills/` because supported agents currently use different
