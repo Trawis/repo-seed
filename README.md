@@ -1,23 +1,37 @@
 # Repo Seed
 
-Reusable coding-agent guidance and project-document templates with a small sync tool.
+**Consistent AI coding-agent guidance across your repositories.**
 
 **Document role**: Repository-only overview
 
 **Sync behavior**: Never copied into target repositories
 
-See the [ecosystem architecture and compatibility contract](docs/project/architecture.md)
-for how Repo Seed relates to Project Plugins and Project Tools.
+Repo Seed is a versioned pack of agent instructions, reusable skills, engineering
+guidance, and project-document templates, with a small deterministic sync tool.
+Adopt it in new or existing repositories, preview changes, audit drift, and
+review updates without imposing a technology stack or application framework.
+
+Project-specific requirements, code, and workflows remain yours. Shared managed
+files follow the pack; local edits to them are overwritten on sync. Repo Seed
+is not an application starter, runtime dependency, or hosted service.
+
+[First sync](#download-and-first-sync) · [Update](#update-an-existing-project) ·
+[Profiles and conventions](#profiles-conventions-and-scaffolds) ·
+[Safety](#safety) · [Architecture](docs/project/architecture.md) ·
+[Releases](https://github.com/Trawis/repo-seed/releases)
 
 ## What It Provides
 
+![One source, many repositories: versioned guidance and deterministic sync, with optional GitHub Actions for drift or update pull requests.](.github/assets/overview.svg)
+
 - portable `AGENTS.md` guidance with a `CLAUDE.md` wrapper;
-- portable skills for repository acceptance review, issue authoring and
+- portable skills for code and acceptance review, issue authoring and
   implementation, repository audit, bootstrap and upgrade, technical design,
   and documentation bootstrap;
 - documentation, Git, CI/CD, and issue guidance, separate from language
   conventions;
-- a shared label catalog, with an optional tool to sync hosted GitHub labels;
+- a shared label catalog included in releases; an optional repository-side
+  tool reconciles hosted GitHub labels;
 - read-only templates for four project profiles, plus scaffolds for project
   documents, issue forms, and a pull request template;
 - one release archive, and one sync script with a read-only `--audit` report;
@@ -27,13 +41,16 @@ for how Repo Seed relates to Project Plugins and Project Tools.
 ## Requirements
 
 - Python 3.14 or newer;
-- a writable target repository;
+- an existing target directory, writable for an actual sync;
 - Windows, Linux, or macOS.
 
 The scripts use only the Python standard library. CI runs Python 3.14 on Linux
 and Windows only. Older Python versions are not supported, and macOS is not tested.
 
 ## Safety
+
+![Ownership boundaries: selected managed files are refreshed; project-owned content is preserved subject to unchanged scaffold rules; modified stale files are retained for review.](.github/assets/ownership.svg)
+
 
 Selected managed files are repo-seed-owned and are updated to the current pack
 content whenever they differ. Do not customize them in target repositories;
@@ -54,10 +71,11 @@ and paths that resolve outside the repository are kept and tombstoned.
 Run `--dry-run` first and commit or back up the target. The dry run marks a
 managed overwrite that would discard local edits with `and discard local
 changes`, and one with no recorded baseline (for example on a first sync over an
-existing file) with `no recorded baseline`. Add `--diff` to also print, for each
-file with local edits, a diff from the pack's version to the local file: `+`
-lines exist only locally and would be lost. `--diff` writes nothing, and a normal
-sync still overwrites managed files.
+existing file) with `no recorded baseline`. A `NOTE:` line near the top appears
+when the pack is older than the installed version, which would downgrade the
+target. Add `--diff` to also print, for each file with local edits, a diff from
+the pack's version to the local file: `+` lines exist only locally and would be
+lost. `--diff` writes nothing, and a normal sync still overwrites managed files.
 
 The sync validates the complete plan before writes and stages each replacement
 beside its destination, including the ownership state. Writes are not a
@@ -77,8 +95,9 @@ ownership.
 
 ## Hosted GitHub Labels
 
-`pack/github-labels.json` and `scripts/repo-seed.py labels` are maintainer
-tools. They are not synced into targets. The catalog defines the `type:*`
+`pack/github-labels.json` is included in the release archive, but is not synced
+into targets. `scripts/repo-seed.py labels` is a repository-side maintainer
+command, not part of the archive. The catalog defines the `type:*`
 labels described in
 [Issue guidance](pack/files/.agents/guidelines/issues.md).
 
@@ -163,7 +182,8 @@ python pack/files/scripts/sync-docs.py --target . --profile app --conventions cs
 python pack/files/scripts/sync-docs.py --target . --conventions csharp,unity
 ```
 
-A fresh sync with no `--conventions` installs none. Changing the selection
+A fresh sync with no `--conventions` installs none; later syncs reuse the
+recorded selection. Pass `--conventions ""` to clear it. Changing the selection
 removes unchanged unselected files and keeps modified ones.
 
 Keep project-specific rules in `.agents/project.md` or scoped `AGENTS.md`
@@ -173,6 +193,9 @@ files. For larger sets, optionally put convention files under the project-owned
 only relevant files using the existing instruction precedence. Do not edit
 managed conventions or pass custom names to `--conventions`; repo-seed does
 not create or scan the custom directory.
+
+See [Nested Instructions](#nested-instructions) when a child `AGENTS.md` must
+load in Claude Code.
 
 ```text
 C# desktop application:  profile app,     conventions csharp
@@ -187,6 +210,21 @@ A pre-5.0 state file is no longer converted. Sync once with the
 [5.13.2 pack](https://github.com/Trawis/repo-seed/releases/tag/v5.13.2) and
 `--conventions <list>`, then use a current pack.
 
+### Nested Instructions
+
+By default, Claude Code reads `AGENTS.md` files directly only when no
+`CLAUDE.md` exists at or above the working directory. The managed root
+`CLAUDE.md` is such a file, so child `AGENTS.md` files do not load on their own.
+Beside each child `AGENTS.md`, add a project-owned `CLAUDE.md` containing only:
+
+```md
+@AGENTS.md
+```
+
+Claude Code then loads the child instructions when it reads a file in that
+directory. Sync never touches these files. Copilot CLI may load the child
+instructions twice.
+
 ### Scaffolds
 
 `--scaffold-project-files` creates the baseline `README.md` and `CHANGELOG.md`.
@@ -197,8 +235,11 @@ python pack/files/scripts/sync-docs.py --target . --scaffold architecture
 python pack/files/scripts/sync-docs.py --target . --scaffold fsd --scaffold user-guide
 ```
 
-`--scaffold` never overwrites a document. The name must be available for the
-profile (`gdd` needs `game`).
+`--scaffold` creates a missing document or refreshes an existing Markdown
+scaffold only when its source and content hash markers prove it is unchanged.
+Customized and unverified documents are preserved. The name must be available
+for the profile (`gdd` needs `game`; `fsd` and `user-guide` need `app`;
+`architecture` needs `library`, `app`, or `game`).
 
 Each document has one job:
 
@@ -234,9 +275,14 @@ even when a copy already exists. Before the first real run:
 
 ## Download and First Sync
 
-Download the latest ZIP from
-[GitHub Releases](https://github.com/Trawis/repo-seed/releases), extract it, and
-preview the sync:
+![Adoption lifecycle: verify and extract the release, protect the target, preview changes, apply if approved, review and commit with state, then audit periodically.](.github/assets/lifecycle.svg)
+
+
+Download the ZIP and its matching `.zip.sha256` file from
+[GitHub Releases](https://github.com/Trawis/repo-seed/releases). Verify the
+archive checksum (for example, `sha256sum -c repo-seed-pack-<version>.zip.sha256`
+where `sha256sum` is available), then extract it. From the directory containing
+the extracted `pack/` folder, preview the sync:
 
 ```bash
 python pack/files/scripts/sync-docs.py \
@@ -245,15 +291,18 @@ python pack/files/scripts/sync-docs.py \
   --conventions csharp \
   --scaffold-project-files \
   --scaffold-github-templates \
-  --dry-run
+  --dry-run --diff
 ```
 
-Review the output, then rerun without `--dry-run`.
+Review the output and commit or back up the target before applying. Rerun
+without **both** `--dry-run` and `--diff` to perform the sync. Commit the
+result, including `.repo-seed-state.json`. Omit either scaffold flag when
+its files are not needed.
 
 Optional scaffolding:
 
 - `--scaffold-project-files`: missing README and CHANGELOG, or verified unchanged Markdown upgrades;
-- `--scaffold-github-templates`: missing Issue Forms, chooser config, and `.github/pull_request_template.md`; existing files, including legacy `.md` templates, are kept;
+- `--scaffold-github-templates`: missing Issue Forms, chooser config, and `.github/pull_request_template.md`; verified unchanged Markdown PR scaffolds may be upgraded; customized files and legacy issue templates are kept;
 - `--scaffold-sync-workflow`: the optional sync pull-request caller, recommended for automatic updates;
 - `--scaffold-audit-workflow`: the optional drift-issue caller for audit-only repositories;
 - `--scaffold-workflows`: both callers (existing behavior); all workflow scaffolds create missing files only;
@@ -278,8 +327,27 @@ python /path/to/extracted/pack/files/scripts/sync-docs.py \
   --dry-run
 ```
 
-The copied `scripts/sync-docs.py` cannot cross manifest-schema changes and may
-lack newer fixes. Pass `--profile` to change the profile.
+The recorded profile and conventions are reused unless explicitly replaced.
+Scaffold flags are not replayed automatically; request them again only when
+needed. Review the preview before rerunning without `--dry-run`. The copied
+`scripts/sync-docs.py` cannot cross manifest-schema changes and may lack newer
+fixes. If the source is not auto-detected, pass `--source /path/to/pack` (the
+directory containing `manifest.json` and `files/`).
+
+## Check Drift Locally
+
+```bash
+python /path/to/extracted/pack/files/scripts/sync-docs.py --target . --audit
+```
+
+Audit is read-only and needs no GitHub access. It compares source and recorded
+pack versions, selected managed content, stale paths, and eligible Markdown
+scaffolds, and checks local issue templates for legacy labels. Missing optional
+project guidance is informational, not drift. A completed audit exits `0` even
+when it reports findings; read the report rather than treating a zero exit
+code as a clean target. Errors such as invalid state or an unavailable source
+are distinct from ordinary drift. Audit is not a code, security, or product
+review, and does not check hosted labels.
 
 ## Automatic Drift Check
 
@@ -411,6 +479,7 @@ The build writes `dist/repo-seed-pack-<version>.zip` from `pack/manifest.json`.
 
 ## Project and Community
 
+- [Architecture and compatibility](docs/project/architecture.md)
 - [Document ownership](docs/project/document-ownership.md)
 - [Issue guidance](pack/files/.agents/guidelines/issues.md)
 - [Contributing](CONTRIBUTING.md)

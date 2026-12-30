@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="478" viewBox="0 0 960 478" role="img" aria-labelledby="title description">
+  <title id="title">Shared guidance, independent projects</title>
+  <desc id="description">Repo Seed updates selected managed files, including local edits. Project-owned content stays under project control. Requested scaffolds are created when missing; verified unchanged Markdown may be refreshed. Modified stale managed files are retained for review.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1 L6 4 L1 7" fill="none" stroke="#A5E2BF" stroke-width="1.2" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="476" rx="24" fill="#101820" stroke="#39505E" stroke-width="2"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="36" y="38" font-size="15" font-weight="700" fill="#A5E2BF" text-anchor="start">02 / OWNERSHIP</text>
+    <text x="36" y="76" font-size="30" font-weight="700" fill="#F1F5F9" text-anchor="start">Shared guidance. Independent projects.</text>
+    <rect x="36" y="106" width="434" height="254" rx="14" fill="#1D3247" stroke="#52789B"/>
+    <rect x="490" y="106" width="434" height="254" rx="14" fill="#19372C" stroke="#54866A"/>
+    <text x="60" y="144" font-size="25" font-weight="700" fill="#A4CFFA" text-anchor="start">Repo Seed manages</text>
+    <text x="514" y="144" font-size="25" font-weight="700" fill="#A5E2BF" text-anchor="start">Your project owns</text>
+    <circle cx="66" cy="184" r="4" fill="#A4CFFA"/>
+    <text x="82" y="191" font-size="20" font-weight="400" fill="#F1F5F9" text-anchor="start">Agent instructions and skills</text>
+    <circle cx="66" cy="222" r="4" fill="#A4CFFA"/>
+    <text x="82" y="229" font-size="20" font-weight="400" fill="#F1F5F9" text-anchor="start">Guidelines and conventions</text>
+    <circle cx="66" cy="260" r="4" fill="#A4CFFA"/>
+    <text x="82" y="267" font-size="20" font-weight="400" fill="#F1F5F9" text-anchor="start">Read-only reference templates</text>
+    <circle cx="66" cy="298" r="4" fill="#A4CFFA"/>
+    <text x="82" y="305" font-size="20" font-weight="400" fill="#F1F5F9" text-anchor="start">Sync script and recorded state</text>
+    <circle cx="520" cy="184" r="4" fill="#A5E2BF"/>
+    <text x="536" y="191" font-size="20" font-weight="400" fill="#F1F5F9" text-anchor="start">Code and tests</text>
+    <circle cx="520" cy="222" r="4" fill="#A5E2BF"/>
+    <text x="536" y="229" font-size="20" font-weight="400" fill="#F1F5F9" text-anchor="start">Project-specific instructions</text>
+    <circle cx="520" cy="260" r="4" fill="#A5E2BF"/>
+    <text x="536" y="267" font-size="20" font-weight="400" fill="#F1F5F9" text-anchor="start">Live project documentation</text>
+    <circle cx="520" cy="298" r="4" fill="#A5E2BF"/>
+    <text x="536" y="305" font-size="20" font-weight="400" fill="#F1F5F9" text-anchor="start">Workflows and configuration</text>
+    <text x="60" y="332" font-size="18" font-weight="600" fill="#A4CFFA" text-anchor="start">Selected managed edits are overwritten.</text>
+    <text x="514" y="332" font-size="17" font-weight="600" fill="#A5E2BF" text-anchor="start">Scaffolds: missing or verified unchanged*</text>
+    <rect x="36" y="376" width="888" height="42" rx="9" fill="#352C20" stroke="#826B41"/>
+    <text x="54" y="403" font-size="16" font-weight="700" fill="#F7D18A" text-anchor="start">REVIEW</text>
+    <text x="151" y="403" font-size="19" font-weight="400" fill="#F1F5F9" text-anchor="start">Modified stale managed files are retained for review.</text>
+    <text x="36" y="450" font-size="17" font-weight="400" fill="#A9BFCC" text-anchor="start">* Eligible Markdown scaffolds may be refreshed when explicitly requested.</text>
+  </g>
+</svg>

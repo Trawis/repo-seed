@@ -14,27 +14,34 @@ Use newest entries first. Do not dump raw git commits here.
 - Add optional JSON runner selection to reusable maintenance workflows while retaining hosted defaults and existing caller contracts.
 - Document runner ownership restrictions, manual cloud recovery, and low-overhead CI practices for adopters.
 
-## 8.1.3 - 2026-12-30
-
-- Favor concise, task-relevant interface content while retaining accessibility,
-  necessary feedback and project-owned design choices.
-
-## 8.1.2 - 2026-12-30
-
-- Sequence broad app and game work into bounded, connected, independently
-  verifiable outcomes using the existing issue workflow.
-
-## 8.1.1 - 2026-12-30
-
-- Clarify behavioral, runtime and visual acceptance evidence, including zero-test
-  runs, defect reproduction and unverified checks, in existing guidance.
-
-## 8.1.0 - 2026-12-22
+## 8.1.0 - 2026-12-30
 
 - Add the on-demand `rs-project-review` skill to all profiles for risk-based
   whole-product evaluation, including runtime testing, architecture and data
   models, documentation, test quality, and operational or release assessment.
   Reviews remain read-only by default.
+
+## 8.0.7 - 2026-12-30
+
+- Favor concise, task-relevant interface content while retaining accessibility,
+  necessary feedback and project-owned design choices.
+
+## 8.0.6 - 2026-12-30
+
+- Sequence broad app and game work into bounded, connected, independently
+  verifiable outcomes using the existing issue workflow.
+
+## 8.0.5 - 2026-12-30
+
+- Clarify behavioral, runtime and visual acceptance evidence, including zero-test
+  runs, defect reproduction and unverified checks, in existing guidance.
+
+## 8.0.4 - 2026-12-30
+
+- Document the project-owned `CLAUDE.md` that lets Claude Code load a child `AGENTS.md`, and ask agents to read child instructions before running files as well as before editing them.
+- Print a note when a dry run or sync uses a pack older than the installed version. Packs before 8.0.4 do not print it.
+- Remove the 22 retired convention IDs from the `--conventions` help.
+- Stop reading the issue guidance by default during issue implementation. Read it when the issue's type, structure, or readiness is unclear.
 
 ## 8.0.3 - 2026-12-22
 
