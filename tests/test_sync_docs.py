@@ -1101,6 +1101,36 @@ class SyncBehaviorTests(unittest.TestCase):
                 else:
                     self.assertEqual(drift, [f"drift: target pack version is {direction} the source pack"])
 
+    def test_sync_notes_a_downgrade_and_nothing_else(self):
+        major, minor, patch = (int(part) for part in PACK_VERSION.split("."))
+        newer = f"{major}.{minor}.{patch + 1}"
+        cases = {"newer": (newer, True), "same": (PACK_VERSION, False), "older": ("5.9.0", False)}
+        for name, (recorded, is_downgrade) in cases.items():
+            for extra, effect in ((("--dry-run",), "would downgrade"), ((), "downgraded")):
+                for profile in ((), ("--profile", "minimal")):
+                    with self.subTest(name, extra=extra, profile=profile), tempfile.TemporaryDirectory() as temp:
+                        target = Path(temp)
+                        sync.synchronize(PACK_ROOT, target, "minimal")
+                        state_path = target / ".repo-seed-state.json"
+                        state = json.loads(state_path.read_text(encoding="utf-8"))
+                        state["pack_version"] = recorded
+                        state_path.write_text(json.dumps(state), encoding="utf-8")
+                        result = self.cli("--target", str(target), *profile, *extra)
+                        self.assertEqual(result.returncode, 0, result.stderr)
+                        notes = [line for line in result.stdout.splitlines() if line.startswith("NOTE:")]
+                        if is_downgrade:
+                            self.assertEqual(len(notes), 1)
+                            for text in (PACK_VERSION, recorded, effect):
+                                self.assertIn(text, notes[0])
+                        else:
+                            self.assertEqual(notes, [])
+
+    def test_first_sync_has_no_downgrade_note(self):
+        with tempfile.TemporaryDirectory() as temp:
+            result = self.cli("--target", temp, "--profile", "minimal")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertNotIn("downgrade", result.stdout)
+
     def test_state_that_is_not_an_object_or_too_deep_is_rejected_cleanly(self):
         for content in ("[1, 2]", "[" * 100000):
             with self.subTest(content[:5]), tempfile.TemporaryDirectory() as temp:
@@ -2462,6 +2492,16 @@ class BundleAndCliTests(unittest.TestCase):
             self.assertIn(option, result.stdout)
         for removed in ("--branch-name", "--base-branch", "--exclude", "--skip-editorconfig"):
             self.assertNotIn(removed, result.stdout)
+
+    def test_conventions_help_names_only_supported_ids(self):
+        help_text = next(action.help for action in sync.build_parser()._actions if action.dest == "conventions")
+        listed = {
+            item.strip()
+            for id_list in re.findall(r"[a-z]+(?:,\s*[a-z]+)+", help_text)
+            for item in id_list.split(",")
+        }
+        self.assertTrue(listed)
+        self.assertLessEqual(listed, sync.known_conventions(sync.load_manifest(PACK_ROOT)))
 
     def test_repository_text_files_are_utf8(self):
         extensions = {".md", ".py", ".json", ".yml", ".yaml", ".template"}

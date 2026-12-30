@@ -41,7 +41,6 @@ body:
       label: Environment
       placeholder: |
         - Pack version (`pack/manifest.json`):
-        - Sync script version (`SCRIPT_VERSION` in `pack/files/scripts/sync-docs.py`):
         - Python version (if applicable):
         - Operating system:
     validations:
