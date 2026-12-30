@@ -9,6 +9,11 @@ this file.
 
 Use newest entries first. Do not dump raw git commits here.
 
+## 8.1.2 - 2026-12-30
+
+- Sequence broad app and game work into bounded, connected, independently
+  verifiable outcomes using the existing issue workflow.
+
 ## 8.1.1 - 2026-12-30
 
 - Clarify behavioral, runtime and visual acceptance evidence, including zero-test
