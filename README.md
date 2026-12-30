@@ -134,12 +134,17 @@ scaffolds    = optional project documents, created only when needed
 | `app` | Library plus FSD and user-guide templates |
 | `game` | Library plus a GDD template |
 
-All profiles install six core skills: `rs-code-review`, `rs-issue-authoring`,
-`rs-issue-implementation`, `rs-repository-audit`, `rs-repository-bootstrap`,
-and `rs-repository-upgrade`. The `library`, `app`, and `game` profiles also
+All profiles install seven core skills: `rs-code-review`, `rs-issue-authoring`,
+`rs-issue-implementation`, `rs-project-review`, `rs-repository-audit`,
+`rs-repository-bootstrap`, and `rs-repository-upgrade`. The `library`,
+`app`, and `game` profiles also
 install `rs-technical-design` and `rs-documentation-bootstrap`. A profile
 never installs a language convention. Both agent skill surfaces receive the
 same files. Since v7.0.0 retained skill names use the `rs-` prefix.
+
+Use `rs-project-review` for whole-product evaluation, including products
+already in use. It coordinates risk-based testing, architecture and
+documentation review, and evidence-based assessment without authorizing fixes.
 
 ### Upgrading to v9
 
@@ -400,6 +405,37 @@ PR before merging.
 
 Use sync-only for automatic updates, audit-only for drift issues, or both when
 both reports are wanted. Delete a project-owned caller to disable that mode.
+
+### Optional runner selection
+
+Both reusable workflows default to `ubuntu-latest`. Existing callers need no
+changes. A compatible trusted caller owned by the same user or organization
+as the reusable workflow can opt into an authorized self-hosted runner group:
+
+```yaml
+with:
+  runner-json: '{"group":"your-runner-group"}'
+```
+
+GitHub does not grant a cross-owner reusable workflow access to the caller's
+self-hosted runners. For example, callers in another organization should keep
+the hosted default when referencing `Trawis/repo-seed`. If local execution is
+necessary, maintain a reviewed copy of the reusable workflow under the
+caller's owner and explicitly grant runner access. See
+[runner access rules](https://docs.github.com/actions/sharing-automations/reusing-workflows#access-to-self-hosted-runners).
+
+A self-hosted runner needs Git, Bash, GitHub CLI, jq, ZIP extraction and
+checksum tools, and Python 3.14 setup with a writable tool cache. Keep
+untrusted refs off persistent runners. Omit the input or pass
+`'"ubuntu-latest"'` for hosted execution. GitHub does not automatically
+fall back when a self-hosted runner is unavailable: cancel the queued run,
+select the hosted runner, and start a new run.
+
+Prefer one weekly maintenance caller when its reporting meets your needs.
+Sync reports residual findings in its job summary and PR; audit maintains an
+independent persistent issue. Keep both only when both reporting contracts
+are needed. A sync run is not equivalent to the audit issue lifecycle; no
+existing caller or issue is automatically removed.
 
 ## Dependabot for Workflow References
 

@@ -111,6 +111,13 @@ class AuditWorkflowTests(unittest.TestCase):
     def setUp(self):
         self.text = WORKFLOW.read_text(encoding="utf-8")
 
+    def test_runner_input_preserves_hosted_default(self):
+        for workflow in (WORKFLOW, REPOSITORY_ROOT / ".github" / "workflows" / "sync.yml"):
+            content = workflow.read_text(encoding="utf-8")
+            self.assertIn("runner-json:", content)
+            self.assertIn("default: '\"ubuntu-latest\"'", content)
+            self.assertIn("runs-on: ${{ fromJSON(inputs.runner-json) }}", content)
+
     def test_it_is_only_a_reusable_workflow(self):
         block = re.search(r"(?ms)^on:\n(.*?)^\S", self.text + "\nx")
         self.assertIsNotNone(block, "audit.yml has no top-level on: block")

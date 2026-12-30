@@ -105,6 +105,16 @@
       ]
     },
     {
+      "path": ".agents/skills/rs-project-review/SKILL.md",
+      "type": "managed",
+      "profiles": [
+        "minimal",
+        "library",
+        "app",
+        "game"
+      ]
+    },
+    {
       "path": ".agents/skills/rs-repository-audit/SKILL.md",
       "type": "managed",
       "profiles": [
