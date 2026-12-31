@@ -25,9 +25,8 @@ conflicts.
 - `.agents/project.md`, child `AGENTS.md`, explicitly referenced
   `.agents/custom/` files, project docs, workflows, and other unmapped paths
   stay project-owned.
-- Repo Seed managed files, including this file, `CLAUDE.md`, selected
-  `.agents/` guidance/conventions/skills, templates, and `scripts/sync-docs.py`,
-  are updated through Repo Seed rather than customized in place.
+- Repo Seed managed files, including this file, selected `.agents/`
+  guidance/conventions/skills, templates, and `scripts/sync-docs.py`, are updated through Repo Seed rather than customized in place.
 - `.repo-seed-state.json` is managed ownership state. Never edit it manually.
 - Untouched scaffolds, placeholders, drafts, and inferred content are not
   authoritative requirements.

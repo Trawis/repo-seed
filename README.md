@@ -24,7 +24,7 @@ is not an application starter, runtime dependency, or hosted service.
 
 ![One source, many repositories: versioned guidance and deterministic sync, with optional GitHub Actions for drift or update pull requests.](.github/assets/overview.svg)
 
-- portable `AGENTS.md` guidance with a `CLAUDE.md` wrapper;
+- portable `AGENTS.md` guidance;
 - portable skills for code and acceptance review, issue authoring and
   implementation, repository audit, bootstrap and upgrade, technical design,
   and documentation bootstrap;
@@ -42,7 +42,8 @@ is not an application starter, runtime dependency, or hosted service.
 
 - Python 3.14 or newer;
 - an existing target directory, writable for an actual sync;
-- Windows, Linux, or macOS.
+- Windows, Linux, or macOS;
+- Claude Code 2.1.281 or newer, when a project uses Claude Code.
 
 The scripts use only the Python standard library. CI runs Python 3.14 on Linux
 and Windows only. Older Python versions are not supported, and macOS is not tested.
@@ -145,6 +146,26 @@ Use `rs-project-review` for whole-product evaluation, including products
 already in use. It coordinates risk-based testing, architecture and
 documentation review, and evidence-based assessment without authorizing fixes.
 
+### Upgrading to v9
+
+Version 9 retires the managed root `CLAUDE.md`. Claude Code 2.1.281 and newer
+reads `AGENTS.md` directly, but only when no `CLAUDE.md` or `CLAUDE.local.md`
+exists at or above the working directory. The wrapper therefore stopped child
+`AGENTS.md` files from loading and made Copilot CLI load the root file twice.
+
+Sync keeps your existing root `CLAUDE.md` and reports it for review. Update
+Claude Code first: the first session after updating from 2.1.276 or earlier does
+not read `AGENTS.md` yet. After the upgrade:
+
+- delete it if it contains nothing except the comment and `@AGENTS.md`;
+- otherwise move your own rules to `.agents/project.md`, then delete it;
+- delete any `CLAUDE.md` you added beside a child `AGENTS.md` for version 8.
+
+Versions 2.1.277 to 2.1.280 read `AGENTS.md` only in some setups. Keep a root
+`CLAUDE.md` containing `@AGENTS.md` if you use an older Claude Code, a personal
+`CLAUDE.local.md`, or a `CLAUDE.md` in a folder above the repository. In that
+case also keep one beside each child `AGENTS.md`.
+
 ### Upgrading to v8
 
 Version 8 retires six general engineering skills: `rs-bug-fix`, `rs-refactor`,
@@ -212,18 +233,10 @@ A pre-5.0 state file is no longer converted. Sync once with the
 
 ### Nested Instructions
 
-By default, Claude Code reads `AGENTS.md` files directly only when no
-`CLAUDE.md` exists at or above the working directory. The managed root
-`CLAUDE.md` is such a file, so child `AGENTS.md` files do not load on their own.
-Beside each child `AGENTS.md`, add a project-owned `CLAUDE.md` containing only:
-
-```md
-@AGENTS.md
-```
-
-Claude Code then loads the child instructions when it reads a file in that
-directory. Sync never touches these files. Copilot CLI may load the child
-instructions twice.
+Claude Code loads a child `AGENTS.md` when it reads a file in that directory,
+provided no `CLAUDE.md` or `CLAUDE.local.md` exists at or above the working
+directory. If a project needs a root `CLAUDE.md`, add a `CLAUDE.md` containing
+`@AGENTS.md` beside each child `AGENTS.md`. Sync never touches these files.
 
 ### Scaffolds
 
@@ -252,15 +265,18 @@ Top-level documents become short indexes as detail documents are added.
 
 ## Adopting into an Existing Project
 
-A first sync overwrites managed files, including `AGENTS.md` and `CLAUDE.md`,
-even when a copy already exists. Before the first real run:
+A first sync overwrites managed files, including `AGENTS.md`, even when a copy
+already exists. It keeps an existing root `CLAUDE.md`, which stops Claude Code
+from reading `AGENTS.md`. Before the first real run:
 
 1. Commit or back up the target.
 2. Move your own rules from an existing `AGENTS.md` or `CLAUDE.md` into
-   `.agents/project.md`, which stays project-owned.
+   `.agents/project.md`, which stays project-owned, and delete the `CLAUDE.md`.
 3. Run with `--dry-run --diff` and read what would be lost. A file with no
    recorded baseline is flagged `no recorded baseline`, and the run ends with a
-   `NOTE:` line when any managed file would be overwritten that way.
+   `NOTE:` line when any managed file would be overwritten that way. Another
+   `NOTE:` line appears while a `CLAUDE.md` that does not import `AGENTS.md`
+   remains.
 
 `--target` defaults to the current directory.
 
@@ -447,7 +463,6 @@ pack/
   github-labels.json         # hosted-label catalog
   files/                     # mirrors target repository paths
     AGENTS.md
-    CLAUDE.md
     .agents/
       guidelines/
       conventions/

@@ -45,6 +45,7 @@ SCAFFOLD_HASH_PATTERN = re.compile(
     r"^<!-- Scaffolded content SHA-256: (?P<hash>[0-9a-f]{64}) -->\r?\n?",
     re.MULTILINE,
 )
+AGENTS_IMPORT_PATTERN = re.compile(r"@(?:\.{1,2}/)?AGENTS\.md\b")
 LABELS_KEY_PATTERN = re.compile(r"^labels:[ \t]*(?P<inline>.*)$", re.MULTILINE)
 LABEL_LIST_ITEM_PATTERN = re.compile(r"^[ \t]*-[ \t]+(?P<label>.+)$")
 LEGACY_LABEL_VALUES = {"bug", "enhancement", "type: decision", "type: idea"}
@@ -1208,6 +1209,21 @@ def synchronize(
     return actions
 
 
+def claude_file_without_import(target_root: Path) -> str | None:
+    """Return the project Claude file that keeps Claude Code from reading AGENTS.md, if any."""
+    agents = (target_root / "AGENTS.md").resolve()
+    found = [name for name in ("CLAUDE.md", ".claude/CLAUDE.md") if (target_root / name).is_file()]
+    for name in found:
+        path = target_root / name
+        try:
+            content = path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            return None
+        if path.resolve() == agents or AGENTS_IMPORT_PATTERN.search(content):
+            return None
+    return found[0] if found else None
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Synchronize a managed repo-seed profile and optionally scaffold project files."
@@ -1388,6 +1404,13 @@ def main(argv: list[str] | None = None) -> int:
                 f"NOTE: {len(unverified)} existing managed file(s) were overwritten without a recorded "
                 f"baseline: {listing}. Recover earlier content from version control if you need it."
             )
+
+    blocking = claude_file_without_import(target_root)
+    if blocking:
+        print(
+            f"NOTE: {blocking} exists and does not import AGENTS.md, so Claude Code does not read AGENTS.md. "
+            "Move your own rules into .agents/project.md and delete it, or add a line containing @AGENTS.md."
+        )
 
     copies = sum(action.action == "copy" for action in actions)
     removals = sum(action.action == "remove" for action in actions)

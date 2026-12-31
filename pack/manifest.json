@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "pack_version": "8.2.0",
+  "pack_version": "9.0.0",
   "state_file": ".repo-seed-state.json",
   "profiles": [
     "minimal",
@@ -16,16 +16,6 @@
   "assets": [
     {
       "path": "AGENTS.md",
-      "type": "managed",
-      "profiles": [
-        "minimal",
-        "library",
-        "app",
-        "game"
-      ]
-    },
-    {
-      "path": "CLAUDE.md",
       "type": "managed",
       "profiles": [
         "minimal",

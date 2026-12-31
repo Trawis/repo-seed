@@ -35,8 +35,8 @@ separately asks for fixes.
    stale paths, and selection; add the checks it cannot make.
 5. Look for competing or duplicated agent guidance the script does not judge:
    other agent instruction files that contradict or repeat managed guidance
-   (for example a second root instruction file, a `CLAUDE.md` that is no longer
-   a thin wrapper, or `.agents/project.md` restating managed rules), skills
+   (for example a root `CLAUDE.md`, which stops Claude Code from reading
+   `AGENTS.md` files directly, or `.agents/project.md` restating managed rules), skills
    under `.agents/skills/` or `.claude/skills/` whose names or purposes
    overlap a managed skill, and differences between the two skill surfaces.
 6. For applicable repo-seed automation, report actual caller refs and pack pins

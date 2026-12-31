@@ -9,6 +9,12 @@ this file.
 
 Use newest entries first. Do not dump raw git commits here.
 
+## 9.0.0 - 2026-12-30
+
+- Breaking change: retire the managed root `CLAUDE.md`. Claude Code 2.1.281 or newer reads `AGENTS.md` directly, and the wrapper stopped child `AGENTS.md` files from loading and made Copilot CLI load the root file twice.
+- Sync keeps an existing root `CLAUDE.md` and reports it for review. Delete an unmodified one after upgrading. See the v9 upgrade steps in the README for older Claude Code versions and personal `CLAUDE.local.md` files.
+- An existing project `CLAUDE.md` is no longer overwritten on a first sync. A dry run or sync prints a note when that file does not import `AGENTS.md`, because Claude Code then does not read it.
+
 ## 8.2.0 - 2026-12-30
 
 - Add optional JSON runner selection to reusable maintenance workflows while retaining hosted defaults and existing caller contracts.

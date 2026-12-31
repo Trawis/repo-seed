@@ -37,10 +37,11 @@ files, decide ownership, handle stale paths, or migrate state by hand.
    only when requested: `--scaffold-sync-workflow` for a sync pull request,
    `--scaffold-audit-workflow` for a read-only audit that reports issues, or
    `--scaffold-workflows` for both. Sync needs write permissions.
-6. Check what the sync would overwrite. `AGENTS.md` and `CLAUDE.md` are managed,
-   so existing copies are replaced. If either holds project-specific content,
-   tell the user and move that content to `.agents/project.md` first, with their
-   agreement. Other project-owned files are not touched, and
+6. Check what the sync would overwrite. `AGENTS.md` is managed, so an existing
+   copy is replaced. An existing root `CLAUDE.md` is kept, but it stops Claude
+   Code from reading `AGENTS.md`. If either holds project-specific content, tell
+   the user and move that content to `.agents/project.md` first, then remove the
+   `CLAUDE.md`, with their agreement. Other project-owned files are not touched, and
    `.github/workflows/` changes only when workflow scaffolding is requested,
    and creates only missing selected callers.
 7. Run `python <pack>/files/scripts/sync-docs.py --target <repo> --profile
