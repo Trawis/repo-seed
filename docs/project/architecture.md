@@ -62,70 +62,40 @@ workflows run in GitHub Actions: audit maintains a drift issue; sync proposes
 a managed update in a pull request. Target callers are project-owned and
 pinned separately from the pack version they select.
 
-## Ecosystem boundaries
+## Boundaries
 
-Repo Seed and Project Tools provide independently usable development resources.
-Project Plugins is different: it is the shared base that some self-hosted Laravel
-apps run on. None of them is a shared runtime service.
-
-| Repository | Owns | Distribution / use |
-|---|---|---|
-| [Repo Seed](https://github.com/Trawis/repo-seed) | Agent guidance, documentation templates, manifest and ownership state contract, sync and optional reusable workflows | Versioned universal pack ZIP plus SHA-256; sync managed files into repositories |
-| [Project Plugins](https://github.com/Trawis/project-plugins) | Shared base for self-hosted Laravel apps: installer, accounts, security headers and other plugins, with their tests | Composer package `trawis/php-base`; each app switches on the plugins it needs and locks a version |
-| [Project Tools](https://github.com/Trawis/project-tools) | Standalone development, archive and infrastructure utilities | Use a selected tool according to its own requirements, version and installation instructions |
+Repo Seed owns the agent guidance, the documentation templates, the manifest and
+ownership state contract, the sync script and the optional reusable workflows. It
+is distributed as a versioned pack ZIP with a SHA-256 checksum, and it is not a
+runtime dependency of any project.
 
 ```mermaid
 flowchart LR
     seed["Repo Seed"] -->|Managed guidance| repos["Project repositories"]
     seed -.->|Optional pinned caller| ci["Project CI"]
-    plugins["Project Plugins"] -->|Composer package| app["Laravel application"]
-    tools["Project Tools"] -->|Optional utilities| tasks["Development, build or host tasks"]
 ```
 
-Arrows describe optional adoption or distribution. Only Project Plugins becomes a
-runtime dependency, and only in the apps that use it. A project can use any
-resource without adopting the others. An application's business code, roles,
-configuration values, dependency lockfile, releases and operational validation
-belong to that application.
-
-Repo Seed's [ownership contract](document-ownership.md) governs only its
-managed assets. Repo Seed does not synchronize the code of the other repositories.
+The [ownership contract](document-ownership.md) governs only the managed assets.
+Everything else in a target repository, including its code, configuration,
+releases and operational validation, belongs to that project.
 
 Project Seeds, which held application starters, is discontinued and archived.
 Applications keep owning any starter code they copied from it.
 
 ## Versions and compatibility
 
-- Repo Seed's canonical version is `pack/manifest.json`'s `pack_version`.
-  Follow its [repository versioning rules](../../AGENTS.md#versioning).
-  Manifest/state schemas, managed paths, skill names, selection and CLI
-  behavior are public compatibility boundaries. A reusable workflow ref and
-  the pack selected by that workflow are separate versions; choose and update
-  each deliberately.
-- Project Plugins has one version for the whole package, published as Git tags.
-  An application locks a version in `composer.lock` and updates when it is ready.
-  Breaking changes get a new major version and an upgrade note.
-- Project Tools has no required shared tool runtime or repository-wide version.
-  Check the selected tool's own compatibility and security instructions.
-- There is no ecosystem-wide release number or lockstep compatibility matrix.
-  Check the component contract against the consuming project's runtime and
-  constraints; combinations not validated by the relevant project are not
-  guaranteed compatible.
+- The canonical version is `pack/manifest.json`'s `pack_version`.
+  Follow the [repository versioning rules](../../AGENTS.md#versioning).
+- Manifest/state schemas, managed paths, skill names, selection and CLI
+  behavior are public compatibility boundaries.
+- A reusable workflow ref and the pack selected by that workflow are separate
+  versions; choose and update each deliberately.
 
-Each repository owns the build, validation and release artifacts for its
-components. Verify applicable archive checksums and review release notes before
-adopting an update. Repo Seed's published releases are immutable; the other
-repositories define their own release policies. Communicate incompatible
-changes in the owning component's changelog/release notes and document the
-required migration before adoption; do not imply that another repository
-automatically upgrades or supports that change.
+Published releases are immutable. Incompatible changes are described in the
+changelog and release notes, with the required migration.
 
 ## Adoption and update order
 
-Choose only the resources needed. Review the selected component's docs and
-validation requirements, then integrate and test it in the target. For Repo
-Seed, use the newer pack's sync script with a dry run and review the resulting
-diff. For Project Plugins, read the
-upgrade notes and run the application's own installation and upgrade tests. For tools, follow the tool's
-documented installation, safety and validation steps. A new component
-release does not authorize changes to consumers or their infrastructure.
+Verify the archive's checksum and read the release notes. Run the newer pack's
+sync script with a dry run, review the resulting diff, and only then apply it.
+A new release does not authorize changes to the projects that use the pack.
